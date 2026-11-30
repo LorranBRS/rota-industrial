@@ -4,3 +4,11 @@ Thumbs.db
 node_modules/
 .vscode/
 .tok_teste
+.amostras-voz/
+# produção de vídeo: só os arquivos-fonte vão para o GitHub
+producao-video/*/renders/
+producao-video/*/.hyperframes/
+producao-video/*/assets/voz/
+producao-video/*/assets/*.wav
+producao-video/*/.thumbnails/
+producao-video/*/.waveform-cache/

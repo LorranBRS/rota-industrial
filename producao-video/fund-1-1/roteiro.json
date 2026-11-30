@@ -1,0 +1,77 @@
+[
+ {
+  "id": "s01",
+  "fala": "Você liga o interruptor, e a lâmpada acende na hora. Mas, afinal, o que é que anda dentro do fio?",
+  "dur": 5.995
+ },
+ {
+  "id": "s02",
+  "fala": "Para responder, vamos descer até a menor parte da matéria: o átomo.",
+  "dur": 4.181
+ },
+ {
+  "id": "s03",
+  "fala": "No centro do átomo fica o núcleo, com os prótons, de carga positiva, e os nêutrons, sem carga.",
+  "dur": 6.144
+ },
+ {
+  "id": "s04",
+  "fala": "Ao redor do núcleo giram os elétrons, que têm carga negativa.",
+  "dur": 3.883
+ },
+ {
+  "id": "s05",
+  "fala": "Então: próton, positivo. Nêutron, neutro. Elétron, negativo.",
+  "dur": 4.331
+ },
+ {
+  "id": "s06",
+  "fala": "No cobre e no alumínio, os elétrons da última camada ficam fracamente presos. Eles pulam de átomo em átomo: são os elétrons livres.",
+  "dur": 8.853
+ },
+ {
+  "id": "s07",
+  "fala": "Quando aplicamos uma tensão nas pontas do fio, esses elétrons passam a andar todos no mesmo sentido.",
+  "dur": 6.443
+ },
+ {
+  "id": "s08",
+  "fala": "Esse movimento ordenado de elétrons livres é a corrente elétrica.",
+  "dur": 4.352
+ },
+ {
+  "id": "s09",
+  "fala": "Pense num cano cheio de água. A água já está lá dentro. Basta abrir o registro para ela andar.",
+  "dur": 5.995
+ },
+ {
+  "id": "s10",
+  "fala": "No fio é igual: os elétrons já estão no cobre. A tensão é o que faz eles andarem.",
+  "dur": 5.355
+ },
+ {
+  "id": "s11",
+  "fala": "Um corpo que ganha elétrons fica com carga negativa. Um corpo que perde elétrons fica com carga positiva.",
+  "dur": 7.275
+ },
+ {
+  "id": "s12",
+  "fala": "Cargas iguais se repelem. Cargas diferentes se atraem. A carga elétrica é medida em culomb.",
+  "dur": 6.229
+ },
+ {
+  "id": "s13",
+  "fala": "No trabalho, isso explica por que os cabos são de cobre, e por que se usa pulseira antiestática para mexer em placas eletrônicas.",
+  "dur": 8.299
+ },
+ {
+  "id": "s14",
+  "fala": "Resumindo: a tensão empurra os elétrons livres do fio, e esse movimento é a corrente elétrica.",
+  "dur": 6.08
+ },
+ {
+  "id": "s15",
+  "fala": "Agora, faça o teste rápido logo abaixo do vídeo. Até a próxima aula!",
+  "dur": 4.736
+ }
+]

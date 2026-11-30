@@ -1,0 +1,44 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #e9eef5; }
+#root svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.tr { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tr:not([stroke]) { stroke: #e9eef5; } .tr:not([stroke-width]) { stroke-width: 6; }
+.tt { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1px; }
+.tx { font-family: 'Inter', sans-serif; font-weight: 600; }
+.am { fill: #f5b300; } .am-s { stroke: #f5b300; }
+.pos { fill: #ef6b5b; } .neg { fill: #5aa9ff; } .neu { fill: #8d9bb0; }
+</style>
+  <div id="root" data-composition-id="trabalho" data-width="1920" data-height="1080">
+    <div id="trabalho-palco" style="position:absolute;inset:0">
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" fill="#e9eef5">
+  <g id="w-cabo"><circle cx="480" cy="520" r="210" class="tr" stroke-width="10"/><circle cx="480" cy="520" r="150" class="tr" stroke-width="4" opacity="0.6"/><circle cx="480" cy="520" r="26" fill="#c8773a"/><circle cx="538" cy="520" r="26" fill="#c8773a"/><circle cx="509" cy="570" r="26" fill="#c8773a"/><circle cx="451" cy="570" r="26" fill="#c8773a"/><circle cx="422" cy="520" r="26" fill="#c8773a"/><circle cx="451" cy="470" r="26" fill="#c8773a"/><circle cx="509" cy="470" r="26" fill="#c8773a"/><circle cx="596" cy="520" r="26" fill="#c8773a"/><circle cx="580" cy="578" r="26" fill="#c8773a"/><circle cx="538" cy="620" r="26" fill="#c8773a"/><circle cx="480" cy="636" r="26" fill="#c8773a"/><circle cx="422" cy="620" r="26" fill="#c8773a"/><circle cx="380" cy="578" r="26" fill="#c8773a"/><circle cx="364" cy="520" r="26" fill="#c8773a"/><circle cx="380" cy="462" r="26" fill="#c8773a"/><circle cx="422" cy="420" r="26" fill="#c8773a"/><circle cx="480" cy="404" r="26" fill="#c8773a"/><circle cx="538" cy="420" r="26" fill="#c8773a"/><circle cx="580" cy="462" r="26" fill="#c8773a"/>
+    <text x="480" y="830" text-anchor="middle" class="tt" font-size="64">CABOS DE <tspan fill="#c8773a">COBRE</tspan></text>
+    <text x="480" y="900" text-anchor="middle" class="tx" font-size="42" fill="#9fb0c4">muitos elétrons livres</text></g>
+  <g id="w-placa"><rect x="1080" y="300" width="560" height="360" rx="14" class="tr" stroke="#4cc283"/>
+    <rect x="1150" y="370" width="140" height="100" class="tr" stroke-width="4"/><rect x="1340" y="370" width="220" height="100" class="tr" stroke-width="4"/>
+    <path d="M 1130 560 L 1590 560 M 1130 600 L 1450 600" class="tr" stroke="#4cc283" stroke-width="4"/></g>
+  <g id="w-pulseira"><ellipse cx="1360" cy="790" rx="150" ry="60" class="tr" stroke="#f5b300" stroke-width="12"/>
+    <path d="M 1500 780 C 1640 760 1700 640 1660 560" class="tr" stroke-width="5"/><circle cx="1660" cy="548" r="16" class="am"/></g>
+  <text x="1360" y="950" text-anchor="middle" class="tt" font-size="56" id="w-txt">PULSEIRA ANTIESTÁTICA</text>
+</svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+const D = (sel, t, dur) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: dur || 0.8, ease: "power2.inOut" }, t);
+const T = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.08 }, t);
+const S = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.06 }, t);
+const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, t);
+
+      
+T("#w-cabo", 2.73);
+T("#w-placa", 6.83); T("#w-pulseira", 5.11); T("#w-txt", 5.69);
+
+      OUT("#trabalho-palco", 9.06);
+      window.__timelines["trabalho"] = tl;
+    })();
+  </script>
+</template>

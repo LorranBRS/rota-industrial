@@ -5,7 +5,7 @@ Ao mudar CSS ou JS, aumente VERSAO para o navegador baixar a versão nova.
 """
 import os
 
-VERSAO = "11"  # manter igual ao usado em sw.js
+VERSAO = "12"  # manter igual ao usado em sw.js
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESC = "Rota Industrial: cursos online gratuitos de elétrica para os setores industrial, residencial e comercial, com testes, ranking e certificado."
 
@@ -47,6 +47,7 @@ def pagina(arq, titulo, id_pag, main_attr="", corpo="", desc=DESC, js=()):
   <footer class="rodape-site" id="rodape"></footer>
   <script src="data/cursos.js?v={VERSAO}"></script>
   <script src="data/quizzes.js?v={VERSAO}"></script>
+  <script src="data/videos.js?v={VERSAO}"></script>
   <script src="assets/js/main.js?v={VERSAO}"></script>{extra}
 </body>
 </html>

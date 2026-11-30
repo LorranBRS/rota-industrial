@@ -1,0 +1,47 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #e9eef5; }
+#root svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.tr { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tr:not([stroke]) { stroke: #e9eef5; } .tr:not([stroke-width]) { stroke-width: 6; }
+.tt { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1px; }
+.tx { font-family: 'Inter', sans-serif; font-weight: 600; }
+.am { fill: #f5b300; } .am-s { stroke: #f5b300; }
+.pos { fill: #ef6b5b; } .neg { fill: #5aa9ff; } .neu { fill: #8d9bb0; }
+</style>
+  <div id="root" data-composition-id="resumo" data-width="1920" data-height="1080">
+    <div id="resumo-palco" style="position:absolute;inset:0">
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" fill="#e9eef5">
+  <text x="960" y="250" text-anchor="middle" class="tt" font-size="72" id="r-tit" fill="#9fb0c4">RESUMINDO</text>
+  <g id="r-1"><rect x="80" y="420" width="520" height="200" rx="20" class="tr" stroke-width="6"/><text x="340" y="545" text-anchor="middle" class="tt am" font-size="62">TENSÃO</text></g>
+  <path class="tr dw " pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M 616 520 L 684 520 M 660 496 L 686 520 L 660 544" id="r-s1" stroke="#9fb0c4" stroke-width="8"/>
+  <g id="r-2"><rect x="700" y="420" width="520" height="200" rx="20" class="tr" stroke-width="6"/><text x="960" y="545" text-anchor="middle" class="tt neg" font-size="62">ELÉTRONS LIVRES</text></g>
+  <path class="tr dw " pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M 1236 520 L 1304 520 M 1280 496 L 1306 520 L 1280 544" id="r-s2" stroke="#9fb0c4" stroke-width="8"/>
+  <g id="r-3"><rect x="1320" y="420" width="520" height="200" rx="20" class="tr" stroke-width="6"/><text x="1580" y="545" text-anchor="middle" class="tt " font-size="62">CORRENTE</text></g>
+  <rect x="460" y="760" width="1000" height="150" rx="75" fill="#f5b300" id="r-cta"/>
+  <text x="960" y="860" text-anchor="middle" class="tt" font-size="72" fill="#0f1d30" id="r-ctat">FAÇA O TESTE RÁPIDO ↓</text>
+  <text x="960" y="1000" text-anchor="middle" class="tx" font-size="34" fill="#9fb0c4" id="r-marca">Rota Industrial · Fundamentos de Eletricidade · Aula 1</text>
+</svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+const D = (sel, t, dur) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: dur || 0.8, ease: "power2.inOut" }, t);
+const T = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.08 }, t);
+const S = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.06 }, t);
+const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, t);
+
+      
+T("#r-tit", 0.15);
+T("#r-1", 1.19); D("#r-s1", 1.64, 0.4);
+T("#r-2", 2.36); D("#r-s2", 4.04, 0.4);
+T("#r-3", 5.27);
+S("#r-cta", 7.92); T("#r-ctat", 8.02); T("#r-marca", 10.84);
+
+      
+      window.__timelines["resumo"] = tl;
+    })();
+  </script>
+</template>

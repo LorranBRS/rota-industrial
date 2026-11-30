@@ -1,0 +1,51 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #e9eef5; }
+#root svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.tr { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tr:not([stroke]) { stroke: #e9eef5; } .tr:not([stroke-width]) { stroke-width: 6; }
+.tt { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1px; }
+.tx { font-family: 'Inter', sans-serif; font-weight: 600; }
+.am { fill: #f5b300; } .am-s { stroke: #f5b300; }
+.pos { fill: #ef6b5b; } .neg { fill: #5aa9ff; } .neu { fill: #8d9bb0; }
+</style>
+  <div id="root" data-composition-id="carga" data-width="1920" data-height="1080">
+    <div id="carga-palco" style="position:absolute;inset:0">
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" fill="#e9eef5">
+  <g id="q-a"><circle cx="560" cy="500" r="190" class="tr"/><text x="665" y="530" text-anchor="middle" class="tt neg sn-neg" font-size="96">−</text><text x="612" y="621" text-anchor="middle" class="tt neg sn-neg" font-size="96">−</text><text x="508" y="621" text-anchor="middle" class="tt neg sn-neg" font-size="96">−</text><text x="455" y="530" text-anchor="middle" class="tt neg sn-neg" font-size="96">−</text><text x="507" y="439" text-anchor="middle" class="tt neg sn-neg" font-size="96">−</text><text x="612" y="439" text-anchor="middle" class="tt neg sn-neg" font-size="96">−</text>
+    <text x="560" y="800" text-anchor="middle" class="tx" font-size="46">GANHOU elétrons</text>
+    <text x="560" y="880" text-anchor="middle" class="tt neg" font-size="80">NEGATIVO</text></g>
+  <g id="q-b"><circle cx="1360" cy="500" r="190" class="tr"/><text x="1465" y="530" text-anchor="middle" class="tt pos sn-pos" font-size="96">+</text><text x="1412" y="621" text-anchor="middle" class="tt pos sn-pos" font-size="96">+</text><text x="1308" y="621" text-anchor="middle" class="tt pos sn-pos" font-size="96">+</text><text x="1255" y="530" text-anchor="middle" class="tt pos sn-pos" font-size="96">+</text><text x="1308" y="439" text-anchor="middle" class="tt pos sn-pos" font-size="96">+</text><text x="1412" y="439" text-anchor="middle" class="tt pos sn-pos" font-size="96">+</text>
+    <text x="1360" y="800" text-anchor="middle" class="tx" font-size="46">PERDEU elétrons</text>
+    <text x="1360" y="880" text-anchor="middle" class="tt pos" font-size="80">POSITIVO</text></g>
+  <g id="q-p1"><circle cx="640" cy="280" r="62" class="pos"/><text x="640" y="306" text-anchor="middle" class="tt" font-size="80" fill="#0f1d30">+</text><circle cx="860" cy="280" r="62" class="pos"/><text x="860" y="306" text-anchor="middle" class="tt" font-size="80" fill="#0f1d30">+</text><path d="M 560 280 L 470 280 M 494 258 L 468 280 L 494 302 M 940 280 L 1030 280 M 1006 258 L 1032 280 L 1006 302" class="tr" stroke="#f5b300" stroke-width="9"/><text x="1120" y="306" class="tt" font-size="76">SE REPELEM</text></g>
+  <g id="q-p2"><circle cx="640" cy="490" r="62" class="neg"/><text x="640" y="516" text-anchor="middle" class="tt" font-size="80" fill="#0f1d30">−</text><circle cx="860" cy="490" r="62" class="neg"/><text x="860" y="516" text-anchor="middle" class="tt" font-size="80" fill="#0f1d30">−</text><path d="M 560 490 L 470 490 M 494 468 L 468 490 L 494 512 M 940 490 L 1030 490 M 1006 468 L 1032 490 L 1006 512" class="tr" stroke="#f5b300" stroke-width="9"/><text x="1120" y="516" class="tt" font-size="76">SE REPELEM</text></g>
+  <g id="q-p3"><circle cx="640" cy="700" r="62" class="pos"/><text x="640" y="726" text-anchor="middle" class="tt" font-size="80" fill="#0f1d30">+</text><circle cx="860" cy="700" r="62" class="neg"/><text x="860" y="726" text-anchor="middle" class="tt" font-size="80" fill="#0f1d30">−</text><path d="M 470 700 L 560 700 M 536 678 L 562 700 L 536 722 M 1030 700 L 940 700 M 964 678 L 938 700 L 964 722" class="tr" stroke="#f5b300" stroke-width="9"/><text x="1120" y="726" class="tt am" font-size="76">SE ATRAEM</text></g>
+  <text x="960" y="930" text-anchor="middle" class="tx" font-size="50" id="q-c">Unidade de carga: <tspan class="am" font-weight="800">COULOMB (C)</tspan></text>
+</svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+const D = (sel, t, dur) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: dur || 0.8, ease: "power2.inOut" }, t);
+const T = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.08 }, t);
+const S = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.06 }, t);
+const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, t);
+
+      
+T("#q-a circle", 0.35); T("#q-b circle", 0.5);
+tl.fromTo(".sn-neg", { opacity: 0, x: -260, y: -120 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.28 }, 1.25);
+T("#q-a text:not(.sn-neg)", 2.71);
+tl.fromTo(".sn-pos", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.18 }, 4.62);
+T("#q-b text:not(.sn-pos)", 6.39);
+OUT("#q-a, #q-b", 8.38);
+T("#q-p1", 9.1); T("#q-p2", 9.78); T("#q-p3", 10.88);
+T("#q-c", 13.69);
+
+      OUT("#carga-palco", 15.26);
+      window.__timelines["carga"] = tl;
+    })();
+  </script>
+</template>

@@ -1132,9 +1132,12 @@
       }
 
       function render(conteudo) {
+        const vLocal = ((window.ROTA_VIDEOS || {})[c.id] || {})[k];
         const video = conteudo && conteudo.youtube
           ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(conteudo.youtube)}" title="${esc(aula.titulo)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
-          : `<div class="video video-vazio"><span>🎬</span><p>Vídeo em produção — estude pelo texto abaixo</p></div>`;
+          : vLocal
+            ? `<div class="video"><video controls playsinline preload="metadata" poster="${esc(vLocal.poster || "")}" src="${esc(vLocal.src)}" title="${esc(aula.titulo)}"></video></div>`
+            : `<div class="video video-vazio"><span>🎬</span><p>Vídeo em produção — estude pelo texto abaixo</p></div>`;
         const materiais = conteudo && conteudo.materiais && conteudo.materiais.length
           ? `<h3>Materiais</h3><ul class="materiais">${conteudo.materiais.map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener">📄 ${esc(x.nome)}</a></li>`).join("")}</ul>` : "";
         const temQuiz = !!quizDe(c.id, k);

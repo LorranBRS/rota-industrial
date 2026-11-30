@@ -1,0 +1,65 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #e9eef5; }
+#root svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.tr { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tr:not([stroke]) { stroke: #e9eef5; } .tr:not([stroke-width]) { stroke-width: 6; }
+.tt { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1px; }
+.tx { font-family: 'Inter', sans-serif; font-weight: 600; }
+.am { fill: #f5b300; } .am-s { stroke: #f5b300; }
+.pos { fill: #ef6b5b; } .neg { fill: #5aa9ff; } .neu { fill: #8d9bb0; }
+</style>
+  <div id="root" data-composition-id="atomo" data-width="1920" data-height="1080">
+    <div id="atomo-palco" style="position:absolute;inset:0">
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" fill="#e9eef5"><path class="tr dw orb" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M 180 560 a 420 150 0 1 0 840 0 a 420 150 0 1 0 -840 0" stroke-width="4" transform="rotate(0 600 560)"/><path class="tr dw orb" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M 180 560 a 420 150 0 1 0 840 0 a 420 150 0 1 0 -840 0" stroke-width="4" transform="rotate(60 600 560)"/><path class="tr dw orb" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M 180 560 a 420 150 0 1 0 840 0 a 420 150 0 1 0 -840 0" stroke-width="4" transform="rotate(-60 600 560)"/><g class="nc pos-n"><circle cx="600" cy="560" r="34" class="pos"/><text x="600" y="573" text-anchor="middle" class="tt" font-size="38" fill="#0f1d30">+</text></g><g class="nc neu-n"><circle cx="556" cy="530" r="34" class="neu"/></g><g class="nc pos-n"><circle cx="644" cy="532" r="34" class="pos"/><text x="644" y="545" text-anchor="middle" class="tt" font-size="38" fill="#0f1d30">+</text></g><g class="nc pos-n"><circle cx="560" cy="596" r="34" class="pos"/><text x="560" y="609" text-anchor="middle" class="tt" font-size="38" fill="#0f1d30">+</text></g><g class="nc neu-n"><circle cx="640" cy="598" r="34" class="neu"/></g><g class="nc neu-n"><circle cx="600" cy="498" r="34" class="neu"/></g><g class="nc pos-n"><circle cx="602" cy="624" r="34" class="pos"/><text x="602" y="637" text-anchor="middle" class="tt" font-size="38" fill="#0f1d30">+</text></g><g class="el" id="el0"><circle r="26" class="neg"/><text y="12" text-anchor="middle" class="tt" font-size="44" fill="#0f1d30">−</text></g><g class="el" id="el1"><circle r="26" class="neg"/><text y="12" text-anchor="middle" class="tt" font-size="44" fill="#0f1d30">−</text></g><g class="el" id="el2"><circle r="26" class="neg"/><text y="12" text-anchor="middle" class="tt" font-size="44" fill="#0f1d30">−</text></g>
+  <g id="a-r1"><line x1="680" y1="470" x2="1080" y2="300" class="tr" stroke-width="3"/><text x="1100" y="312" class="tt" font-size="64">NÚCLEO</text></g>
+  <g id="a-r2"><text x="1100" y="440" class="tx" font-size="48"><tspan class="pos">PRÓTONS</tspan> · carga positiva (+)</text></g>
+  <g id="a-r3"><text x="1100" y="530" class="tx" font-size="48"><tspan class="neu">NÊUTRONS</tspan> · sem carga (0)</text></g>
+  <g id="a-r4"><text x="1100" y="680" class="tx" font-size="48"><tspan class="neg">ELÉTRONS</tspan> · carga negativa (−)</text></g>
+
+  <g id="a-tab">
+  <g id="a-t1"><circle cx="1150" cy="360" r="40" class="pos"/><text x="1150" y="375" text-anchor="middle" class="tt" font-size="48" fill="#0f1d30">+</text><text x="1230" y="378" class="tt" font-size="64">PRÓTON <tspan class="tx" font-size="44" fill="#9fb0c4">· positivo</tspan></text></g>
+  <g id="a-t2"><circle cx="1150" cy="540" r="40" class="neu"/><text x="1150" y="555" text-anchor="middle" class="tt" font-size="44" fill="#0f1d30">0</text><text x="1230" y="558" class="tt" font-size="64">NÊUTRON <tspan class="tx" font-size="44" fill="#9fb0c4">· neutro</tspan></text></g>
+  <g id="a-t3"><circle cx="1150" cy="720" r="40" class="neg"/><text x="1150" y="735" text-anchor="middle" class="tt" font-size="56" fill="#0f1d30">−</text><text x="1230" y="738" class="tt" font-size="64">ELÉTRON <tspan class="tx" font-size="44" fill="#9fb0c4">· negativo</tspan></text></g>
+  </g>
+</svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+const D = (sel, t, dur) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: dur || 0.8, ease: "power2.inOut" }, t);
+const T = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.08 }, t);
+const S = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.06 }, t);
+const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, t);
+
+      
+S(".nc", 0.15);
+T("#a-r1", 2.05);
+T("#a-r2", 3.03);
+tl.fromTo(".pos-n circle", { stroke: "#f5b300", strokeWidth: 0 }, { strokeWidth: 8, duration: 0.2, yoyo: true, repeat: 1 }, 3.03);
+T("#a-r3", 5.19);
+tl.fromTo(".neu-n circle", { stroke: "#f5b300", strokeWidth: 0 }, { strokeWidth: 8, duration: 0.2, yoyo: true, repeat: 1 }, 5.19);
+D(".orb", 7.49, 0.9);
+// elétrons girando nas órbitas (posição calculada pelo tempo: determinístico)
+const els = [0, 1, 2].map((i) => document.querySelector("#el" + i));
+const ang = [0, 60, -60].map((a) => a * Math.PI / 180);
+const pos = (p) => els.forEach((e, i) => {
+  const th = p * Math.PI * 2 * (1.2 + i * 0.15) + i * 2.1;
+  const x = 420 * Math.cos(th), y = 150 * Math.sin(th);
+  e.setAttribute("transform", "translate(" + (600 + x * Math.cos(ang[i]) - y * Math.sin(ang[i])).toFixed(1) + "," + (560 + x * Math.sin(ang[i]) + y * Math.cos(ang[i])).toFixed(1) + ")");
+});
+pos(0);
+const pr = { p: 0 };
+tl.fromTo(pr, { p: 0 }, { p: 1, duration: 8.08, ease: "none", onUpdate: () => pos(pr.p) }, 9.28);
+S(".el", 9.28);
+T("#a-r4", 10.42);
+OUT("#a-r1, #a-r2, #a-r3, #a-r4", 12.28);
+T("#a-t1", 12.88); T("#a-t2", 14.18); T("#a-t3", 15.41);
+
+      OUT("#atomo-palco", 17.12);
+      window.__timelines["atomo"] = tl;
+    })();
+  </script>
+</template>

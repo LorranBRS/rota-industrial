@@ -1,10 +1,10 @@
 // Rota Industrial — service worker (app instalável e leitura offline)
 // Ao publicar mudanças no site, aumente VERSAO aqui E em ferramentas/gera_paginas.py (os ?v= precisam bater).
-const VERSAO = "rota-v11";
+const VERSAO = "rota-v12";
 const BASICO = [
   "./", "index.html", "cursos.html", "curso.html", "aula.html", "busca.html", "perfil.html", "ranking.html",
   "certificado.html", "verificar.html", "entrar.html", "ferramentas.html", "simulado.html", "anotacoes.html", "sobre.html", "offline.html", "manifest.webmanifest",
-  "assets/css/style.css?v=11", "assets/js/main.js?v=11", "assets/js/ferramentas.js?v=11", "assets/js/simulado.js?v=11", "data/cursos.js?v=11", "data/quizzes.js?v=11",
+  "assets/css/style.css?v=12", "assets/js/main.js?v=12", "assets/js/ferramentas.js?v=12", "assets/js/simulado.js?v=12", "data/cursos.js?v=12", "data/quizzes.js?v=12", "data/videos.js?v=12",
   "assets/icones/icone-192.png", "assets/icones/icone-512.png", "assets/icones/apple-touch-icon.png"
 ];
 
@@ -26,6 +26,8 @@ self.addEventListener("fetch", (e) => {
   // só o próprio site (Supabase e outros ficam sempre online) — exceto fontes do Google, que podem ficar em cache
   const fontes = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   if (url.origin !== location.origin && !fontes) return;
+  // vídeos: sempre direto da rede (são grandes e o navegador pede por partes)
+  if (/\.(mp4|webm)$/i.test(url.pathname)) return;
 
   // páginas: rede primeiro (conteúdo sempre novo), cache se estiver sem internet
   if (req.mode === "navigate") {

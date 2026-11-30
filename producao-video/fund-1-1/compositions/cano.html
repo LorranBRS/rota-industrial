@@ -1,0 +1,56 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #e9eef5; }
+#root svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.tr { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tr:not([stroke]) { stroke: #e9eef5; } .tr:not([stroke-width]) { stroke-width: 6; }
+.tt { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1px; }
+.tx { font-family: 'Inter', sans-serif; font-weight: 600; }
+.am { fill: #f5b300; } .am-s { stroke: #f5b300; }
+.pos { fill: #ef6b5b; } .neg { fill: #5aa9ff; } .neu { fill: #8d9bb0; }
+</style>
+  <div id="root" data-composition-id="cano" data-width="1920" data-height="1080">
+    <div id="cano-palco" style="position:absolute;inset:0">
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" fill="#e9eef5">
+  <rect x="180" y="380" width="1560" height="240" rx="20" fill="#5aa9ff" opacity="0" id="k-agua"/>
+  <path d="M 180 380 L 1740 380 M 180 620 L 1740 620" class="tr" stroke-width="12" id="k-cano"/>
+  <circle class="gt" id="gt0" r="18" fill="#8fd0ff"/><circle class="gt" id="gt1" r="18" fill="#8fd0ff"/><circle class="gt" id="gt2" r="18" fill="#8fd0ff"/><circle class="gt" id="gt3" r="18" fill="#8fd0ff"/><circle class="gt" id="gt4" r="18" fill="#8fd0ff"/><circle class="gt" id="gt5" r="18" fill="#8fd0ff"/><circle class="gt" id="gt6" r="18" fill="#8fd0ff"/><circle class="gt" id="gt7" r="18" fill="#8fd0ff"/><circle class="gt" id="gt8" r="18" fill="#8fd0ff"/><circle class="gt" id="gt9" r="18" fill="#8fd0ff"/><circle class="gt" id="gt10" r="18" fill="#8fd0ff"/><circle class="gt" id="gt11" r="18" fill="#8fd0ff"/><circle class="gt" id="gt12" r="18" fill="#8fd0ff"/><circle class="gt" id="gt13" r="18" fill="#8fd0ff"/><circle class="gt" id="gt14" r="18" fill="#8fd0ff"/><circle class="gt" id="gt15" r="18" fill="#8fd0ff"/>
+  <g id="k-reg"><path d="M 945 380 L 945 262 L 975 262 L 975 380" class="tr"/><g id="k-vol"><circle cx="960" cy="190" r="74" class="tr" stroke="#f5b300" stroke-width="10"/>
+    <path d="M 886 190 L 1034 190 M 960 116 L 960 264" class="tr" stroke="#f5b300" stroke-width="8"/><circle cx="960" cy="190" r="14" fill="#f5b300"/></g></g>
+  <text x="1070" y="214" class="tt" font-size="72" id="k-t1">REGISTRO</text>
+  <text x="180" y="760" class="tx" font-size="50" id="k-t2">ÁGUA <tspan fill="#9fb0c4">→</tspan> <tspan class="neg">ELÉTRONS LIVRES</tspan></text>
+  <text x="180" y="850" class="tx" font-size="50" id="k-t3">PRESSÃO <tspan fill="#9fb0c4">→</tspan> <tspan class="am">TENSÃO</tspan></text>
+</svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+const D = (sel, t, dur) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: dur || 0.8, ease: "power2.inOut" }, t);
+const T = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.08 }, t);
+const S = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)", stagger: 0.06 }, t);
+const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, t);
+
+      
+T("#k-cano", 0.05); tl.fromTo("#k-agua", { opacity: 0 }, { opacity: 0.28, duration: 0.5 }, 1.31);
+S(".gt", 2.71); T("#k-reg", 4.41); T("#k-t1", 4.61);
+tl.fromTo("#k-vol", { rotation: 0, svgOrigin: "960 190" }, { rotation: 270, svgOrigin: "960 190", duration: 1.0, ease: "power2.inOut" }, 4.3);
+const gt = Array.from({ length: 16 }, (_, i) => document.querySelector("#gt" + i));
+const g = { d: 0 };
+const anda = () => gt.forEach((e, i) => {
+  const x = 200 + (((i * 97) % 1520) + g.d) % 1520, y = 430 + ((i * 53) % 140);
+  e.setAttribute("cx", x.toFixed(1)); e.setAttribute("cy", y);
+});
+anda();
+tl.fromTo(g, { d: 0 }, { d: 2715, duration: 9.05, ease: "power1.in", onUpdate: anda }, 4.6);
+tl.to("#k-cano", { stroke: "#c8773a", duration: 0.5 }, 7.34);
+tl.to(".gt", { attr: { fill: "#5aa9ff" }, duration: 0.5 }, 8.6);
+tl.to("#k-agua", { opacity: 0.08, duration: 0.5 }, 8.6);
+T("#k-t2", 8.6); T("#k-t3", 10.45);
+
+      OUT("#cano-palco", 13.11);
+      window.__timelines["cano"] = tl;
+    })();
+  </script>
+</template>
