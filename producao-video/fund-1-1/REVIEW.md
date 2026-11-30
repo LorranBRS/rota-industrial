@@ -2,14 +2,15 @@
 
 ## Escolhas
 - Estilo A escolhido pelo usuário. Não construídos: B "Dentro do fio" (zoom contínuo) e C "Pergunta de obra" (cortes por forma). Ver STORYLINES.md.
-- Voz: Kokoro local, `pf_dora`, pt-BR, velocidade 0,85 (a 0,95 passava de 3,3 palavras/s, rápido demais para aula).
+- Voz v1: Kokoro local `pf_dora` — reprovada pelo usuário ("muito robotizada").
+- **Voz v2 (atual): VoiceStudio local**, motor OmniVoice, perfil **"Professora Rota Industrial" (id d86a7882)** — voz feminina desenhada (instruct `female, middle-aged, moderate pitch`, seed 42) e salva como perfil para soar igual em todas as aulas. Falas desaceleradas 8% com `atempo=0.92` (vinham a ~3,4 palavras/s). ~55 s de geração por fala no CPU.
 - Sem música: a biblioteca exige conta HeyGen. A narração é o relógio.
 - 8 cenas visuais, 15 falas, ~105 s. Pistas de animação estimadas pela posição da palavra na fala (a voz local não dá tempo por palavra).
 - O que se escreve "culomb" na fala aparece "COULOMB (C)" na tela, para a voz pronunciar certo.
 
 ## Medido
 - `check`: 0 erros, 0 avisos (lint, runtime, layout, movimento, contraste, ritmo, áudio).
-- Narração normalizada para −16 LUFS com pico máximo de −1,5 dBTP (filtro `loudnorm` do ffmpeg).
+- Narração normalizada com `loudnorm`; vídeo v2 medido em −13,1 LUFS, pico −1,4 dBFS.
 - Quadros conferidos no fim de cada fala (2 folhas de contato).
 
 ## Não verificado

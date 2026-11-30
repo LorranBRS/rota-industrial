@@ -36,15 +36,15 @@ const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 
 
       
 T("#q-a circle", 0.35); T("#q-b circle", 0.5);
-tl.fromTo(".sn-neg", { opacity: 0, x: -260, y: -120 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.28 }, 1.25);
-T("#q-a text:not(.sn-neg)", 2.71);
-tl.fromTo(".sn-pos", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.18 }, 4.62);
-T("#q-b text:not(.sn-pos)", 6.39);
-OUT("#q-a, #q-b", 8.38);
-T("#q-p1", 9.1); T("#q-p2", 9.78); T("#q-p3", 10.88);
-T("#q-c", 13.69);
+tl.fromTo(".sn-neg", { opacity: 0, x: -260, y: -120 }, { opacity: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.28 }, 1.21);
+T("#q-a text:not(.sn-neg)", 2.6);
+tl.fromTo(".sn-pos", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.18 }, 4.42);
+T("#q-b text:not(.sn-pos)", 6.11);
+OUT("#q-a, #q-b", 8.05);
+T("#q-p1", 8.77); T("#q-p2", 9.44); T("#q-p3", 10.52);
+T("#q-c", 13.27);
 
-      OUT("#carga-palco", 15.26);
+      OUT("#carga-palco", 14.82);
       window.__timelines["carga"] = tl;
     })();
   </script>

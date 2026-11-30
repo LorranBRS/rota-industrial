@@ -8,6 +8,10 @@ import json, os, subprocess, math
 AQUI = os.path.dirname(os.path.abspath(__file__))
 os.chdir(AQUI)
 R = {c["id"]: c for c in json.load(open("roteiro.json", encoding="utf-8"))}
+VOZ = "assets/voz-vs-ritmo"   # narração do VoiceStudio (perfil "Professora Rota Industrial"); antes: assets/voz (Kokoro)
+for _id, _c in R.items():  # duração real de cada fala, medida no arquivo
+    _c["dur"] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                      f"{VOZ}/{_id}.wav"], capture_output=True, text=True).stdout.strip())
 PRE, POS = 0.35, 0.65           # respiro antes e depois de cada fala
 FIM_EXTRA = 1.8                 # segura o último quadro
 
@@ -46,7 +50,7 @@ def narracao():
     partes, filt = [], []
     for nome, falas in CENAS:
         for f in falas:
-            partes.append(f"assets/voz/{f}.wav")
+            partes.append(f"{VOZ}/{f}.wav")
     cmd = ["ffmpeg", "-loglevel", "error", "-y"]
     for p in partes:
         cmd += ["-i", p]

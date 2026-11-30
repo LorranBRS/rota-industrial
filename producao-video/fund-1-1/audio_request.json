@@ -1,0 +1,72 @@
+{
+ "provider": "gemini",
+ "tts_model": "gemini-3.8-flash-tts",
+ "voice": "Sulafat",
+ "lang": "pt-BR",
+ "style": "Professora brasileira de eletricidade, voz calorosa e didática, ritmo calmo e natural, como quem explica para um aluno iniciante. Pausas curtas entre as frases. Sotaque neutro do Brasil.",
+ "lines": [
+  {
+   "id": "s01",
+   "text": "Você liga o interruptor, e a lâmpada acende na hora. Mas, afinal, o que é que anda dentro do fio?"
+  },
+  {
+   "id": "s02",
+   "text": "Para responder, vamos descer até a menor parte da matéria: o átomo."
+  },
+  {
+   "id": "s03",
+   "text": "No centro do átomo fica o núcleo, com os prótons, de carga positiva, e os nêutrons, sem carga."
+  },
+  {
+   "id": "s04",
+   "text": "Ao redor do núcleo giram os elétrons, que têm carga negativa."
+  },
+  {
+   "id": "s05",
+   "text": "Então: próton, positivo. Nêutron, neutro. Elétron, negativo."
+  },
+  {
+   "id": "s06",
+   "text": "No cobre e no alumínio, os elétrons da última camada ficam fracamente presos. Eles pulam de átomo em átomo: são os elétrons livres."
+  },
+  {
+   "id": "s07",
+   "text": "Quando aplicamos uma tensão nas pontas do fio, esses elétrons passam a andar todos no mesmo sentido."
+  },
+  {
+   "id": "s08",
+   "text": "Esse movimento ordenado de elétrons livres é a corrente elétrica."
+  },
+  {
+   "id": "s09",
+   "text": "Pense num cano cheio de água. A água já está lá dentro. Basta abrir o registro para ela andar."
+  },
+  {
+   "id": "s10",
+   "text": "No fio é igual: os elétrons já estão no cobre. A tensão é o que faz eles andarem."
+  },
+  {
+   "id": "s11",
+   "text": "Um corpo que ganha elétrons fica com carga negativa. Um corpo que perde elétrons fica com carga positiva."
+  },
+  {
+   "id": "s12",
+   "text": "Cargas iguais se repelem. Cargas diferentes se atraem. A carga elétrica é medida em coulomb."
+  },
+  {
+   "id": "s13",
+   "text": "No trabalho, isso explica por que os cabos são de cobre, e por que se usa pulseira antiestática para mexer em placas eletrônicas."
+  },
+  {
+   "id": "s14",
+   "text": "Resumindo: a tensão empurra os elétrons livres do fio, e esse movimento é a corrente elétrica."
+  },
+  {
+   "id": "s15",
+   "text": "Agora, faça o teste rápido logo abaixo do vídeo. Até a próxima aula!"
+  }
+ ],
+ "bgm": {
+  "mode": "none"
+ }
+}

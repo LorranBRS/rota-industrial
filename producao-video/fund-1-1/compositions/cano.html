@@ -34,8 +34,8 @@ const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 
 
       
 T("#k-cano", 0.05); tl.fromTo("#k-agua", { opacity: 0 }, { opacity: 0.28, duration: 0.5 }, 1.31);
-S(".gt", 2.71); T("#k-reg", 4.41); T("#k-t1", 4.61);
-tl.fromTo("#k-vol", { rotation: 0, svgOrigin: "960 190" }, { rotation: 270, svgOrigin: "960 190", duration: 1.0, ease: "power2.inOut" }, 4.3);
+S(".gt", 2.72); T("#k-reg", 4.43); T("#k-t1", 4.63);
+tl.fromTo("#k-vol", { rotation: 0, svgOrigin: "960 190" }, { rotation: 270, svgOrigin: "960 190", duration: 1.0, ease: "power2.inOut" }, 4.32);
 const gt = Array.from({ length: 16 }, (_, i) => document.querySelector("#gt" + i));
 const g = { d: 0 };
 const anda = () => gt.forEach((e, i) => {
@@ -43,13 +43,13 @@ const anda = () => gt.forEach((e, i) => {
   e.setAttribute("cx", x.toFixed(1)); e.setAttribute("cy", y);
 });
 anda();
-tl.fromTo(g, { d: 0 }, { d: 2715, duration: 9.05, ease: "power1.in", onUpdate: anda }, 4.6);
-tl.to("#k-cano", { stroke: "#c8773a", duration: 0.5 }, 7.34);
-tl.to(".gt", { attr: { fill: "#5aa9ff" }, duration: 0.5 }, 8.6);
-tl.to("#k-agua", { opacity: 0.08, duration: 0.5 }, 8.6);
-T("#k-t2", 8.6); T("#k-t3", 10.45);
+tl.fromTo(g, { d: 0 }, { d: 2638, duration: 8.79, ease: "power1.in", onUpdate: anda }, 4.62);
+tl.to("#k-cano", { stroke: "#c8773a", duration: 0.5 }, 7.37);
+tl.to(".gt", { attr: { fill: "#5aa9ff" }, duration: 0.5 }, 8.56);
+tl.to("#k-agua", { opacity: 0.08, duration: 0.5 }, 8.56);
+T("#k-t2", 8.56); T("#k-t3", 10.32);
 
-      OUT("#cano-palco", 13.11);
+      OUT("#cano-palco", 12.87);
       window.__timelines["cano"] = tl;
     })();
   </script>

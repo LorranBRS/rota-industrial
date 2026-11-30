@@ -36,8 +36,8 @@ const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 
 
       
 T("#c-fio", 0.05); S(".cu", 0.15);
-D(".camada", 2.99, 0.6);
-tl.fromTo(".camada", { stroke: "#c8773a" }, { stroke: "#f5b300", duration: 0.3 }, 4.34);
+D(".camada", 2.9, 0.6);
+tl.fromTo(".camada", { stroke: "#c8773a" }, { stroke: "#f5b300", duration: 0.3 }, 4.21);
 // elétrons livres: andam ao acaso e depois em ordem (peso w de 0 a 1)
 const lv = Array.from({ length: 22 }, (_, i) => document.querySelector("#lv" + i));
 const seed = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
@@ -51,17 +51,17 @@ const desenha = () => lv.forEach((e, i) => {
   e.setAttribute("transform", "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ")");
 });
 st.drift = 0; desenha();
-S(".lv", 5.96);
-tl.fromTo(st, { t: 0 }, { t: 22.65, duration: 22.65, ease: "none", onUpdate: desenha }, 0);
-tl.fromTo(st, { w: 0 }, { w: 1, duration: 0.8, ease: "power2.inOut", onUpdate: desenha }, 14.78);
-tl.fromTo(st, { drift: 0 }, { drift: 2046, duration: 7.87, ease: "none", onUpdate: desenha }, 14.78);
-T("#c-livres", 7.65);
-OUT("#c-livres", 10.1);
-S("#c-menos, #c-mais", 11.56); T("#c-tensao", 11.56);
-D("#c-seta", 15.74, 0.5); D("#c-seta2", 16.14, 0.2);
-T("#c-fundo-corr", 17.65); T("#c-corr", 20.79);
+S(".lv", 5.78);
+tl.fromTo(st, { t: 0 }, { t: 22.56, duration: 22.56, ease: "none", onUpdate: desenha }, 0);
+tl.fromTo(st, { w: 0 }, { w: 1, duration: 0.8, ease: "power2.inOut", onUpdate: desenha }, 14.59);
+tl.fromTo(st, { drift: 0 }, { drift: 2071, duration: 7.97, ease: "none", onUpdate: desenha }, 14.59);
+T("#c-livres", 7.41);
+OUT("#c-livres", 9.81);
+S("#c-menos, #c-mais", 11.3); T("#c-tensao", 11.3);
+D("#c-seta", 15.58, 0.5); D("#c-seta2", 15.98, 0.2);
+T("#c-fundo-corr", 17.5); T("#c-corr", 20.69);
 
-      OUT("#cobre-palco", 22.41);
+      OUT("#cobre-palco", 22.32);
       window.__timelines["cobre"] = tl;
     })();
   </script>
