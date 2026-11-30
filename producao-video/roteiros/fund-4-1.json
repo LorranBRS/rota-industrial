@@ -1,0 +1,29 @@
+{"id":"fund-4-1","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"4-1","kicker":"FUNDAMENTOS · AULA 11",
+"cenas":[
+ {"tipo":"titulo","linhas":["PRIMEIRA","LEI DE OHM"],"destaque":"LEI DE OHM",
+  "sub":{"texto":"A lei mais usada da elétrica","palavra":"mais usada"},
+  "falas":[{"id":"s01","fala":"Esta é a lei mais usada da elétrica. Georg Ohm descobriu que, num resistor, a corrente é proporcional à tensão aplicada."}]},
+ {"tipo":"formula","formula":"U = R · I","tam":190,
+  "simbolos":[{"simbolo":"I = U / R","texto":"achar a corrente","palavra":"corrente"},{"simbolo":"R = U / I","texto":"achar a resistência","palavra":"resistência"}],
+  "falas":[{"id":"s02","fala":"Tensão é resistência vezes corrente. Daí saem as outras duas: corrente é tensão dividida pela resistência, e resistência é tensão dividida pela corrente."}]},
+ {"tipo":"diagrama","svg":"circuito-simples","titulo":"O CIRCUITO BÁSICO",
+  "legenda":{"texto":"A fonte dá a tensão, o resistor limita a corrente","palavra":"limita"},
+  "falas":[{"id":"s03","fala":"No circuito mais simples, a fonte fornece a tensão, e o resistor limita a corrente."}]},
+ {"tipo":"formula","formula":"I = U / R","tam":150,
+  "exemplo":{"palavra":"vinte e dois","linhas":[{"texto":"R = 22 Ω ligado em U = 12 V","palavra":"vinte e dois"},{"texto":"I = 12 / 22 = 0,545 A (545 mA)","destaque":"0,545 A","palavra":"zero vírgula"}]},
+  "falas":[{"id":"s04","fala":"Exemplo: um resistor de vinte e dois ohms ligado em doze volts. A corrente é doze dividido por vinte e dois: zero vírgula cinco quatro cinco ampère."}]},
+ {"tipo":"alerta","titulo":"CUIDADO COM AS UNIDADES","texto":"Converta tudo para V, A e Ω antes de calcular: kΩ × 1.000 · mA ÷ 1.000.","destaque":["V, A e Ω"],
+  "falas":[{"id":"s05","fala":"Cuidado com as unidades: antes de calcular, converta tudo para volt, ampère e ohm. Quilo-ohm, vezes mil. Miliampère, dividido por mil."}]},
+ {"tipo":"lista","titulo":"NO CAMPO","itens":[
+   {"titulo":"Curto-circuito","texto":"R quase zero → corrente enorme","palavra":"curto","cor":"pos"},
+   {"titulo":"127 V × 220 V","texto":"mesma potência, mais corrente em 127 V","palavra":"tensão menor","cor":"am"},
+   {"titulo":"Pele molhada","texto":"menos resistência → mais corrente no corpo","palavra":"pele molhada","cor":"neg"}],
+  "falas":[{"id":"s06","fala":"No campo, a lei explica o curto-circuito, com resistência quase zero e corrente enorme. Explica por que tensão menor exige mais corrente. E por que pele molhada é mais perigosa."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"U = R × I","destaque":"U = R × I","palavra":"tensão é"},
+   {"texto":"Converta as unidades antes","palavra":"converta"},
+   {"texto":"Curto: R ≈ 0, corrente enorme","palavra":"curto"}],
+  "falas":[
+   {"id":"s07","fala":"Resumindo: tensão é resistência vezes corrente. Converta as unidades antes. E no curto, a resistência some e a corrente explode."},
+   {"id":"s08","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

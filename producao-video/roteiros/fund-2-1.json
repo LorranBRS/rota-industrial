@@ -1,0 +1,30 @@
+{"id":"fund-2-1","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"2-1","kicker":"FUNDAMENTOS · AULA 5",
+"cenas":[
+ {"tipo":"pergunta","texto":"DE ONDE VEM A TENSÃO?","destaque":"TENSÃO","palavra":"de onde",
+  "apoio":{"texto":"Fontes geradoras transformam outra energia em energia elétrica.","palavra":"transformam"},
+  "falas":[{"id":"s01","fala":"Sem diferença de potencial não há corrente. Mas de onde vem a tensão? Das fontes geradoras, que transformam outro tipo de energia em energia elétrica."}]},
+ {"tipo":"diagrama","svg":"fontes-tensao","titulo":"SEIS FONTES DE TENSÃO","eixo":"y",
+  "partes":[{"palavra":"química","ate":0.5},{"palavra":"térmica","fala":"s03","ate":1}],
+  "falas":[
+   {"id":"s02","fala":"São seis formas. Química, nas pilhas e baterias. Magnética, nos geradores. Térmica, nos termopares."},
+   {"id":"s03","fala":"Térmica, já vimos. Pressão, no acendedor do fogão. Luminosa, nas placas solares. E mecânica, pelo atrito."}]},
+ {"tipo":"lista","titulo":"A MAIS IMPORTANTE: MAGNÉTICA","destaque":"MAGNÉTICA","itens":[
+   {"titulo":"Hidrelétricas","texto":"a água gira o gerador","palavra":"água","cor":"neg"},
+   {"titulo":"Termelétricas","texto":"o vapor gira o gerador","palavra":"vapor","cor":"pos"},
+   {"titulo":"Eólicas","texto":"o vento gira o gerador","palavra":"vento","cor":"verde"}],
+  "falas":[
+   {"id":"s04","fala":"A mais importante é a magnética. Quase toda a energia vem de geradores movidos por água, vapor ou vento."},
+   {"id":"s05","fala":"Em todos eles o princípio é o mesmo: girar ímãs perto de bobinas. Isso é a indução eletromagnética."}]},
+ {"tipo":"lista","titulo":"NO TRABALHO DE CAMPO","itens":[
+   {"titulo":"Termopar","texto":"milivolts que variam com a temperatura","palavra":"termopar","marca":"T"},
+   {"titulo":"Baterias","texto":"painéis, nobreaks e emergência","palavra":"baterias","marca":"B"},
+   {"titulo":"Solar","texto":"um dos mercados que mais crescem","palavra":"solar","marca":"S"}],
+  "falas":[{"id":"s06","fala":"No campo, você vai encontrar o termopar medindo temperatura em fornos, baterias em nobreaks, e a energia solar, um dos mercados que mais crescem para eletricistas."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Fontes transformam energia em tensão","palavra":"transformam"},
+   {"texto":"Seis tipos: química, magnética, térmica…","palavra":"seis"},
+   {"texto":"A rede vem de geradores: magnética","destaque":"magnética","palavra":"magnética"}],
+  "falas":[
+   {"id":"s07","fala":"Resumindo: as fontes transformam energia em tensão, existem seis tipos, e a energia da rede vem da indução magnética."},
+   {"id":"s08","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

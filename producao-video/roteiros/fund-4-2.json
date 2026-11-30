@@ -1,0 +1,28 @@
+{"id":"fund-4-2","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"4-2","kicker":"FUNDAMENTOS · AULA 12",
+"cenas":[
+ {"tipo":"titulo","linhas":["SEGUNDA","LEI DE OHM"],"destaque":"SEGUNDA",
+  "sub":{"texto":"Quanto resiste um fio?","palavra":"fio"},
+  "falas":[{"id":"s01","fala":"A Segunda Lei de Ohm calcula a resistência de um fio, a partir do material, do comprimento e da grossura."}]},
+ {"tipo":"formula","formula":"R = ρ · L / A","tam":170,
+  "simbolos":[{"simbolo":"ρ","texto":"resistividade","palavra":"resistividade"},{"simbolo":"L","texto":"comprimento (m)","palavra":"comprimento"},{"simbolo":"A","texto":"seção (mm²)","palavra":"seção"}],
+  "exemplo":{"palavra":"dobrar","linhas":[{"texto":"Dobrou o comprimento → dobra a resistência","palavra":"dobrar o comprimento"},{"texto":"Dobrou a seção → resistência cai pela metade","palavra":"dobrar a seção"}]},
+  "falas":[{"id":"s02","fala":"A resistência é a resistividade vezes o comprimento, dividida pela seção. Dobrar o comprimento dobra a resistência. Dobrar a seção corta pela metade."}]},
+ {"tipo":"formula","formula":"R = 0,0172 × 100 / 2,5","tam":110,
+  "exemplo":{"palavra":"cinquenta metros","linhas":[{"texto":"Carga a 50 m · ida e volta = 100 m · cabo 2,5 mm²","palavra":"cinquenta metros"},{"texto":"R = 0,688 Ω  →  com 20 A: queda de 13,8 V","destaque":"13,8 V","palavra":"vinte ampères","fala":"s04"},{"texto":"Em 220 V: 6,3 %, acima do limite de 4 %","destaque":"6,3 %","palavra":"seis vírgula","fala":"s04"}]},
+  "falas":[
+   {"id":"s03","fala":"Exemplo: uma carga a cinquenta metros do quadro, com cabo de cobre de dois e meio. A corrente vai e volta: são cem metros de fio."},
+   {"id":"s04","fala":"A resistência dá zero vírgula seis oito ohm. Com vinte ampères, a queda é de treze vírgula oito volts: seis vírgula três por cento, acima do limite de quatro."}]},
+ {"tipo":"diagrama","svg":"queda-tensao","titulo":"SOLUÇÃO: CABO DE 4 mm²",
+  "legenda":{"texto":"R = 0,43 Ω → queda de 8,6 V (3,9 %): resolvido","destaque":"resolvido","palavra":"quatro milímetros"},
+  "falas":[{"id":"s05","fala":"Trocando para quatro milímetros quadrados, a resistência cai, e a queda fica em três vírgula nove por cento. Resolvido."}]},
+ {"tipo":"alerta","titulo":"LIÇÃO PRÁTICA","texto":"Em distâncias longas, quem manda na escolha do cabo é a queda de tensão.","destaque":"queda de tensão",
+  "apoio":{"texto":"Motor com tensão baixa esquenta e perde torque.","palavra":"motores"},
+  "falas":[{"id":"s06","fala":"Lição prática: em distâncias longas, quem manda na escolha do cabo é a queda de tensão. Motores com tensão baixa esquentam e perdem força."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"R = ρ × L / A","destaque":"R = ρ × L / A","palavra":"resistividade"},
+   {"texto":"Some ida e volta do fio","palavra":"ida e a volta"},
+   {"texto":"Queda de tensão até 4 % nos circuitos","palavra":"quatro"}],
+  "falas":[
+   {"id":"s07","fala":"Resumindo: a resistência é resistividade vezes comprimento sobre seção. Some a ida e a volta do fio. E mantenha a queda de tensão até quatro por cento."},
+   {"id":"s08","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

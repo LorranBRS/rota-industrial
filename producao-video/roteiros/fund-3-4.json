@@ -1,0 +1,32 @@
+{"id":"fund-3-4","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"3-4","kicker":"FUNDAMENTOS · AULA 10",
+"cenas":[
+ {"tipo":"titulo","linhas":["CONDUTORES","E ISOLANTES"],"destaque":"CONDUTORES",
+  "sub":{"texto":"Quem deixa a corrente passar, e quem segura","palavra":"deixa"},
+  "falas":[{"id":"s01","fala":"Alguns materiais deixam a corrente passar com facilidade, outros seguram. São os condutores e os isolantes."}]},
+ {"tipo":"lista","titulo":"RESISTIVIDADE (Ω·mm²/m)","itens":[
+   {"titulo":"Prata · 0,016","texto":"contatos de relés e contatores","palavra":"prata","cor":"cinza","marca":"Ag"},
+   {"titulo":"Cobre · 0,0172","texto":"cabos e barramentos","palavra":"cobre","cor":"cobre","marca":"Cu"},
+   {"titulo":"Alumínio · 0,028","texto":"redes aéreas: mais leve e barato","palavra":"alumínio","fala":"s03","cor":"neg","marca":"Al"},
+   {"titulo":"Níquel-cromo · 1,1","texto":"resistências de aquecimento","palavra":"níquel","fala":"s03","cor":"pos","marca":"Ni"}],
+  "falas":[
+   {"id":"s02","fala":"Nos condutores, a facilidade se mede pela resistividade: quanto menor, melhor. A prata é a melhor, e o cobre vem logo atrás, nos cabos."},
+   {"id":"s03","fala":"O alumínio conduz pior, mas é leve e barato, por isso domina nas redes. E o níquel-cromo resiste muito, ótimo para aquecer."}]},
+ {"tipo":"lista","titulo":"ISOLANTES","itens":[
+   {"titulo":"PVC, borracha, EPR, XLPE","texto":"isolação de cabos","palavra":"cabos","cor":"am"},
+   {"titulo":"Porcelana, vidro, mica","texto":"isoladores","palavra":"porcelana","cor":"neg"},
+   {"titulo":"Rigidez dielétrica","texto":"tensão máxima antes de romper · ex.: 0,6/1 kV","palavra":"rigidez","cor":"pos"}],
+  "falas":[{"id":"s04","fala":"Os isolantes quase não têm elétrons livres: o PVC e a borracha dos cabos, a porcelana e o vidro. Mas todo isolante tem um limite, a rigidez dielétrica, antes de romper."}]},
+ {"tipo":"pergunta","texto":"SEMICONDUTORES: NO MEIO DO CAMINHO","destaque":"SEMICONDUTORES","tam":100,
+  "apoio":{"texto":"Silício: diodos, transistores, LEDs e placas solares.","palavra":"silício"},
+  "falas":[{"id":"s05","fala":"No meio do caminho estão os semicondutores, como o silício, base de diodos, transistores, LEDs e placas solares."}]},
+ {"tipo":"alerta","titulo":"ATENÇÃO","texto":"Água com sais, madeira úmida e o corpo humano conduzem.","destaque":"conduzem",
+  "apoio":{"texto":"\"Isolante\" só vale seco, limpo e íntegro.","palavra":"seco"},
+  "falas":[{"id":"s06","fala":"Atenção: água com sais minerais, madeira úmida e o corpo humano conduzem. Isolante só é isolante enquanto está seco, limpo e inteiro."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Menor resistividade = melhor condutor","palavra":"menor"},
+   {"texto":"Todo isolante tem um limite de tensão","destaque":"limite","palavra":"limite"},
+   {"texto":"Molhado, quase tudo conduz","palavra":"molhado"}],
+  "falas":[
+   {"id":"s07","fala":"Resumindo: menor resistividade é melhor condutor, todo isolante tem limite de tensão, e molhado, quase tudo conduz."},
+   {"id":"s08","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

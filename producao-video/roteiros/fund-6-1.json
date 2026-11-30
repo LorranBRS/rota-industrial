@@ -1,0 +1,33 @@
+{"id":"fund-6-1","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"6-1","kicker":"FUNDAMENTOS · AULA 17",
+"cenas":[
+ {"tipo":"titulo","linhas":["POTÊNCIA","ELÉTRICA"],"destaque":"POTÊNCIA",
+  "sub":{"texto":"A rapidez com que a energia se transforma · watt (W)","palavra":"rapidez"},
+  "falas":[{"id":"s01","fala":"Potência é a rapidez com que a energia é transformada em calor, luz ou movimento. A unidade é o watt."}]},
+ {"tipo":"formula","formula":"P = U · I","tam":190,
+  "simbolos":[{"simbolo":"P = R · I²","texto":"com resistência e corrente","palavra":"resistência vezes"},{"simbolo":"P = U² / R","texto":"com tensão e resistência","palavra":"ao quadrado dividida"}],
+  "falas":[{"id":"s02","fala":"Potência é tensão vezes corrente. Juntando com a Lei de Ohm, também é resistência vezes corrente ao quadrado, ou tensão ao quadrado dividida pela resistência."}]},
+ {"tipo":"lista","titulo":"OUTRAS UNIDADES","itens":[
+   {"titulo":"1 kW = 1.000 W","palavra":"quilowatt","marca":"kW"},
+   {"titulo":"1 cv ≈ 736 W","palavra":"cavalo","marca":"cv","cor":"cobre"},
+   {"titulo":"1 HP ≈ 746 W","palavra":"HP","marca":"HP","cor":"neg"}],
+  "falas":[{"id":"s03","fala":"Nas placas de motores aparecem outras unidades: o quilowatt, mil watts. O cavalo-vapor, setecentos e trinta e seis. E o HP, setecentos e quarenta e seis watts.","tts":"Nas placas de motores aparecem outras unidades: o quilowatt, mil watts. O cavalo-vapor, setecentos e trinta e seis. E o agá-pê, setecentos e quarenta e seis watts."}]},
+ {"tipo":"comparacao",
+  "esq":{"titulo":"EM 220 V","cor":"verde","palavra":"duzentos e vinte","itens":[{"texto":"5.500 / 220 = 25 A","destaque":"25 A","palavra":"vinte e cinco"}]},
+  "dir":{"titulo":"EM 127 V","cor":"pos","palavra":"cento e vinte e sete","fala":"s05","itens":[{"texto":"5.500 / 127 = 43,3 A","destaque":"43,3 A","palavra":"quarenta e três","fala":"s05"},{"texto":"cabo e disjuntor bem maiores","palavra":"maiores","fala":"s05"}]},
+  "falas":[
+   {"id":"s04","fala":"Exemplo: um chuveiro de cinco mil e quinhentos watts em duzentos e vinte volts puxa vinte e cinco ampères."},
+   {"id":"s05","fala":"O mesmo chuveiro em cento e vinte e sete volts puxaria quarenta e três ampères, exigindo cabo e disjuntor bem maiores. Por isso chuveiros potentes são de duzentos e vinte."}]},
+ {"tipo":"formula","formula":"P = 100 × 0,1² = 1 W","tam":130,
+  "exemplo":{"palavra":"um quarto","linhas":[{"texto":"Resistor de 1/4 W → queima","destaque":"queima","palavra":"um quarto"},{"texto":"Use um de 2 W, com folga","destaque":"2 W","palavra":"dois watts"}]},
+  "falas":[{"id":"s06","fala":"Outro: um resistor de cem ohms com zero vírgula um ampère dissipa um watt. Um resistor de um quarto de watt queimaria. Use um de dois watts, com folga."}]},
+ {"tipo":"pergunta","texto":"POTÊNCIA → CORRENTE → CABO → DISJUNTOR","destaque":"POTÊNCIA","tam":96,
+  "apoio":{"texto":"A potência da placa é o começo do dimensionamento.","palavra":"placa"},
+  "falas":[{"id":"s07","fala":"A potência da placa do equipamento é o começo de tudo: com ela você acha a corrente, e com a corrente escolhe o cabo e o disjuntor."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"P = U × I, em watt","destaque":"P = U × I","palavra":"tensão vezes"},
+   {"texto":"Tensão maior, corrente menor","palavra":"tensão maior"},
+   {"texto":"Potência define cabo e disjuntor","palavra":"cabo"}],
+  "falas":[
+   {"id":"s08","fala":"Resumindo: potência é tensão vezes corrente. Com tensão maior, a corrente cai. E a potência define o cabo e o disjuntor."},
+   {"id":"s09","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

@@ -1,0 +1,33 @@
+{"id":"fund-5-2","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"5-2","kicker":"FUNDAMENTOS · AULA 14",
+"cenas":[
+ {"tipo":"titulo","linhas":["CIRCUITO","EM SÉRIE"],"destaque":"SÉRIE",
+  "sub":{"texto":"Um depois do outro: um único caminho","palavra":"único caminho"},
+  "falas":[{"id":"s01","fala":"No circuito em série, os componentes são ligados um depois do outro, formando um único caminho para a corrente."}]},
+ {"tipo":"diagrama","svg":"serie","titulo":"Req = R₁ + R₂ + R₃",
+  "falas":[{"id":"s02","fala":"A resistência equivalente é simplesmente a soma de todas as resistências."}]},
+ {"tipo":"lista","titulo":"AS REGRAS","itens":[
+   {"titulo":"A corrente é a mesma em todos","palavra":"corrente é a mesma","cor":"neg"},
+   {"titulo":"A tensão se divide: U = U₁ + U₂ + U₃","palavra":"divide","cor":"am"},
+   {"titulo":"O maior resistor fica com mais tensão","palavra":"maior","cor":"pos"},
+   {"titulo":"Um abriu, tudo para","palavra":"abrir","fala":"s04","cor":"pos"}],
+  "falas":[
+   {"id":"s03","fala":"As regras: a corrente é a mesma em todos. A tensão da fonte se divide entre eles, e o maior resistor fica com a maior parte."},
+   {"id":"s04","fala":"E se um componente abrir, todo o circuito para."}]},
+ {"tipo":"formula","formula":"10 + 20 + 30 = 60 Ω","tam":130,
+  "exemplo":{"palavra":"doze volts","linhas":[{"texto":"Fonte de 12 V → I = 12 / 60 = 0,2 A","destaque":"0,2 A","palavra":"doze volts"},{"texto":"U₁ = 2 V · U₂ = 4 V · U₃ = 6 V","palavra":"dois, quatro","fala":"s06"},{"texto":"2 + 4 + 6 = 12 V ✓","destaque":"12 V ✓","palavra":"somam","fala":"s06"}]},
+  "falas":[
+   {"id":"s05","fala":"Exemplo: dez, vinte e trinta ohms em série dão sessenta. Numa fonte de doze volts, a corrente é zero vírgula dois ampère."},
+   {"id":"s06","fala":"As tensões ficam em dois, quatro e seis volts, que somam os doze da fonte. Confere."}]},
+ {"tipo":"lista","titulo":"ONDE APARECE","itens":[
+   {"titulo":"Botões de emergência","texto":"qualquer um que abrir desliga a máquina","palavra":"emergência","cor":"pos"},
+   {"titulo":"Divisor de tensão","texto":"eletrônica","palavra":"divisor","cor":"neg"},
+   {"titulo":"Pisca-pisca antigo","texto":"uma lâmpada queimada apagava todas","palavra":"pisca","cor":"am"}],
+  "falas":[{"id":"s07","fala":"Na prática: botões de emergência ficam em série, e qualquer um desliga a máquina. Também no divisor de tensão, e no pisca-pisca antigo, em que uma lâmpada queimada apagava todas."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Req = soma das resistências","palavra":"soma"},
+   {"texto":"Corrente igual, tensão dividida","destaque":["igual","dividida"],"palavra":"igual"},
+   {"texto":"Abriu um, para tudo","palavra":"abriu"}],
+  "falas":[
+   {"id":"s08","fala":"Resumindo: em série, a resistência equivalente é a soma, a corrente é igual e a tensão se divide. Abriu um, para tudo."},
+   {"id":"s09","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

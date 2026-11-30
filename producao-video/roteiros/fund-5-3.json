@@ -1,0 +1,32 @@
+{"id":"fund-5-3","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"5-3","kicker":"FUNDAMENTOS · AULA 15",
+"cenas":[
+ {"tipo":"titulo","linhas":["CIRCUITO","EM PARALELO"],"destaque":"PARALELO",
+  "sub":{"texto":"Todos nos mesmos dois pontos: vários caminhos","palavra":"vários caminhos"},
+  "falas":[{"id":"s01","fala":"No circuito em paralelo, todos os componentes ficam ligados nos mesmos dois pontos. A corrente tem vários caminhos."}]},
+ {"tipo":"diagrama","svg":"paralelo","titulo":"1/Req = 1/R₁ + 1/R₂ + 1/R₃",
+  "legenda":{"texto":"Atalho para dois: Req = (R₁ × R₂) / (R₁ + R₂)","palavra":"dois resistores"},
+  "falas":[{"id":"s02","fala":"Aqui somamos os inversos. Para dois resistores, há um atalho: o produto dividido pela soma."}]},
+ {"tipo":"lista","titulo":"AS REGRAS","itens":[
+   {"titulo":"A tensão é a mesma em todos","palavra":"tensão é a mesma","cor":"am"},
+   {"titulo":"A corrente se divide: I = I₁ + I₂","palavra":"divide","cor":"neg"},
+   {"titulo":"Req é menor que o menor resistor","palavra":"menor que","cor":"verde"},
+   {"titulo":"Um abriu, os outros continuam","palavra":"abrir","fala":"s04","cor":"verde"}],
+  "falas":[
+   {"id":"s03","fala":"As regras: a tensão é a mesma em todos. A corrente total se divide entre eles. E a resistência equivalente é sempre menor que o menor resistor."},
+   {"id":"s04","fala":"Se um componente abrir, os outros continuam funcionando."}]},
+ {"tipo":"formula","formula":"(6 × 3) / (6 + 3) = 2 Ω","tam":120,
+  "exemplo":{"palavra":"doze volts","linhas":[{"texto":"Fonte de 12 V → I total = 12 / 2 = 6 A","destaque":"6 A","palavra":"doze volts"},{"texto":"I₁ = 2 A · I₂ = 4 A  →  2 + 4 = 6 A ✓","destaque":"6 A ✓","palavra":"dois ampères","fala":"s06"}]},
+  "falas":[
+   {"id":"s05","fala":"Exemplo: seis e três ohms em paralelo dão dois ohms. Numa fonte de doze volts, a corrente total é seis ampères."},
+   {"id":"s06","fala":"Ela se divide em dois ampères e quatro ampères, que somam os seis. Confere."}]},
+ {"tipo":"alerta","titulo":"NA INSTALAÇÃO","texto":"Tomadas e lâmpadas ficam em paralelo: cada aparelho ligado SOMA corrente no circuito.","destaque":"SOMA",
+  "apoio":{"texto":"Por isso o disjuntor desarma quando ligamos muita coisa junto.","palavra":"disjuntor"},
+  "falas":[{"id":"s07","fala":"Toda instalação usa o paralelo: tomadas e lâmpadas recebem a mesma tensão. E cada aparelho ligado soma corrente. Por isso o disjuntor desarma quando ligamos muita coisa junto."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Tensão igual, corrente dividida","destaque":["igual","dividida"],"palavra":"igual"},
+   {"texto":"Req menor que o menor resistor","palavra":"menor"},
+   {"texto":"Cada aparelho soma corrente","palavra":"soma"}],
+  "falas":[
+   {"id":"s08","fala":"Resumindo: em paralelo, a tensão é igual e a corrente se divide, a equivalente é menor que o menor resistor, e cada aparelho soma corrente."},
+   {"id":"s09","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

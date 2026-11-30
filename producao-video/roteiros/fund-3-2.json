@@ -1,0 +1,34 @@
+{"id":"fund-3-2","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"3-2","kicker":"FUNDAMENTOS · AULA 8",
+"cenas":[
+ {"tipo":"titulo","linhas":["TENSÃO","ELÉTRICA"],"destaque":"TENSÃO",
+  "sub":{"texto":"A \"pressão elétrica\" que empurra a corrente · volt (V)","palavra":"pressão"},
+  "falas":[{"id":"s01","fala":"Tensão elétrica é o nome prático da diferença de potencial. É a pressão elétrica que empurra a corrente pelo circuito, medida em volt."}]},
+ {"tipo":"lista","titulo":"MÚLTIPLOS","itens":[
+   {"titulo":"milivolt · mV = 0,001 V","texto":"termopares e sensores","palavra":"milivolt","marca":"mV","cor":"verde"},
+   {"titulo":"volt · V","texto":"pilhas, comandos, tomadas","palavra":"o volt","marca":"V","cor":"am"},
+   {"titulo":"quilovolt · kV = 1.000 V","texto":"redes de distribuição, 13,8 kV","palavra":"quilovolt","marca":"kV","cor":"pos"}],
+  "falas":[{"id":"s02","fala":"O milivolt, um milésimo de volt, aparece em termopares e sensores. O volt, em pilhas e tomadas. E o quilovolt, mil volts, nas redes de distribuição."}]},
+ {"tipo":"lista","titulo":"TENSÕES DO DIA A DIA","itens":[
+   {"titulo":"1,5 V","texto":"pilha comum","palavra":"pilha"},
+   {"titulo":"12 e 24 V (CC)","texto":"baterias e comandos de CLP","palavra":"baterias"},
+   {"titulo":"127 e 220 V (CA)","texto":"tomadas","palavra":"tomadas"},
+   {"titulo":"380 e 440 V (CA)","texto":"motores industriais","palavra":"motores"}],
+  "falas":[{"id":"s03","fala":"No dia a dia: um volt e meio na pilha, doze e vinte e quatro volts nas baterias e comandos, cento e vinte e sete e duzentos e vinte nas tomadas, e trezentos e oitenta nos motores industriais."}]},
+ {"tipo":"diagrama","svg":"medicao-tensao-corrente","titulo":"COMO MEDIR: EM PARALELO",
+  "partes":[{"palavra":"paralelo","ate":0.5},{"ate":1,"palavra":"não precisa","fala":"s04"}],
+  "falas":[{"id":"s04","fala":"A tensão é medida em paralelo: as ponteiras tocam os dois pontos, e não precisa abrir o circuito."}]},
+ {"tipo":"lista","titulo":"PASSO A PASSO","itens":[
+   {"titulo":"Seletor em V~ ou V⎓","texto":"escala acima do valor esperado","palavra":"seletor"},
+   {"titulo":"Preta no COM, vermelha no VΩ","palavra":"preta"},
+   {"titulo":"Toque os dois pontos e leia","palavra":"toque"}],
+  "falas":[{"id":"s05","fala":"Coloque o seletor em alternada ou contínua, numa escala acima do esperado. Ponteira preta no COM, vermelha no V ômega. Toque os dois pontos e leia."}]},
+ {"tipo":"alerta","titulo":"SEGURANÇA","texto":"Instrumento e ponteiras precisam da categoria certa para o local: CAT III ou CAT IV.","destaque":["CAT III","CAT IV"],
+  "falas":[{"id":"s06","fala":"Antes, confira se o instrumento e as ponteiras têm a categoria de segurança certa para o local, CAT três ou CAT quatro."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Tensão = DDP, em volt","palavra":"volt"},
+   {"texto":"Mede-se em paralelo, sem abrir o circuito","destaque":"paralelo","palavra":"paralelo"},
+   {"texto":"Escala certa e categoria certa","palavra":"categoria"}],
+  "falas":[
+   {"id":"s07","fala":"Resumindo: tensão é a diferença de potencial, em volt. Mede-se em paralelo, com a escala e a categoria certas."},
+   {"id":"s08","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

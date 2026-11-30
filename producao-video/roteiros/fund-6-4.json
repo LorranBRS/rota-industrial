@@ -1,0 +1,30 @@
+{"id":"fund-6-4","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"6-4","kicker":"FUNDAMENTOS · AULA 20",
+"cenas":[
+ {"tipo":"titulo","linhas":["RENDIMENTO"],"destaque":"RENDIMENTO",
+  "sub":{"texto":"Nenhuma máquina é perfeita","palavra":"nenhuma"},
+  "falas":[{"id":"s01","fala":"Nenhuma máquina é perfeita. Todo equipamento recebe uma potência e entrega só uma parte dela como trabalho útil. O resto são perdas, quase sempre calor."}]},
+ {"tipo":"formula","formula":"η = P útil / P total","tam":150,
+  "simbolos":[{"simbolo":"η","texto":"rendimento (× 100 = %)","palavra":"rendimento"},{"simbolo":"Perdas","texto":"P total − P útil","palavra":"perdas"}],
+  "falas":[{"id":"s02","fala":"O rendimento é a potência útil dividida pela potência total. E as perdas são a diferença entre elas."}]},
+ {"tipo":"formula","formula":"7,5 / 8,5 = 0,88 → 88 %","tam":120,
+  "exemplo":{"palavra":"um quilowatt","fala":"s04","linhas":[{"texto":"Perdas: 8,5 − 7,5 = 1 kW virando calor","destaque":"1 kW","palavra":"um quilowatt","fala":"s04"},{"texto":"Por isso o motor tem ventilador e aletas","palavra":"ventilador","fala":"s04"}]},
+  "falas":[
+   {"id":"s03","fala":"Exemplo: um motor absorve oito e meio quilowatts e entrega sete e meio no eixo. O rendimento é de oitenta e oito por cento."},
+   {"id":"s04","fala":"As perdas são de um quilowatt virando calor. É por isso que o motor tem ventilador e aletas."}]},
+ {"tipo":"lista","titulo":"VALORES TÍPICOS","itens":[
+   {"titulo":"Transformador · 97 a 99 %","palavra":"transformador","cor":"verde","marca":"T"},
+   {"titulo":"Motor de alto rendimento · 85 a 96 %","palavra":"motor","cor":"neg","marca":"M"},
+   {"titulo":"Fonte chaveada · 80 a 92 %","palavra":"fonte","cor":"am","marca":"F"},
+   {"titulo":"Lâmpada incandescente · menos de 5 %","palavra":"incandescente","cor":"pos","marca":"L"}],
+  "falas":[{"id":"s05","fala":"Para comparar: transformadores passam de noventa e sete por cento. Motores de alto rendimento, até noventa e seis. Fontes chaveadas, uns noventa. E a lâmpada incandescente, menos de cinco."}]},
+ {"tipo":"pergunta","texto":"MOTOR MAIS EFICIENTE SE PAGA EM MESES","destaque":"SE PAGA","tam":100,
+  "apoio":{"texto":"Na indústria, os motores consomem a maior parte da energia.","palavra":"indústria"},
+  "falas":[{"id":"s06","fala":"Na indústria, os motores consomem a maior parte da energia. Trocar um motor antigo por um de alto rendimento, ou usar inversor, pode se pagar em poucos meses."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Rendimento = útil ÷ total","palavra":"útil"},
+   {"texto":"Perdas viram calor","palavra":"calor"},
+   {"texto":"Eficiência economiza dinheiro","destaque":"dinheiro","palavra":"economiza"}],
+  "falas":[
+   {"id":"s07","fala":"Resumindo: rendimento é a potência útil sobre a total, as perdas viram calor, e eficiência economiza dinheiro."},
+   {"id":"s08","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

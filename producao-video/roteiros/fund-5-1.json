@@ -1,0 +1,27 @@
+{"id":"fund-5-1","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"5-1","kicker":"FUNDAMENTOS · AULA 13",
+"cenas":[
+ {"tipo":"titulo","linhas":["RESISTORES"],"destaque":"RESISTORES",
+  "sub":{"texto":"Limitar corrente, dividir tensão, gerar calor","palavra":"limitar"},
+  "falas":[{"id":"s01","fala":"O resistor é um componente feito para ter um valor de resistência definido. Ele serve para limitar a corrente, dividir a tensão e gerar calor."}]},
+ {"tipo":"lista","titulo":"TIPOS","itens":[
+   {"titulo":"Fixos","texto":"carbono, filme metálico, fio","palavra":"fixos","cor":"am"},
+   {"titulo":"Variáveis","texto":"potenciômetro e trimpot","palavra":"variáveis","cor":"neg"},
+   {"titulo":"NTC e PTC","texto":"mudam com a temperatura: proteção de motores","palavra":"temperatura","cor":"pos"},
+   {"titulo":"LDR","texto":"muda com a luz: fotocélulas","palavra":"luz","cor":"verde"}],
+  "falas":[{"id":"s02","fala":"Existem resistores fixos, de carbono ou de fio. Variáveis, como o potenciômetro. E dependentes: o NTC e o PTC mudam com a temperatura, e o LDR muda com a luz."}]},
+ {"tipo":"diagrama","svg":"resistor-cores","titulo":"CÓDIGO DE CORES",
+  "legenda":{"texto":"1ª e 2ª faixas = dígitos · 3ª = multiplicador · 4ª = tolerância","palavra":"terceira"},
+  "falas":[{"id":"s03","fala":"O valor vem pintado no corpo, em faixas coloridas. A primeira e a segunda faixas são os dígitos, a terceira é o multiplicador, e a quarta é a tolerância."}]},
+ {"tipo":"formula","formula":"4 · 7 × 100 = 4.700 Ω","tam":120,
+  "exemplo":{"palavra":"amarelo","linhas":[{"texto":"Amarelo (4) · violeta (7) · vermelho (× 100) · ouro (± 5 %)","palavra":"amarelo"},{"texto":"= 4,7 kΩ ± 5 %","destaque":"4,7 kΩ","palavra":"quatro vírgula sete"}]},
+  "falas":[{"id":"s04","fala":"Exemplo: amarelo é quatro, violeta é sete, vermelho multiplica por cem, e ouro é cinco por cento. Quatro mil e setecentos ohms, ou quatro vírgula sete quilo-ohms."}]},
+ {"tipo":"alerta","titulo":"POTÊNCIA DO RESISTOR","texto":"Todo resistor tem uma potência máxima: 1/4 W, 1/2 W, 5 W... Se dissipar mais, queima.","destaque":"queima",
+  "falas":[{"id":"s05","fala":"Além do valor em ohms, todo resistor tem uma potência máxima, como um quarto de watt. Se dissipar mais que isso, ele queima."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Resistor limita corrente e divide tensão","palavra":"limita"},
+   {"texto":"Faixas: dígito, dígito, multiplicador, tolerância","palavra":"faixas"},
+   {"texto":"Respeite a potência máxima","destaque":"potência","palavra":"potência"}],
+  "falas":[
+   {"id":"s06","fala":"Resumindo: o resistor limita a corrente, as faixas dão dígito, dígito, multiplicador e tolerância, e a potência máxima precisa ser respeitada."},
+   {"id":"s07","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

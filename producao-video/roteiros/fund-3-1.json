@@ -1,0 +1,37 @@
+{"id":"fund-3-1","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"3-1","kicker":"FUNDAMENTOS · AULA 7",
+"cenas":[
+ {"tipo":"titulo","linhas":["CORRENTE","ELÉTRICA"],"destaque":"CORRENTE",
+  "sub":{"texto":"Movimento ordenado de cargas, empurradas pela DDP","palavra":"movimento"},
+  "falas":[{"id":"s01","fala":"Corrente elétrica é o movimento ordenado de cargas através de um condutor. Nos metais, são os elétrons livres, empurrados pela diferença de potencial."}]},
+ {"tipo":"formula","formula":"I = Q / t","tam":170,
+  "simbolos":[{"simbolo":"I","texto":"corrente (A)","palavra":"corrente"},{"simbolo":"Q","texto":"carga (C)","palavra":"carga"},{"simbolo":"t","texto":"tempo (s)","palavra":"tempo"}],
+  "exemplo":{"palavra":"um ampère","linhas":[{"texto":"1 A = 1 coulomb passando por segundo","destaque":"1 A","palavra":"um ampère"}]},
+  "falas":[{"id":"s02","fala":"A corrente é a carga que passa dividida pelo tempo. Um ampère é um coulomb passando a cada segundo.","tts":"A corrente é a carga que passa dividida pelo tempo. Um ampère é um culômb passando a cada segundo."}]},
+ {"tipo":"diagrama","svg":"circuito-simples","titulo":"SENTIDO REAL × CONVENCIONAL",
+  "legenda":{"texto":"Elétrons: do − para o +  ·  Diagramas: do + para o −","palavra":"diagramas","fala":"s04"},
+  "falas":[
+   {"id":"s03","fala":"Os elétrons andam do polo negativo para o positivo. Esse é o sentido real."},
+   {"id":"s04","fala":"Mas, por razões históricas, nos diagramas usamos o sentido convencional, do positivo para o negativo. O resultado dos cálculos é o mesmo."}]},
+ {"tipo":"lista","titulo":"EFEITOS DA CORRENTE","itens":[
+   {"titulo":"Térmico","texto":"chuveiro, ferro de passar, fusível","palavra":"térmico","cor":"pos"},
+   {"titulo":"Luminoso","texto":"lâmpadas","palavra":"luminoso","cor":"am"},
+   {"titulo":"Magnético","texto":"motores, contatores, transformadores","palavra":"magnético","cor":"neg"},
+   {"titulo":"Químico","texto":"carga de baterias","palavra":"químico","cor":"verde"},
+   {"titulo":"Fisiológico","texto":"o choque elétrico","palavra":"fisiológico","cor":"pos"}],
+  "falas":[{"id":"s05","fala":"A corrente produz efeitos: térmico, no chuveiro; luminoso, nas lâmpadas; magnético, nos motores; químico, na carga de baterias; e fisiológico, que é o choque."}]},
+ {"tipo":"lista","titulo":"VALORES DE REFERÊNCIA","itens":[
+   {"titulo":"LED indicador · 20 mA","palavra":"LED","marca":"mA","cor":"verde"},
+   {"titulo":"Chuveiro 5.500 W · 25 A","palavra":"chuveiro","marca":"A","cor":"am"},
+   {"titulo":"Motor de 10 cv · ~15 A","palavra":"motor","marca":"A","cor":"neg"}],
+  "falas":[{"id":"s06","fala":"Para ter noção: um LED indicador usa vinte miliampères. Um chuveiro de cinco mil e quinhentos watts, vinte e cinco ampères. E um motor de dez cavalos, cerca de quinze ampères."}]},
+ {"tipo":"alerta","titulo":"SEGURANÇA","texto":"Algumas dezenas de miliampères pelo corpo podem matar. Por isso o DR desarma com 30 mA.","destaque":["dezenas de miliampères","30 mA"],
+  "apoio":{"texto":"Medir: multímetro em série, ou alicate amperímetro sem abrir o circuito.","palavra":"alicate"},
+  "falas":[{"id":"s07","fala":"Atenção: algumas dezenas de miliampères pelo corpo já podem ser fatais. Por isso o DR desarma com trinta. Para medir corrente, use o multímetro em série, ou o alicate amperímetro."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Corrente = carga por tempo, em ampère","palavra":"ampère"},
+   {"texto":"Nos diagramas: do + para o −","palavra":"diagramas"},
+   {"texto":"Poucos mA pelo corpo já são perigosos","destaque":"perigosos","palavra":"perigosos"}],
+  "falas":[
+   {"id":"s08","fala":"Resumindo: corrente é carga por tempo, medida em ampère. Nos diagramas, vai do positivo para o negativo. E poucos miliampères pelo corpo já são perigosos."},
+   {"id":"s09","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

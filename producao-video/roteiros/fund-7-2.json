@@ -1,0 +1,27 @@
+{"id":"fund-7-2","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"7-2","kicker":"FUNDAMENTOS · AULA 22",
+"cenas":[
+ {"tipo":"titulo","linhas":["ALICATE","AMPERÍMETRO"],"destaque":"ALICATE",
+  "sub":{"texto":"Medindo corrente sem desligar nada","palavra":"sem abrir"},
+  "falas":[{"id":"s01","fala":"O alicate amperímetro mede a corrente pelo campo magnético em volta do fio. Basta abraçar o condutor, sem abrir o circuito."}]},
+ {"tipo":"diagrama","svg":"alicate","titulo":"REGRA DE OURO: UM CONDUTOR SÓ",
+  "partes":[{"palavra":"apenas um","ate":0.5},{"palavra":"fase e neutro","ate":1}],
+  "falas":[{"id":"s02","fala":"Regra de ouro: abrace apenas um condutor. Se abraçar fase e neutro juntos, as correntes têm sentidos opostos, os campos se cancelam, e o alicate mostra zero."}]},
+ {"tipo":"pergunta","texto":"O ZERO QUE ACHA FUGA","destaque":"FUGA","palavra":"zero",
+  "apoio":{"texto":"Fase + neutro juntos mostrando alguns mA = fuga para o terra (DR desarmando?)","palavra":"miliampères"},
+  "falas":[{"id":"s03","fala":"Mas esse zero ajuda. Abrace fase e neutro de um circuito: se aparecerem alguns miliampères, existe fuga para o terra. É provável causa de DR desarmando."}]},
+ {"tipo":"lista","titulo":"NO DIA A DIA","itens":[
+   {"titulo":"Motor × placa","texto":"está em sobrecarga?","palavra":"motor","cor":"am"},
+   {"titulo":"Fases equilibradas?","texto":"quadros trifásicos","palavra":"fases","cor":"neg"},
+   {"titulo":"Disjuntor × carga real","palavra":"disjuntor","cor":"verde"}],
+  "falas":[{"id":"s04","fala":"No dia a dia: compare a corrente do motor com a da placa, verifique o equilíbrio entre as fases, e confira se o disjuntor combina com a carga real."}]},
+ {"tipo":"alerta","titulo":"TRUE RMS","texto":"Inversores, LEDs e fontes deformam a onda. Alicates comuns erram: prefira True RMS.","destaque":"True RMS",
+  "apoio":{"texto":"Medindo tensão pelas ponteiras: as mesmas regras de borne, seletor e categoria.","palavra":"ponteiras"},
+  "falas":[{"id":"s05","fala":"Cargas eletrônicas, como inversores e LEDs, deformam a onda, e alicates comuns erram. Prefira os modelos True RMS. E pelas ponteiras, valem as mesmas regras do multímetro.","tts":"Cargas eletrônicas, como inversores e LEDs, deformam a onda, e alicates comuns erram. Prefira os modelos tru-erre-eme-ésse. E pelas ponteiras, valem as mesmas regras do multímetro."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Abrace um condutor só","palavra":"condutor"},
+   {"texto":"Fase + neutro = acha fuga","palavra":"fuga"},
+   {"texto":"Carga eletrônica: True RMS","destaque":"True RMS","palavra":"carga eletrônica"}],
+  "falas":[
+   {"id":"s06","fala":"Resumindo: abrace um condutor só, fase e neutro juntos acham fuga, e com carga eletrônica use um alicate de verdadeiro valor eficaz."},
+   {"id":"s07","fala":"Parabéns, você terminou Fundamentos de Eletricidade! Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

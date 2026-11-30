@@ -1,0 +1,32 @@
+{"id":"fund-1-2","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"1-2","kicker":"FUNDAMENTOS · AULA 2",
+"cenas":[
+ {"tipo":"pergunta","texto":"POR QUE O PENTE ATRAI O PAPEL?","destaque":"PENTE","palavra":"pente",
+  "falas":[{"id":"s01","fala":"Você passa um pente no cabelo seco, aproxima de pedacinhos de papel, e eles grudam no pente. Por quê?"}]},
+ {"tipo":"titulo","linhas":["ELETRIZAÇÃO","DOS CORPOS"],"destaque":"ELETRIZAÇÃO",
+  "sub":{"texto":"Ganhar ou perder elétrons: 3 formas","palavra":"três formas"},
+  "falas":[{"id":"s02","fala":"Um corpo fica carregado quando ganha ou perde elétrons. Isso se chama eletrização, e acontece de três formas."}]},
+ {"tipo":"diagrama","svg":"eletrizacao","titulo":"ATRITO · CONTATO · INDUÇÃO",
+  "partes":[{"palavra":"esfregar","ate":0.36},{"palavra":"encosta","fala":"s04","ate":0.68},{"palavra":"aproximado","fala":"s05","ate":1}],
+  "falas":[
+   {"id":"s03","fala":"Por atrito: ao esfregar dois materiais diferentes, um arranca elétrons do outro. Os dois ficam com cargas opostas."},
+   {"id":"s04","fala":"Por contato: um corpo carregado encosta num corpo neutro, e as cargas se dividem. Os dois ficam com o mesmo sinal."},
+   {"id":"s05","fala":"Por indução: o corpo carregado é aproximado, sem encostar, e as cargas do outro corpo se reorganizam."}]},
+ {"tipo":"lista","titulo":"COMPARANDO","itens":[
+   {"titulo":"Atrito","texto":"precisa esfregar · sinais opostos","palavra":"atrito","cor":"am"},
+   {"titulo":"Contato","texto":"precisa encostar · sinais iguais","palavra":"contato","cor":"neg"},
+   {"titulo":"Indução","texto":"sem encostar · sinal oposto ao do indutor","palavra":"indução","cor":"pos"}],
+  "falas":[{"id":"s06","fala":"Resumindo: no atrito, os sinais ficam opostos. No contato, ficam iguais. Na indução, nem precisa encostar."}]},
+ {"tipo":"alerta","titulo":"NO TRABALHO","texto":"A carga do seu corpo pode queimar placas de CLP, inversores e computadores.","destaque":"queimar placas",
+  "apoio":{"texto":"Use pulseira antiestática ligada ao terra.","palavra":"pulseira"},
+  "falas":[{"id":"s07","fala":"No trabalho, a carga acumulada no seu corpo, ao andar no carpete ou com roupa sintética, pode queimar placas eletrônicas. Por isso existe a pulseira antiestática."}]},
+ {"tipo":"pergunta","texto":"ATERRAR = DAR UM CAMINHO SEGURO PARA AS CARGAS","destaque":"CAMINHO SEGURO","tam":96,
+  "apoio":{"texto":"Caminhões-tanque e esteiras industriais também são aterrados.","palavra":"caminhões"},
+  "falas":[{"id":"s08","fala":"Pelo mesmo motivo, caminhões-tanque e esteiras são aterrados. Aterrar é dar um caminho seguro para as cargas escoarem."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Eletrizar = ganhar ou perder elétrons","palavra":"ganhar ou perder"},
+   {"texto":"Atrito, contato e indução","destaque":["Atrito","contato","indução"],"palavra":"atrito"},
+   {"texto":"Estática queima eletrônica: aterre-se","palavra":"estática"}],
+  "falas":[
+   {"id":"s09","fala":"Então: eletrizar é ganhar ou perder elétrons, por atrito, contato ou indução. E a eletricidade estática pede cuidado com a eletrônica."},
+   {"id":"s10","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

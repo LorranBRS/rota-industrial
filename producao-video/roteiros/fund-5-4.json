@@ -1,0 +1,29 @@
+{"id":"fund-5-4","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"5-4","kicker":"FUNDAMENTOS · AULA 16",
+"cenas":[
+ {"tipo":"titulo","linhas":["CIRCUITO","MISTO"],"destaque":"MISTO",
+  "sub":{"texto":"Partes em série e partes em paralelo","palavra":"partes"},
+  "falas":[{"id":"s01","fala":"O circuito misto tem partes em série e partes em paralelo. A técnica é simplificar por etapas, até sobrar um único resistor."}]},
+ {"tipo":"diagrama","svg":"misto","titulo":"R1 EM SÉRIE COM (R2 ∥ R3)",
+  "legenda":{"texto":"R1 = 4 Ω · R2 = 6 Ω · R3 = 12 Ω · fonte de 24 V","palavra":"vinte e quatro"},
+  "falas":[{"id":"s02","fala":"Exemplo: um resistor de quatro ohms em série com um paralelo de seis e doze ohms, numa fonte de vinte e quatro volts."}]},
+ {"tipo":"lista","titulo":"REDUZINDO","itens":[
+   {"titulo":"Paralelo: (6 × 12) / 18 = 4 Ω","palavra":"paralelo","marca":"1"},
+   {"titulo":"Série: 4 + 4 = 8 Ω","palavra":"série","marca":"2"},
+   {"titulo":"Corrente total: 24 / 8 = 3 A","palavra":"corrente total","marca":"3"}],
+  "falas":[{"id":"s03","fala":"Primeiro, o paralelo: seis com doze dá quatro ohms. Depois, a série: quatro mais quatro, oito ohms. A corrente total é vinte e quatro dividido por oito: três ampères."}]},
+ {"tipo":"lista","titulo":"VOLTANDO","itens":[
+   {"titulo":"Em R1: 4 × 3 = 12 V","palavra":"em R1","marca":"4","cor":"neg"},
+   {"titulo":"No paralelo: 24 − 12 = 12 V","palavra":"no paralelo","marca":"5","cor":"neg"},
+   {"titulo":"I₂ = 2 A · I₃ = 1 A → 3 A ✓","palavra":"dois e um","marca":"6","cor":"verde"}],
+  "falas":[{"id":"s04","fala":"Agora voltamos: em R1 ficam doze volts, e no paralelo, os outros doze. As correntes são dois e um ampère, que somam os três. Confere.","tts":"Agora voltamos: em érre um ficam doze volts, e no paralelo, os outros doze. As correntes são dois e um ampère, que somam os três. Confere."}]},
+ {"tipo":"pergunta","texto":"O CIRCUITO DE TOMADAS É MISTO","destaque":"MISTO","tam":104,
+  "apoio":{"texto":"Aparelhos em paralelo, todos em série com o cabo que vem do quadro.","palavra":"cabo"},
+  "falas":[{"id":"s05","fala":"Na vida real, o circuito de tomadas é misto: os aparelhos estão em paralelo, mas todos em série com o cabo que vem do quadro. É daí que vem a queda de tensão."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Reduza por etapas, de dentro para fora","palavra":"etapas"},
+   {"texto":"Ache a corrente total e volte","palavra":"volte"},
+   {"texto":"Confira se as somas batem","destaque":"somas","palavra":"confira"}],
+  "falas":[
+   {"id":"s06","fala":"Resumindo: reduza por etapas, ache a corrente total, volte calculando cada parte, e confira se as somas batem."},
+   {"id":"s07","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

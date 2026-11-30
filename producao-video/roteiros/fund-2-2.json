@@ -1,0 +1,36 @@
+{"id":"fund-2-2","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"2-2","kicker":"FUNDAMENTOS · AULA 6",
+"cenas":[
+ {"tipo":"titulo","linhas":["CORRENTE CONTÍNUA","X ALTERNADA"],"destaque":["CONTÍNUA","ALTERNADA"],
+  "sub":{"texto":"A pilha e a tomada não funcionam do mesmo jeito","palavra":"pilha"},
+  "falas":[{"id":"s01","fala":"A pilha do controle remoto e a tomada da parede fornecem energia de jeitos diferentes. Uma é contínua, a outra é alternada."}]},
+ {"tipo":"diagrama","svg":"cc-ca",
+  "partes":[{"palavra":"contínua","ate":0.5},{"palavra":"alternada","fala":"s03","ate":1}],
+  "falas":[
+   {"id":"s02","fala":"Na corrente contínua, a polaridade é fixa: um polo é sempre positivo e o outro sempre negativo. A corrente anda sempre no mesmo sentido."},
+   {"id":"s03","fala":"Na corrente alternada, a polaridade inverte o tempo todo. A forma da onda é uma senoide."}]},
+ {"tipo":"comparacao",
+  "esq":{"titulo":"CC","sub":"V⎓ · VDC","cor":"neg","palavra":"contínua","itens":[{"texto":"pilhas, baterias, solar","palavra":"pilhas"},{"texto":"eletrônica e CLP em 24 V","palavra":"eletrônica"}]},
+  "dir":{"titulo":"CA","sub":"V~ · VAC","cor":"am","palavra":"alternada","fala":"s05","itens":[{"texto":"tomadas, motores, indústria","palavra":"tomadas","fala":"s05"},{"texto":"60 Hz: inverte 120 vezes por segundo","palavra":"sessenta","fala":"s05"}]},
+  "falas":[
+   {"id":"s04","fala":"A corrente contínua vem de pilhas, baterias e placas solares, e alimenta a eletrônica e os comandos de CLP em vinte e quatro volts."},
+   {"id":"s05","fala":"A corrente alternada está nas tomadas, nos motores e nas indústrias. No Brasil, são sessenta hertz: ela inverte cento e vinte vezes por segundo."}]},
+ {"tipo":"pergunta","texto":"POR QUE A REDE É EM CA?","destaque":"CA","palavra":"por que",
+  "apoio":{"texto":"Transformadores elevam e reduzem a tensão: alta tensão na transmissão = menos perdas.","palavra":"transformadores"},
+  "falas":[{"id":"s06","fala":"E por que a rede é em corrente alternada? Porque com transformadores dá para elevar e reduzir a tensão. Transmitir em alta tensão tem menos perdas."}]},
+ {"tipo":"lista","titulo":"TENSÕES NO BRASIL","itens":[
+   {"titulo":"127 V e 220 V","texto":"casas e comércio","palavra":"casas","marca":"BT"},
+   {"titulo":"220, 380 e 440 V","texto":"indústria","palavra":"indústrias","marca":"BT"},
+   {"titulo":"13,8 kV e 34,5 kV","texto":"distribuição (média tensão)","palavra":"distribuição","marca":"MT"},
+   {"titulo":"138 kV a 750 kV","texto":"transmissão (alta tensão)","palavra":"transmissão","marca":"AT"}],
+  "falas":[{"id":"s07","fala":"Nas casas, cento e vinte e sete e duzentos e vinte volts. Nas indústrias, até quatrocentos e quarenta. Na distribuição, treze mil e oitocentos volts. E na transmissão, centenas de milhares de volts."}]},
+ {"tipo":"alerta","titulo":"DICA DE CAMPO","texto":"Antes de medir, confira o seletor: V~ para alternada, V⎓ para contínua.","destaque":["V~","V⎓"],
+  "apoio":{"texto":"Medir CA na escala de CC dá leitura errada.","palavra":"leitura errada"},
+  "falas":[{"id":"s08","fala":"Dica de campo: antes de medir, confira se o multímetro está na escala certa. Medir alternada na escala de contínua dá leitura errada."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"CC: polaridade fixa, mesmo sentido","palavra":"contínua"},
+   {"texto":"CA: inverte 120 vezes por segundo","palavra":"alternada"},
+   {"texto":"Rede em CA por causa do transformador","destaque":"transformador","palavra":"transformador"}],
+  "falas":[
+   {"id":"s09","fala":"Resumindo: a contínua tem polaridade fixa, a alternada inverte cento e vinte vezes por segundo, e a rede é alternada por causa do transformador."},
+   {"id":"s10","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

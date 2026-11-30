@@ -1,0 +1,28 @@
+{"id":"fund-3-3","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"3-3","kicker":"FUNDAMENTOS · AULA 9",
+"cenas":[
+ {"tipo":"titulo","linhas":["RESISTÊNCIA","ELÉTRICA"],"destaque":"RESISTÊNCIA",
+  "sub":{"texto":"A oposição à passagem da corrente · ohm (Ω)","palavra":"oposição"},
+  "falas":[{"id":"s01","fala":"Resistência elétrica é a oposição que um material faz à passagem da corrente. Os elétrons esbarram nos átomos, e parte da energia vira calor. A unidade é o ohm."}]},
+ {"tipo":"lista","titulo":"DO QUE DEPENDE","itens":[
+   {"titulo":"Material","texto":"cobre < alumínio < ferro","palavra":"material","cor":"cobre"},
+   {"titulo":"Comprimento","texto":"fio mais longo → mais resistência","palavra":"comprimento","cor":"am"},
+   {"titulo":"Seção (bitola)","texto":"fio mais grosso → menos resistência","palavra":"grosso","cor":"neg"},
+   {"titulo":"Temperatura","texto":"metal mais quente → mais resistência","palavra":"quente","cor":"pos"}],
+  "falas":[{"id":"s02","fala":"Ela depende do material, já que o cobre resiste menos que o ferro. Do comprimento: fio mais longo, mais resistência. Da seção: fio mais grosso, menos resistência. E da temperatura: metal quente, mais resistência."}]},
+ {"tipo":"comparacao",
+  "esq":{"titulo":"RESISTÊNCIA BOA","cor":"verde","palavra":"às vezes","itens":[{"texto":"resistência do chuveiro","palavra":"chuveiro"},{"texto":"resistores da eletrônica","palavra":"resistores"}]},
+  "dir":{"titulo":"RESISTÊNCIA RUIM","cor":"pos","palavra":"problema","fala":"s04","itens":[{"texto":"cabo fino demais: aquece e derruba a tensão","palavra":"cabos finos","fala":"s04"},{"texto":"mau contato: esquenta e causa incêndio","palavra":"mau contato","fala":"s04"}]},
+  "falas":[
+   {"id":"s03","fala":"Às vezes queremos resistência, como no chuveiro e nos resistores da eletrônica."},
+   {"id":"s04","fala":"Outras vezes, ela é um problema. Cabos finos demais aquecem. E mau contato em bornes e emendas esquenta: é causa clássica de incêndio."}]},
+ {"tipo":"alerta","titulo":"COMO MEDIR","texto":"Resistência se mede SEMPRE com o circuito desligado.","destaque":"desligado",
+  "apoio":{"texto":"Isolação de motores e cabos (MΩ): megômetro, de 500 V a 5 kV.","palavra":"megômetro"},
+  "falas":[{"id":"s05","fala":"Resistência se mede sempre com o circuito desligado, senão o ohmímetro pode queimar. Para a isolação de motores e cabos, usa-se o megômetro."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Resistência se mede em ohm (Ω)","palavra":"ohm"},
+   {"texto":"Material, comprimento, seção, temperatura","palavra":"material"},
+   {"texto":"Mau contato = calor = risco de incêndio","destaque":"incêndio","palavra":"mau contato"}],
+  "falas":[
+   {"id":"s06","fala":"Resumindo: resistência se mede em ohm, depende do material, do comprimento, da seção e da temperatura, e mau contato é risco de incêndio."},
+   {"id":"s07","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

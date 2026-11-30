@@ -1,0 +1,30 @@
+{"id":"fund-6-2","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"6-2","kicker":"FUNDAMENTOS · AULA 18",
+"cenas":[
+ {"tipo":"pergunta","texto":"QUANTO CUSTA O SEU BANHO?","destaque":"BANHO","palavra":"quanto custa",
+  "falas":[{"id":"s01","fala":"Quanto custa o seu banho? Para responder, precisamos separar duas ideias: potência e energia."}]},
+ {"tipo":"comparacao",
+  "esq":{"titulo":"POTÊNCIA","sub":"watt (W)","cor":"am","palavra":"potência","itens":[{"texto":"quão rápido se consome","palavra":"rápido"}]},
+  "dir":{"titulo":"ENERGIA","sub":"quilowatt-hora (kWh)","cor":"neg","palavra":"energia","itens":[{"texto":"quanto se consumiu no tempo","palavra":"quanto"}]},
+  "falas":[{"id":"s02","fala":"Potência é quão rápido se consome. Energia é quanto se consumiu ao longo do tempo. Na conta de luz, ela aparece em quilowatt-hora."}]},
+ {"tipo":"formula","formula":"E = P · t","tam":190,
+  "simbolos":[{"simbolo":"P","texto":"potência (kW)","palavra":"quilowatts"},{"simbolo":"t","texto":"tempo (h)","palavra":"horas"},{"simbolo":"E","texto":"energia (kWh)","palavra":"quilowatt-hora"}],
+  "falas":[{"id":"s03","fala":"A energia é a potência vezes o tempo. Potência em quilowatts, vezes o tempo em horas, dá o quilowatt-hora."}]},
+ {"tipo":"formula","formula":"5,5 kW × 0,5 h = 2,75 kWh","tam":110,
+  "exemplo":{"palavra":"por mês","fala":"s05","linhas":[{"texto":"Por mês: 2,75 × 30 = 82,5 kWh","destaque":"82,5 kWh","palavra":"por mês","fala":"s05"},{"texto":"× R$ 0,90 (tarifa de exemplo) ≈ R$ 74,25","destaque":"R$ 74,25","palavra":"setenta e quatro","fala":"s05"}]},
+  "falas":[
+   {"id":"s04","fala":"Um chuveiro de cinco vírgula cinco quilowatts, ligado meia hora por dia, consome dois vírgula setenta e cinco quilowatts-hora por dia."},
+   {"id":"s05","fala":"Por mês, são oitenta e dois e meio. Com uma tarifa de exemplo de noventa centavos, dá uns setenta e quatro reais só de banho."}]},
+ {"tipo":"numero","valor":"274,6 kWh/mês","tam":170,"rotulo":"de economia trocando 40 lâmpadas fluorescentes por LED","destaque_rotulo":"economia","palavra":"economia",
+  "conta":{"texto":"40 × (40 W − 18 W) = 0,88 kW · 12 h · 26 dias","palavra":"quarenta lâmpadas"},
+  "falas":[{"id":"s06","fala":"Num comércio: trocar quarenta lâmpadas fluorescentes de quarenta watts por LED de dezoito, ligadas doze horas, gera uma economia de quase duzentos e setenta e cinco quilowatts-hora por mês."}]},
+ {"tipo":"pergunta","texto":"ESSA CONTA VENDE O SEU SERVIÇO","destaque":"VENDE","tam":104,
+  "apoio":{"texto":"Retrofit de iluminação se paga com a economia na conta.","palavra":"retrofit"},
+  "falas":[{"id":"s07","fala":"Essa conta é argumento de venda para o eletricista que faz retrofit de iluminação: o cliente vê a economia na conta."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Potência: quão rápido · Energia: quanto","palavra":"potência"},
+   {"texto":"E = P × t, em kWh","destaque":"kWh","palavra":"vezes o tempo"},
+   {"texto":"Economia de energia vende serviço","palavra":"economia"}],
+  "falas":[
+   {"id":"s08","fala":"Resumindo: potência é quão rápido, energia é quanto. Energia é potência vezes o tempo, em quilowatt-hora. E economia de energia vende serviço."},
+   {"id":"s09","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

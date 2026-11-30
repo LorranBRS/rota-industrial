@@ -1,0 +1,34 @@
+{"id":"fund-7-1","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"7-1","kicker":"FUNDAMENTOS · AULA 21",
+"cenas":[
+ {"tipo":"titulo","linhas":["MULTÍMETRO"],"destaque":"MULTÍMETRO",
+  "sub":{"texto":"Como usar com segurança","palavra":"segurança"},
+  "falas":[{"id":"s01","fala":"O multímetro é o instrumento básico do eletricista: reúne voltímetro, amperímetro e ohmímetro. Vamos ver como usar com segurança."}]},
+ {"tipo":"lista","titulo":"OS BORNES","itens":[
+   {"titulo":"COM","texto":"ponteira preta, sempre","palavra":"preta","cor":"cinza","marca":"−"},
+   {"titulo":"VΩ","texto":"tensão, resistência e continuidade","palavra":"vermelha","cor":"pos","marca":"V"},
+   {"titulo":"mA / 10 A","texto":"só para corrente, em série","palavra":"corrente","cor":"am","marca":"A"}],
+  "falas":[{"id":"s02","fala":"A ponteira preta vai sempre no COM. A vermelha vai no V ômega para tensão e resistência. E no borne A só para medir corrente, em série."}]},
+ {"tipo":"alerta","titulo":"ERRO CLÁSSICO E PERIGOSO","texto":"Ponteira no borne A medindo uma tomada = curto-circuito na sua mão.","destaque":"curto-circuito",
+  "apoio":{"texto":"Antes de cada medição: confira o borne e o seletor.","palavra":"confira"},
+  "falas":[{"id":"s03","fala":"Erro clássico: deixar a ponteira no borne de corrente e medir uma tomada. O borne de corrente é quase um fio: vira um curto-circuito na sua mão. Confira sempre borne e seletor."}]},
+ {"tipo":"diagrama","svg":"medicao-tensao-corrente","titulo":"TENSÃO EM PARALELO · CORRENTE EM SÉRIE",
+  "partes":[{"palavra":"tensão","ate":0.5},{"palavra":"corrente","ate":1}],
+  "falas":[{"id":"s04","fala":"A tensão se mede em paralelo, com o circuito ligado. A corrente, em série, abrindo o circuito, mas na prática prefira o alicate. E resistência, sempre desligado."}]},
+ {"tipo":"lista","titulo":"CATEGORIAS DE SEGURANÇA","itens":[
+   {"titulo":"CAT II","texto":"tomadas e aparelhos","palavra":"tomadas","marca":"II","cor":"verde"},
+   {"titulo":"CAT III","texto":"quadros, instalação fixa, motores","palavra":"quadros","marca":"III","cor":"am"},
+   {"titulo":"CAT IV","texto":"entrada de energia e medidor","palavra":"entrada","marca":"IV","cor":"pos"}],
+  "falas":[{"id":"s05","fala":"A categoria diz onde o instrumento pode ser usado: CAT dois em tomadas, CAT três em quadros e motores, CAT quatro na entrada de energia. Use igual ou superior ao ponto de medição."}]},
+ {"tipo":"lista","titulo":"TESTAR O TESTADOR","itens":[
+   {"titulo":"Meça uma fonte conhecida","palavra":"fonte conhecida","marca":"1"},
+   {"titulo":"Meça o ponto de trabalho","palavra":"ponto de trabalho","marca":"2"},
+   {"titulo":"Meça a fonte conhecida de novo","palavra":"de novo","marca":"3"}],
+  "falas":[{"id":"s06","fala":"Antes de confirmar ausência de tensão, meça uma fonte conhecida, depois o ponto de trabalho, e a fonte conhecida de novo. Assim você sabe que o instrumento não falhou."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Confira borne e seletor antes de medir","palavra":"borne"},
+   {"texto":"Categoria CAT igual ou superior ao local","palavra":"categoria"},
+   {"texto":"Teste o testador antes e depois","destaque":"antes e depois","palavra":"teste"}],
+  "falas":[
+   {"id":"s07","fala":"Resumindo: confira borne e seletor, use a categoria certa, e teste o testador antes e depois."},
+   {"id":"s08","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

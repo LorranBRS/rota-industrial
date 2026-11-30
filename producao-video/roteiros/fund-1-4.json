@@ -1,0 +1,34 @@
+{"id":"fund-1-4","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"1-4","kicker":"FUNDAMENTOS · AULA 4",
+"cenas":[
+ {"tipo":"pergunta","texto":"POR QUE O PASSARINHO NO FIO NÃO TOMA CHOQUE?","destaque":"PASSARINHO","palavra":"passarinho","tam":104,
+  "falas":[{"id":"s01","fala":"Um passarinho pousa no fio de alta tensão e não acontece nada. Por que ele não toma choque?"}]},
+ {"tipo":"titulo","linhas":["POTENCIAL ELÉTRICO","E DDP"],"destaque":"DDP",
+  "sub":{"texto":"A resposta está na diferença de potencial","palavra":"diferença"},
+  "falas":[{"id":"s02","fala":"Para responder, precisamos entender o potencial elétrico e a diferença de potencial."}]},
+ {"tipo":"comparacao",
+  "esq":{"titulo":"CAIXA-D'ÁGUA","cor":"neg","palavra":"caixa","itens":[{"texto":"mais alta = mais energia","palavra":"mais alta"},{"texto":"sem desnível, a água não corre","palavra":"desnível","fala":"s04"}]},
+  "dir":{"titulo":"ELETRICIDADE","cor":"am","palavra":"potencial","fala":"s04","itens":[{"texto":"potencial: medido em volt (V)","palavra":"volt"},{"texto":"sem DDP, não há corrente","palavra":"sem diferença","fala":"s04"}]},
+  "falas":[
+   {"id":"s03","fala":"Pense numa caixa-d'água: quanto mais alta, mais energia a água tem para descer. O potencial elétrico é parecido, e se mede em volt."},
+   {"id":"s04","fala":"Mas a água só corre se houver desnível. Na eletricidade é igual: sem diferença de potencial, não há corrente."}]},
+ {"tipo":"formula","formula":"U = V(A) − V(B)","tam":150,
+  "simbolos":[{"simbolo":"U","texto":"tensão ou DDP (V)","palavra":"tensão"}],
+  "exemplo":{"palavra":"cento e vinte e sete","linhas":[{"texto":"Ponto A: 127 V · Ponto B: 0 V","palavra":"cento e vinte e sete"},{"texto":"U = 127 − 0 = 127 V","destaque":"127 V","palavra":"tensão de"}]},
+  "falas":[{"id":"s05","fala":"A diferença entre dois pontos é o que chamamos de tensão, ou voltagem. Um ponto a cento e vinte e sete volts e outro a zero dão uma tensão de cento e vinte e sete volts."}]},
+ {"tipo":"comparacao",
+  "esq":{"titulo":"PASSARINHO","cor":"verde","palavra":"dois pés","itens":[{"texto":"dois pés no mesmo fio","palavra":"mesmo fio"},{"texto":"DDP ≈ 0 → sem corrente","palavra":"zero"}]},
+  "dir":{"titulo":"PESSOA DESCALÇA","cor":"pos","palavra":"descalça","fala":"s07","itens":[{"texto":"mão na fase, pés no chão","palavra":"fase","fala":"s07"},{"texto":"DDP de 127 ou 220 V → choque","palavra":"choque","fala":"s07"}]},
+  "falas":[
+   {"id":"s06","fala":"Os dois pés do passarinho estão no mesmo fio, no mesmo potencial. A diferença entre eles é quase zero, então não passa corrente."},
+   {"id":"s07","fala":"Já uma pessoa descalça que toca numa fase fica com a mão em um potencial e os pés no terra. A diferença é de cento e vinte e sete ou duzentos e vinte volts: choque."}]},
+ {"tipo":"pergunta","texto":"O TERRA É A REFERÊNCIA: POTENCIAL ZERO","destaque":"TERRA","tam":100,
+  "apoio":{"texto":"\"A fase está a 127 V\" = 127 V em relação ao terra","palavra":"fase está"},
+  "falas":[{"id":"s08","fala":"Nas instalações, o terra é a referência de potencial zero. Quando dizemos que a fase está a cento e vinte e sete volts, é em relação ao terra."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Potencial se mede em volt","palavra":"volt"},
+   {"texto":"Tensão = diferença de potencial","destaque":"diferença de potencial","palavra":"diferença"},
+   {"texto":"Sem DDP, não há corrente","palavra":"sem diferença"}],
+  "falas":[
+   {"id":"s09","fala":"Então: o potencial se mede em volt, a tensão é a diferença de potencial, e sem diferença de potencial não há corrente."},
+   {"id":"s10","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}

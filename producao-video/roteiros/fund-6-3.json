@@ -1,0 +1,30 @@
+{"id":"fund-6-3","curso":"fundamentos-eletricidade","curso_nome":"Fundamentos de Eletricidade","aula":"6-3","kicker":"FUNDAMENTOS · AULA 19",
+"cenas":[
+ {"tipo":"titulo","linhas":["EFEITO","JOULE"],"destaque":"JOULE",
+  "sub":{"texto":"Corrente que vira calor","palavra":"calor"},
+  "falas":[{"id":"s01","fala":"Quando a corrente atravessa uma resistência, parte da energia vira calor. Esse é o efeito Joule.","tts":"Quando a corrente atravessa uma resistência, parte da energia vira calor. Esse é o efeito Júli."}]},
+ {"tipo":"formula","formula":"Calor = R · I² · t","tam":150,
+  "exemplo":{"palavra":"dobrar","linhas":[{"texto":"Corrente 2× maior → calor 4× maior","destaque":"4×","palavra":"dobrar"}]},
+  "falas":[{"id":"s02","fala":"O calor é a resistência, vezes a corrente ao quadrado, vezes o tempo. Repare no quadrado: dobrar a corrente quadruplica o aquecimento."}]},
+ {"tipo":"lista","titulo":"QUANDO É ÚTIL","itens":[
+   {"titulo":"Chuveiros, fornos, ferro de solda","palavra":"chuveiros","cor":"verde"},
+   {"titulo":"Fusível","texto":"o elo fino derrete acima do limite","palavra":"fusível","cor":"am"},
+   {"titulo":"Relé térmico e disjuntor","texto":"a lâmina bimetálica aquece e desarma","palavra":"bimetálica","cor":"neg"}],
+  "falas":[{"id":"s03","fala":"Ele é útil nos chuveiros, fornos e ferros de solda. No fusível, cujo elo derrete. E no relé térmico, em que uma lâmina bimetálica aquece e desarma."}]},
+ {"tipo":"lista","titulo":"QUANDO É UM PROBLEMA","itens":[
+   {"titulo":"Cabo fino demais","texto":"esquenta, resseca a isolação: curto ou incêndio","palavra":"cabos","cor":"pos"},
+   {"titulo":"Benjamim e extensão lotados","texto":"corrente alta em fio fino","palavra":"benjamins","cor":"pos"}],
+  "falas":[{"id":"s04","fala":"E é um problema em cabos finos demais, que esquentam e ressecam a isolação. E em benjamins e extensões com muitos aparelhos."}]},
+ {"tipo":"numero","valor":"90 W","rotulo":"num único borne frouxo: um ferro de solda dentro do quadro","destaque_rotulo":"ferro de solda","palavra":"noventa watts",
+  "conta":{"texto":"P = 0,1 Ω × 30² = 90 W","palavra":"zero vírgula um"},
+  "falas":[{"id":"s05","fala":"Um borne frouxo com só zero vírgula um ohm e trinta ampères dissipa noventa watts num ponto minúsculo. É um ferro de solda dentro do quadro."}]},
+ {"tipo":"alerta","titulo":"MANUTENÇÃO","texto":"Reaperte os bornes periodicamente e faça termografia nos quadros.","destaque":["Reaperte","termografia"],
+  "falas":[{"id":"s06","fala":"Por isso, na manutenção, reaperte os bornes periodicamente e faça termografia nos quadros. Isso evita incêndios."}]},
+ {"tipo":"fim","frases":[
+   {"texto":"Calor = R × I² × t","destaque":"I²","palavra":"quadrado"},
+   {"texto":"Útil em fusíveis e aquecedores","palavra":"útil"},
+   {"texto":"Mau contato esquenta: reaperte","palavra":"reaperte"}],
+  "falas":[
+   {"id":"s07","fala":"Resumindo: o calor cresce com o quadrado da corrente. É útil em fusíveis e aquecedores. E mau contato esquenta: reaperte."},
+   {"id":"s08","fala":"Agora, faça o teste rápido logo abaixo do vídeo."}]}
+]}
