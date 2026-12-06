@@ -1,0 +1,44 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #e9eef5; }
+#root svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.palco { position: absolute; inset: 0; }
+.tr { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tr:not([stroke]) { stroke: #e9eef5; } .tr:not([stroke-width]) { stroke-width: 6; }
+.tt { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 1px; line-height: 1.05; }
+.tx { font-family: 'Inter', sans-serif; font-weight: 600; line-height: 1.3; }
+.am { color: #f5b300; } .pos { color: #ef6b5b; } .neg { color: #5aa9ff; } .cobre { color: #c8773a; } .cz { color: #9fb0c4; } .verde { color: #4cc283; }
+.bloco { position: absolute; }
+.cartao { background: #ffffff; border-radius: 22px; padding: 26px; box-shadow: 0 0 0 6px rgba(255,255,255,.12); }
+.cartao img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.linha { display: flex; align-items: center; gap: 30px; }
+.marca { flex: none; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 40px; color: #0f1d30; }
+.caixa { border: 5px solid #e9eef5; border-radius: 22px; padding: 26px 34px; }
+</style>
+  <div id="root" data-composition-id="c06" data-width="1920" data-height="1080">
+    <div id="c06-palco" class="palco"><div class="bloco tt cz" id="c06-tit" style="left:200px; top:120px; font-size:72px">RESUMINDO</div><div class="bloco linha" id="c06-f0" style="left:200px; top:250px; width:1560px">
+          <div class="marca" style="background:#f5b300; width:58px; height:58px; font-size:32px">✓</div>
+          <div class="tx" style="font-size:50px">Resistor limita corrente e divide tensão</div></div><div class="bloco linha" id="c06-f1" style="left:200px; top:370px; width:1560px">
+          <div class="marca" style="background:#f5b300; width:58px; height:58px; font-size:32px">✓</div>
+          <div class="tx" style="font-size:50px">Faixas: dígito, dígito, multiplicador, tolerância</div></div><div class="bloco linha" id="c06-f2" style="left:200px; top:490px; width:1560px">
+          <div class="marca" style="background:#f5b300; width:58px; height:58px; font-size:32px">✓</div>
+          <div class="tx" style="font-size:50px">Respeite a <span class="am">potência</span> máxima</div></div><div class="bloco" id="c06-cta" style="left:460px; top:650px; width:1000px; height:140px; border-radius:70px; background:#f5b300; display:grid; place-items:center">
+        <div class="tt" style="font-size:70px; color:#0f1d30">FAÇA O TESTE RÁPIDO ↓</div></div>
+      <div class="bloco tx cz" id="c06-m" style="left:0; top:820px; width:1920px; text-align:center; font-size:34px">Rota Industrial · Fundamentos de Eletricidade · Aula 13</div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+const D = (sel, t, dur) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: dur || 0.8, ease: "power2.inOut" }, t);
+const T = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out", stagger: 0.08 }, t);
+const S = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)", stagger: 0.06 }, t);
+const L = (sel, t) => tl.fromTo(sel, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, t);
+const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, t);
+
+      T("#c06-tit", 0.1);L("#c06-f0", 1.81);L("#c06-f1", 3.27);L("#c06-f2", 7.19);S("#c06-cta", 10.78); T("#c06-m", 11.78);
+      
+      window.__timelines["c06"] = tl;
+    })();
+  </script>
+</template>

@@ -282,7 +282,9 @@ def c_diagrama(c, P, Q, r, d, nome):
         js += f'T("#{nome}-tit", 0.1);'
     corpo += f"""<div class="bloco cartao" id="{nome}-card" style="left:{x-26:.0f}px; top:{topo}px; width:{cw+52:.0f}px; height:{ch+52:.0f}px">
         <div id="{nome}-mask" style="width:100%; height:100%; clip-path: inset(0 100% 0 0)"><img src="assets/diagramas/{src}.svg" alt=""></div></div>"""
-    js += f'tl.fromTo("#{nome}-card", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }}, {max(0.05, P() - 0.3):.2f});'
+    p0 = (c.get("partes") or [{}])[0]
+    t_rev = Q(p0) if p0.get("palavra") else P()          # quando o desenho começa a aparecer
+    js += f'tl.fromTo("#{nome}-card", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }}, {max(0.05, t_rev - 0.35):.2f});'
     eixo = c.get("eixo", "x")
     partes = c.get("partes") or [{"ate": 1}]
     ant = 0.0
