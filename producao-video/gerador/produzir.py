@@ -12,6 +12,7 @@ Uso:
   python3 produzir.py montar <id>     monta narração + cenas + index.html (precisa das falas)
   python3 produzir.py render <id>     check + render + copia para assets/videos + atualiza data/videos.js
   python3 produzir.py tudo <id>       as três etapas
+  python3 produzir.py legendas <id>   (re)gera assets/videos/<id>.vtt a partir das falas (o render já faz isso)
 """
 import json, math, os, re, shutil, subprocess, sys, time, html as H
 
@@ -404,6 +405,76 @@ CENA = {"titulo": c_titulo, "pergunta": c_pergunta, "diagrama": c_diagrama, "lis
         "comparacao": c_comparacao, "numero": c_numero, "alerta": c_alerta, "fim": c_fim}
 
 
+# =============================================================== LEGENDAS (WebVTT)
+def _ts(t):
+    t = max(0.0, t)
+    return f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{t % 60:06.3f}"
+
+
+def _partir(txt, maximo=84):
+    """divide a fala em trechos de até ~2 linhas, preferindo fim de frase, depois vírgula/dois-pontos"""
+    frases = [f.strip() for f in re.split(r"(?<=[.!?])\s+", txt.strip()) if f.strip()]
+    out = []
+    for f in frases:
+        while len(f) > maximo:
+            corte = max((m.end() for m in re.finditer(r"[,:;]\s", f[:maximo + 1])), default=0)
+            if corte < maximo * 0.35:
+                corte = f.rfind(" ", 0, maximo) + 1 or maximo
+            out.append(f[:corte].strip()); f = f[corte:].strip()
+        if f:
+            out.append(f)
+    return out
+
+
+def _quebrar(trecho, largura=42):
+    """quebra um trecho em no máximo 2 linhas equilibradas"""
+    if len(trecho) <= largura:
+        return trecho
+    meio, esp = len(trecho) // 2, [i for i, ch in enumerate(trecho) if ch == " "]
+    if not esp:
+        return trecho
+    k = min(esp, key=lambda i: abs(i - meio))
+    return trecho[:k] + "\n" + trecho[k + 1:]
+
+
+def gerar_vtt(itens, destino):
+    """itens: [(inicio_s, duracao_s, texto)] — o tempo de cada trecho é proporcional ao nº de letras"""
+    linhas = ["WEBVTT", ""]
+    n = 0
+    for ini, dur, txt in itens:
+        partes = _partir(txt)
+        total = sum(len(x) for x in partes) or 1
+        t = ini
+        for j, x in enumerate(partes):
+            d = dur * len(x) / total
+            n += 1
+            fim = t + d + (0.4 if j == len(partes) - 1 else 0)   # a última segura um pouco no respiro
+            linhas += [str(n), f"{_ts(t)} --> {_ts(fim)}", _quebrar(x), ""]
+            t += d
+    open(destino, "w", encoding="utf-8").write("\n".join(linhas))
+
+
+def legendas(r):
+    d = r["dir"]
+    itens, t = [], 0.0
+    for f in falas(r):
+        dur = dur_wav(f"{d}/assets/voz-vs-ritmo/{f['id']}.wav")
+        itens.append((t + PRE, dur, f["fala"]))
+        t += PRE + dur + POS
+    gerar_vtt(itens, os.path.join(SITE, "assets/videos", f"{r['id']}.vtt"))
+
+
+def legendas_piloto():
+    """aula 1-1 (feita à mão em fund-1-1/build.py): mesmas regras de tempo"""
+    d = os.path.join(BASE, "fund-1-1")
+    itens, t = [], 0.0
+    for f in json.load(open(f"{d}/roteiro.json", encoding="utf-8")):
+        dur = dur_wav(f"{d}/assets/voz-vs-ritmo/{f['id']}.wav")
+        itens.append((t + PRE, dur, f["fala"].replace("culomb", "coulomb (C)")))
+        t += PRE + dur + POS
+    gerar_vtt(itens, os.path.join(SITE, "assets/videos", "fund-1-1.vtt"))
+
+
 # =============================================================== CHECK + RENDER + PUBLICAR
 def render(r):
     d = r["dir"]
@@ -426,6 +497,7 @@ def render(r):
     t_capa = min(tempos["total"] - 1, tempos["cenas"][1] - 0.6) if len(tempos["cenas"]) > 1 else 3
     sh("ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t_capa:.2f}", "-i", f"{d}/renders/{r['id']}.mp4", "-frames:v", "1", "-vf", "scale=1280:-2", "-q:v", "4",
        os.path.join(SITE, "assets/videos", f"{r['id']}.jpg"))
+    legendas(r)
     atualizar_lista()
     print(r["id"], "publicado:", os.path.getsize(dest) // 1024, "KB")
 
@@ -450,8 +522,11 @@ def atualizar_lista():
         v = int(os.path.getmtime(p)) % 100000
         mapa.setdefault(curso, {})[aula] = {"src": f"assets/videos/{f}?v={v}", "poster": f"assets/videos/{vid}.jpg?v={v}",
                                             "duracao": f"{int(dur // 60)}:{int(dur % 60):02d}"}
+        vtt = os.path.join(pasta, f"{vid}.vtt")
+        if os.path.exists(vtt):
+            mapa[curso][aula]["legenda"] = f"assets/videos/{vid}.vtt?v={int(os.path.getmtime(vtt)) % 100000}"
     out = ("/*\n * Vídeos das aulas hospedados no próprio site (assets/videos/). Gerado por producao-video/gerador/produzir.py.\n"
-           " * Chave: curso → \"<módulo>-<aula>\" → { src, poster, duracao }. Uma aula com \"youtube\" em data/aulas tem prioridade.\n */\n"
+           " * Chave: curso → \"<módulo>-<aula>\" → { src, poster, duracao, legenda }. Uma aula com \"youtube\" em data/aulas tem prioridade.\n */\n"
            "window.ROTA_VIDEOS = " + json.dumps(mapa, ensure_ascii=False, indent=2) + ";\n")
     open(os.path.join(SITE, "data/videos.js"), "w", encoding="utf-8").write(out)
 
@@ -459,6 +534,10 @@ def atualizar_lista():
 if __name__ == "__main__":
     etapa, ids = sys.argv[1], sys.argv[2:]
     for aid in ids:
+        if aid == "fund-1-1":
+            if etapa == "legendas":
+                legendas_piloto(); atualizar_lista()
+            continue
         r = carregar(aid)
         os.makedirs(r["dir"], exist_ok=True)
         if etapa in ("voz", "tudo"):
@@ -467,5 +546,7 @@ if __name__ == "__main__":
             montar(r)
         if etapa in ("render", "tudo"):
             render(r)
-        if etapa == "lista":
+        if etapa == "legendas":
+            legendas_piloto() if aid == "fund-1-1" else legendas(r)
+        if etapa in ("lista", "legendas"):
             atualizar_lista()

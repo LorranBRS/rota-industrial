@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.940
+No circuito em paralelo, todos os componentes
+ficam ligados nos mesmos dois pontos.
+
+2
+00:00:05.940 --> 00:00:08.428
+A corrente tem vários caminhos.
+
+3
+00:00:09.027 --> 00:00:10.706
+Aqui somamos os inversos.
+
+4
+00:00:10.706 --> 00:00:15.471
+Para dois resistores, há um atalho:
+o produto dividido pela soma.
+
+5
+00:00:16.071 --> 00:00:18.635
+As regras: a tensão é a mesma em todos.
+
+6
+00:00:18.635 --> 00:00:21.133
+A corrente total se divide entre eles.
+
+7
+00:00:21.133 --> 00:00:25.740
+E a resistência equivalente é
+sempre menor que o menor resistor.
+
+8
+00:00:26.340 --> 00:00:30.429
+Se um componente abrir, os
+outros continuam funcionando.
+
+9
+00:00:31.029 --> 00:00:34.374
+Exemplo: seis e três ohms
+em paralelo dão dois ohms.
+
+10
+00:00:34.374 --> 00:00:38.505
+Numa fonte de doze volts, a
+corrente total é seis ampères.
+
+11
+00:00:39.105 --> 00:00:43.460
+Ela se divide em dois ampères e
+quatro ampères, que somam os seis.
+
+12
+00:00:43.460 --> 00:00:44.388
+Confere.
+
+13
+00:00:44.988 --> 00:00:49.955
+Toda instalação usa o paralelo: tomadas
+e lâmpadas recebem a mesma tensão.
+
+14
+00:00:49.955 --> 00:00:52.438
+E cada aparelho ligado soma corrente.
+
+15
+00:00:52.438 --> 00:00:57.000
+Por isso o disjuntor desarma
+quando ligamos muita coisa junto.
+
+16
+00:00:57.600 --> 00:01:01.791
+Resumindo: em paralelo, a tensão
+é igual e a corrente se divide,
+
+17
+00:01:01.791 --> 00:01:07.037
+a equivalente é menor que o menor
+resistor, e cada aparelho soma corrente.
+
+18
+00:01:07.637 --> 00:01:11.218
+Agora, faça o teste rápido
+logo abaixo do vídeo.

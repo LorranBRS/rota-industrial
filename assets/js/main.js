@@ -1136,7 +1136,8 @@
         const video = conteudo && conteudo.youtube
           ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(conteudo.youtube)}" title="${esc(aula.titulo)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
           : vLocal
-            ? `<div class="video"><video controls playsinline preload="metadata" poster="${esc(vLocal.poster || "")}" src="${esc(vLocal.src)}" title="${esc(aula.titulo)}"></video></div>`
+            ? `<div class="video"><video controls playsinline preload="metadata" poster="${esc(vLocal.poster || "")}" src="${esc(vLocal.src)}" title="${esc(aula.titulo)}">${vLocal.legenda ? `<track kind="subtitles" srclang="pt-BR" label="Português" src="${esc(vLocal.legenda)}" default>` : ""}</video></div>
+              ${vLocal.legenda ? '<div class="video-barra"><button type="button" class="botao-cc" id="botao-cc" aria-pressed="true"><span class="cc">CC</span> <span id="cc-txt">Legendas ligadas</span></button></div>' : ""}`
             : `<div class="video video-vazio"><span>🎬</span><p>Vídeo em produção — estude pelo texto abaixo</p></div>`;
         const materiais = conteudo && conteudo.materiais && conteudo.materiais.length
           ? `<h3>Materiais</h3><ul class="materiais">${conteudo.materiais.map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener">📄 ${esc(x.nome)}</a></li>`).join("")}</ul>` : "";
@@ -1183,6 +1184,26 @@
         });
         atualizarBotao();
         montarQuiz(paginaAula.querySelector(".aula-texto"), c, k, aula.titulo, concluir);
+
+        // legendas do vídeo (preferência lembrada neste aparelho)
+        const cc = document.getElementById("botao-cc");
+        if (cc) {
+          const vid = paginaAula.querySelector(".video video");
+          const aplicar = (on) => {
+            for (const t of vid.textTracks) t.mode = on ? "showing" : "hidden";
+            cc.setAttribute("aria-pressed", on ? "true" : "false");
+            cc.classList.toggle("desligado", !on);
+            document.getElementById("cc-txt").textContent = on ? "Legendas ligadas" : "Legendas desligadas";
+          };
+          let ligado = ler("rota-legendas", true);
+          aplicar(ligado);
+          vid.textTracks.addEventListener("addtrack", () => aplicar(ligado));
+          vid.textTracks.addEventListener("change", () => {   // se ligar/desligar pelo menu do próprio player
+            const on = [...vid.textTracks].some((t) => t.mode === "showing");
+            if (on !== ligado) { ligado = on; gravar("rota-legendas", on); aplicar(on); }
+          });
+          cc.addEventListener("click", () => { ligado = !ligado; gravar("rota-legendas", ligado); aplicar(ligado); });
+        }
 
         // favorito
         const fav = document.getElementById("favoritar");

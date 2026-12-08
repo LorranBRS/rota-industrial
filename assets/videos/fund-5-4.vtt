@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.178
+O circuito misto tem partes em
+série e partes em paralelo.
+
+2
+00:00:04.178 --> 00:00:08.868
+A técnica é simplificar por etapas,
+até sobrar um único resistor.
+
+3
+00:00:09.468 --> 00:00:14.726
+Exemplo: um resistor de quatro ohms em
+série com um paralelo de seis e doze ohms,
+
+4
+00:00:14.726 --> 00:00:17.398
+numa fonte de vinte e quatro volts.
+
+5
+00:00:17.998 --> 00:00:21.318
+Primeiro, o paralelo: seis
+com doze dá quatro ohms.
+
+6
+00:00:21.318 --> 00:00:24.378
+Depois, a série: quatro
+mais quatro, oito ohms.
+
+7
+00:00:24.378 --> 00:00:29.074
+A corrente total é vinte e quatro
+dividido por oito: três ampères.
+
+8
+00:00:29.674 --> 00:00:34.392
+Agora voltamos: em R1 ficam doze
+volts, e no paralelo, os outros doze.
+
+9
+00:00:34.392 --> 00:00:37.964
+As correntes são dois e um
+ampère, que somam os três.
+
+10
+00:00:37.964 --> 00:00:38.903
+Confere.
+
+11
+00:00:39.503 --> 00:00:44.342
+Na vida real, o circuito de tomadas é
+misto: os aparelhos estão em paralelo,
+
+12
+00:00:44.342 --> 00:00:47.398
+mas todos em série com o
+cabo que vem do quadro.
+
+13
+00:00:47.398 --> 00:00:49.836
+É daí que vem a queda de tensão.
+
+14
+00:00:50.436 --> 00:00:55.790
+Resumindo: reduza por etapas, ache a
+corrente total, volte calculando cada parte,
+
+15
+00:00:55.790 --> 00:00:58.041
+e confira se as somas batem.
+
+16
+00:00:58.641 --> 00:01:02.217
+Agora, faça o teste rápido
+logo abaixo do vídeo.

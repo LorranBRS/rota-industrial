@@ -1,0 +1,80 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.870
+No circuito em série, os componentes
+são ligados um depois do outro,
+
+2
+00:00:04.870 --> 00:00:08.061
+formando um único caminho para a corrente.
+
+3
+00:00:08.661 --> 00:00:14.048
+A resistência equivalente é simplesmente
+a soma de todas as resistências.
+
+4
+00:00:14.648 --> 00:00:17.272
+As regras: a corrente é a mesma em todos.
+
+5
+00:00:17.272 --> 00:00:22.921
+A tensão da fonte se divide entre eles, e
+o maior resistor fica com a maior parte.
+
+6
+00:00:23.521 --> 00:00:26.977
+E se um componente abrir,
+todo o circuito para.
+
+7
+00:00:27.577 --> 00:00:31.178
+Exemplo: dez, vinte e trinta
+ohms em série dão sessenta.
+
+8
+00:00:31.178 --> 00:00:35.695
+Numa fonte de doze volts, a corrente
+é zero vírgula dois ampère.
+
+9
+00:00:36.295 --> 00:00:41.124
+As tensões ficam em dois, quatro e seis
+volts, que somam os doze da fonte.
+
+10
+00:00:41.124 --> 00:00:42.046
+Confere.
+
+11
+00:00:42.646 --> 00:00:47.993
+Na prática: botões de emergência ficam em
+série, e qualquer um desliga a máquina.
+
+12
+00:00:47.993 --> 00:00:51.492
+Também no divisor de tensão,
+e no pisca-pisca antigo,
+
+13
+00:00:51.492 --> 00:00:54.665
+em que uma lâmpada queimada apagava todas.
+
+14
+00:00:55.265 --> 00:00:58.918
+Resumindo: em série, a
+resistência equivalente é a soma,
+
+15
+00:00:58.918 --> 00:01:01.528
+a corrente é igual e a tensão se divide.
+
+16
+00:01:01.528 --> 00:01:03.232
+Abriu um, para tudo.
+
+17
+00:01:03.832 --> 00:01:07.407
+Agora, faça o teste rápido
+logo abaixo do vídeo.

@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.262
+O resistor é um componente feito para
+ter um valor de resistência definido.
+
+2
+00:00:05.262 --> 00:00:09.984
+Ele serve para limitar a corrente,
+dividir a tensão e gerar calor.
+
+3
+00:00:10.584 --> 00:00:13.623
+Existem resistores fixos,
+de carbono ou de fio.
+
+4
+00:00:13.623 --> 00:00:15.691
+Variáveis, como o potenciômetro.
+
+5
+00:00:15.691 --> 00:00:21.069
+E dependentes: o NTC e o PTC mudam com
+a temperatura, e o LDR muda com a luz.
+
+6
+00:00:21.669 --> 00:00:24.920
+O valor vem pintado no
+corpo, em faixas coloridas.
+
+7
+00:00:24.920 --> 00:00:29.795
+A primeira e a segunda faixas são os
+dígitos, a terceira é o multiplicador,
+
+8
+00:00:29.795 --> 00:00:31.886
+e a quarta é a tolerância.
+
+9
+00:00:32.486 --> 00:00:37.175
+Exemplo: amarelo é quatro, violeta
+é sete, vermelho multiplica por cem,
+
+10
+00:00:37.175 --> 00:00:38.827
+e ouro é cinco por cento.
+
+11
+00:00:38.827 --> 00:00:43.454
+Quatro mil e setecentos ohms, ou
+quatro vírgula sete quilo-ohms.
+
+12
+00:00:44.054 --> 00:00:48.079
+Além do valor em ohms, todo
+resistor tem uma potência máxima,
+
+13
+00:00:48.079 --> 00:00:49.596
+como um quarto de watt.
+
+14
+00:00:49.596 --> 00:00:52.503
+Se dissipar mais que isso, ele queima.
+
+15
+00:00:53.103 --> 00:00:57.787
+Resumindo: o resistor limita a
+corrente, as faixas dão dígito, dígito,
+
+16
+00:00:57.787 --> 00:01:02.937
+multiplicador e tolerância, e a
+potência máxima precisa ser respeitada.
+
+17
+00:01:03.537 --> 00:01:07.115
+Agora, faça o teste rápido
+logo abaixo do vídeo.
