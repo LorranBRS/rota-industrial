@@ -1,10 +1,10 @@
 // Rota Industrial — service worker (app instalável e leitura offline)
 // Ao publicar mudanças no site, aumente VERSAO aqui E em ferramentas/gera_paginas.py, e troque os ?v= da lista BASICO abaixo para o mesmo número.
-const VERSAO = "rota-v17";
+const VERSAO = "rota-v18";
 const BASICO = [
   "./", "index.html", "cursos.html", "curso.html", "aula.html", "busca.html", "perfil.html", "ranking.html",
   "certificado.html", "verificar.html", "entrar.html", "ferramentas.html", "simulado.html", "anotacoes.html", "feedback.html", "sobre.html", "offline.html", "manifest.webmanifest",
-  "assets/css/style.css?v=17", "assets/js/main.js?v=17", "assets/js/ferramentas.js?v=17", "assets/js/simulado.js?v=17", "data/cursos.js?v=17", "data/quizzes.js?v=17", "data/videos.js?v=17",
+  "assets/css/style.css?v=18", "assets/js/main.js?v=18", "assets/js/ferramentas.js?v=18", "assets/js/simulado.js?v=18", "data/cursos.js?v=18", "data/quizzes.js?v=18", "data/videos.js?v=18",
   "assets/icones/icone-192.png", "assets/icones/icone-512.png", "assets/icones/apple-touch-icon.png"
 ];
 

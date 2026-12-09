@@ -886,3 +886,45 @@ select.campo-claro { cursor: pointer; }
 .adm-online.tem i { background: #4cc283; box-shadow: 0 0 0 0 rgba(76,194,131,.6); animation: pulso-online 2s infinite; }
 .adm-online.tem { color: #c8f5dc; }
 @keyframes pulso-online { 70% { box-shadow: 0 0 0 8px rgba(76,194,131,0); } 100% { box-shadow: 0 0 0 0 rgba(76,194,131,0); } }
+
+/* ---------------------------------------------------------------- ofensiva (dias seguidos) */
+.chip-fogo { display: flex; align-items: center; gap: 3px; text-decoration: none; margin-right: 8px; padding: 4px 10px 4px 7px; border-radius: 999px; font-size: .85rem; white-space: nowrap;
+  background: rgba(255, 120, 30, .16); border: 1px solid rgba(255, 140, 40, .5); color: #ffb067; font-weight: 800; }
+.chip-fogo b { font-weight: 900; }
+.chip-fogo:hover { background: rgba(255, 120, 30, .26); }
+.chip-fogo.apagado { filter: grayscale(1); opacity: .6; }
+@media (max-width: 420px) { .chip-fogo { padding: 3px 8px 3px 5px; font-size: .8rem; margin-right: 6px; } }
+.ofensiva-modal { text-align: center; }
+.of-chama { font-size: 4.2rem; line-height: 1; margin-top: 6px; animation: of-arde 1.4s ease-in-out infinite; filter: drop-shadow(0 6px 18px rgba(255, 110, 20, .55)); }
+.of-chama.marco { font-size: 5.2rem; }
+@keyframes of-arde { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.08) rotate(3deg); } }
+.of-num { font-size: 3.2rem; font-weight: 900; color: #ff8a1f; line-height: 1; margin-top: 6px; }
+.ofensiva-modal h2 { margin: 2px 0 8px; }
+.of-frase { color: var(--muted); margin: 0 0 14px; }
+.of-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+.of-semana div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .75rem; color: var(--muted); font-weight: 700; }
+.of-semana i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: var(--surface-2, rgba(127,127,127,.12)); border: 2px solid transparent; font-size: 1rem; }
+.of-semana .ok i { background: rgba(255, 138, 31, .18); border-color: #ff8a1f; }
+.of-semana .hoje span { color: #ff8a1f; }
+.of-semana .hoje i { box-shadow: 0 0 0 3px rgba(255, 138, 31, .25); }
+.of-meta { text-align: left; margin-bottom: 10px; }
+.of-meta small { display: block; margin-bottom: 6px; color: var(--muted); }
+.of-meta .progresso-barra { background: linear-gradient(90deg, #ffb347, #ff6a00); }
+.of-xp { font-weight: 800; color: var(--brand); margin: 6px 0 14px; }
+.of-resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; text-align: center; }
+.of-resumo div { background: rgba(255, 138, 31, .1); border-radius: 12px; padding: 10px 4px; }
+.of-resumo b { display: block; font-size: 1.5rem; color: #ff8a1f; }
+.of-resumo small { color: var(--muted); font-size: .75rem; }
+.of-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 340px; margin-bottom: 12px; }
+.of-cal span { text-align: center; font-size: .7rem; font-weight: 800; color: var(--muted); }
+.of-cal div { height: 32px; display: grid; place-items: center; border-radius: 8px; font-size: .75rem; color: var(--muted); background: rgba(127, 127, 127, .08); }
+.of-cal div.ok { background: linear-gradient(135deg, #ffb347, #ff6a00); color: #fff; font-weight: 800; }
+.of-cal div.hoje { outline: 2px solid #ff8a1f; outline-offset: 1px; }
+.of-cal div.futuro { opacity: .35; }
+.of-marcos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.of-marcos span { min-width: 38px; text-align: center; padding: 3px 8px; border-radius: 999px; font-size: .75rem; font-weight: 800; border: 1px dashed rgba(127, 127, 127, .5); color: var(--muted); }
+.of-marcos span.ganho { border: 1px solid #ff8a1f; background: rgba(255, 138, 31, .15); color: #ff8a1f; }
+.of-marcos span.ganho::before { content: "🔥 "; }
+.adm-of-cal { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; margin-bottom: 16px; }
+.adm-of-cal i { aspect-ratio: 1; border-radius: 3px; background: rgba(127, 127, 127, .15); }
+.adm-of-cal i.ok { background: #ff8a1f; }

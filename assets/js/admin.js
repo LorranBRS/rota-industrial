@@ -178,7 +178,7 @@
     corpo.innerHTML = `<div class="bloco">
       <div class="adm-filtros"><input id="a-busca" class="campo-claro" placeholder="Buscar por nome, apelido ou telefone" value="${esc(filtro.busca)}">
         <select id="a-ordem" class="campo-claro" style="flex:0 0 auto">
-          ${[["recentes", "Mais recentes"], ["acesso", "Último acesso"], ["xp", "Mais XP"], ["nome", "Nome (A-Z)"]].map(([v, t]) => `<option value="${v}" ${filtro.ordem === v ? "selected" : ""}>${t}</option>`).join("")}
+          ${[["recentes", "Mais recentes"], ["acesso", "Último acesso"], ["xp", "Mais XP"], ["ofensiva", "Maior ofensiva 🔥"], ["nome", "Nome (A-Z)"]].map(([v, t]) => `<option value="${v}" ${filtro.ordem === v ? "selected" : ""}>${t}</option>`).join("")}
         </select></div>
       <div id="a-lista"><div class="adm-carregando">Carregando…</div></div></div>`;
     cabecaAcoes(`<button class="botao botao-secundario botao-pequeno" id="exportar">⬇ Exportar CSV</button>`, { exportar: exportarCsv });
@@ -194,11 +194,12 @@
     const paginas = Math.max(1, Math.ceil(r.total / POR));
     lista.innerHTML = r.itens.length ? `
       <p class="secao-sub" style="margin:4px 0 10px">${r.total} aluno${r.total === 1 ? "" : "s"}</p>
-      <div class="tabela-rolagem"><table class="tabela adm-tabela"><thead><tr><th>Aluno</th><th>Telefone</th><th>Nível · XP</th><th>Aulas</th><th>Média</th><th>Último acesso</th><th>Situação</th></tr></thead><tbody>
+      <div class="tabela-rolagem"><table class="tabela adm-tabela"><thead><tr><th>Aluno</th><th>Telefone</th><th>Nível · XP</th><th>Ofensiva</th><th>Aulas</th><th>Média</th><th>Último acesso</th><th>Situação</th></tr></thead><tbody>
       ${r.itens.map((a) => `<tr data-id="${a.id}" tabindex="0">
         <td><b>${esc(a.nome || "—")}</b><br><small style="color:var(--muted)">@${esc(a.apelido)}</small></td>
         <td>${esc(a.telefone || "—")}</td>
         <td><span class="nivel-bola">${a.nivel}</span> ${fmt(a.xp)}</td>
+        <td title="Recorde: ${a.ofensiva_melhor || 0} dias">${a.ofensiva ? `🔥 ${a.ofensiva}` : '<span style="color:var(--muted)">—</span>'}</td>
         <td>${a.aulas}</td><td>${a.media != null ? a.media + "%" : "—"}</td>
         <td title="${data(a.ultimo_acesso, true)}">${atras(a.ultimo_acesso)}</td>
         <td>${a.admin ? '<span class="selo selo-ok">admin</span> ' : ""}${a.bloqueado ? '<span class="selo selo-erro">bloqueado</span> ' : ""}${a.oculto_ranking ? '<span class="selo">fora do ranking</span> ' : ""}${a.certificados ? `<span class="selo">🎓 ${a.certificados}</span>` : ""}</td>
@@ -448,7 +449,12 @@
     const el = document.getElementById("d-extra"); if (!el) return;
     let x;
     try { x = await rpc("adm_aluno_extra", { p_id: id }); } catch (e) { el.innerHTML = `<p class="erro-msg">${esc(e.message)}</p>`; return; }
-    el.innerHTML = `<h3>Acessos</h3>
+    const dias = new Set((x.ofensiva_dias || []).map(String)), cal = [];
+    for (let i = 59; i >= 0; i--) { const t = new Date(); t.setDate(t.getDate() - i); const k = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; cal.push(`<i class="${dias.has(k) ? "ok" : ""}" title="${t.toLocaleDateString("pt-BR")}"></i>`); }
+    el.innerHTML = `<h3>🔥 Ofensiva</h3>
+      <p class="secao-sub"><b>${x.ofensiva || 0}</b> dia${x.ofensiva === 1 ? "" : "s"} seguido${x.ofensiva === 1 ? "" : "s"} agora · recorde ${x.ofensiva_melhor || 0} · ${dias.size} dia${dias.size === 1 ? "" : "s"} nos últimos 60</p>
+      <div class="adm-of-cal" title="Últimos 60 dias (mais antigo à esquerda)">${cal.join("")}</div>
+      <h3>Acessos</h3>
       <p class="secao-sub">${fmt(x.visitas)} página${x.visitas === 1 ? "" : "s"} vista${x.visitas === 1 ? "" : "s"} · ${x.dias_ativos} dia${x.dias_ativos === 1 ? "" : "s"} com acesso${x.primeiro ? ` · desde ${data(x.primeiro)}` : ""} · ${x.duvidas} dúvida${x.duvidas === 1 ? "" : "s"}</p>
       ${x.acessos.length ? `<div class="tabela-rolagem" style="max-height:280px;overflow:auto"><table class="tabela"><tbody>${x.acessos.map((a) => `<tr><td title="${data(a.quando, true)}">${data(a.quando, true)}</td><td>${ondeFoi(a)}</td><td>${a.movel ? "📱" : a.movel === false ? "💻" : ""}</td></tr>`).join("")}</tbody></table></div>`
         : '<p class="vazio">Nenhum acesso registrado ainda.</p>'}

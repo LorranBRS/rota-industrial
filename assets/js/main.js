@@ -85,22 +85,28 @@
     { id: "seq-10", ic: "⚡", nome: "Alta tensão", desc: "10 acertos seguidos", ok: (s) => s.seqMelhor >= 10 },
     { id: "seq-25", ic: "🌩️", nome: "Descarga total", desc: "25 acertos seguidos", ok: (s) => s.seqMelhor >= 25 },
     { id: "xp-1000", ic: "💡", nome: "Mil watts", desc: "1.000 XP acumulados", ok: (s) => s.xp >= 1000 },
-    { id: "dias-3", ic: "📅", nome: "Constância", desc: "3 dias seguidos estudando", ok: (s) => s.diasMelhor >= 3 },
-    { id: "dias-7", ic: "🗓️", nome: "Semana cheia", desc: "7 dias seguidos estudando", ok: (s) => s.diasMelhor >= 7 },
+    { id: "dias-3", ic: "📅", nome: "Constância", desc: "Ofensiva de 3 dias seguidos", ok: (s) => s.diasMelhor >= 3 },
+    { id: "dias-7", ic: "🗓️", nome: "Semana cheia", desc: "Ofensiva de 7 dias seguidos", ok: (s) => s.diasMelhor >= 7 },
+    { id: "dias-14", ic: "🔥", nome: "Chama acesa", desc: "Ofensiva de 14 dias seguidos", ok: (s) => s.diasMelhor >= 14 },
+    { id: "dias-30", ic: "🧯", nome: "Mês sem falhar", desc: "Ofensiva de 30 dias seguidos", ok: (s) => s.diasMelhor >= 30 },
+    { id: "dias-100", ic: "🏭", nome: "Turno de 100 dias", desc: "Ofensiva de 100 dias seguidos", ok: (s) => s.diasMelhor >= 100 },
+    { id: "dias-365", ic: "👑", nome: "Um ano na Rota", desc: "Ofensiva de 365 dias seguidos", ok: (s) => s.diasMelhor >= 365 },
     { id: "seguranca", ic: "🦺", nome: "Segurança em 1º lugar", desc: "Concluiu Segurança em Eletricidade", ok: (s) => s.cursosFeitos.includes("seguranca-eletricidade") },
     { id: "um-curso", ic: "🎓", nome: "Formado", desc: "Concluiu um curso inteiro", ok: (s) => s.cursosFeitos.length >= 1 },
     { id: "simulado", ic: "🎖️", nome: "Aprovado no simulado", desc: "70 % ou mais num simulado final", ok: (s) => s.simAprovados >= 1 },
     { id: "simulado-100", ic: "💯", nome: "Simulado perfeito", desc: "100 % num simulado final", ok: (s) => s.simPerfeitos >= 1 },
     { id: "trilha", ic: "🏆", nome: "Rota completa", desc: "Concluiu toda a trilha de Elétrica", ok: (s) => s.cursosFeitos.length >= cursos.filter((c) => c.area === "eletrica").length }
   ];
-  const XP = { aula: 20, acerto: 10, gabarito: 20, curso: 100, simulado: 80 };
+  const XP = { aula: 20, acerto: 10, gabarito: 20, curso: 100, simulado: 80, presenca: 5 };
+  // ofensiva (dias seguidos entrando no site): marcos e o bônus de XP de cada um
+  const MARCOS = [[3, 15], [7, 30], [14, 50], [30, 100], [50, 150], [100, 300], [150, 300], [200, 400], [365, 500], [500, 500], [1000, 1000]];
 
   // ---------------------------------------------------------------- aluno (estado persistente)
   const Aluno = (function () {
     const CH = "rota-aluno";
     const novo = () => ({ versao: 1, apelido: "", nomeCertificado: "", xp: 0, seq: 0, seqMelhor: 0, respostas: 0, acertos: 0,
       respondidas: {}, quizzes: {}, medalhas: {}, xpAulas: {}, cursosXp: {}, dias: [], diasMelhor: 0, ultima: null, criado: Date.now(),
-      favoritos: {}, notas: {}, simulados: {} });
+      favoritos: {}, notas: {}, simulados: {}, presenca: {}, marcos: {} });
     let d = Object.assign(novo(), ler(CH, {}));
     // progresso das aulas (formato antigo, mantido): {"curso/m-a": timestamp}
     let prog = ler("rota-progresso", {});
@@ -159,7 +165,27 @@
     return {
       get dados() { return d; },
       get progresso() { return prog; },
-      resumo, diasSeguidos,
+      resumo, diasSeguidos, hoje,
+      // ofensiva: marca o dia de hoje (entrar no site já conta), junta os dias vindos da conta e dá os bônus
+      entrarHoje() { const tinha = d.dias.includes(hoje()); marcarDia(); gravar(CH, d); return !tinha; },
+      juntarDias(lista) {
+        if (!Array.isArray(lista)) return;
+        d.dias = [...new Set([...lista.map(String).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)), ...d.dias])].sort().slice(-400);
+        d.diasMelhor = Math.max(d.diasMelhor, diasSeguidos());
+        gravar(CH, d);
+      },
+      premiarOfensiva(n) {
+        const h = hoje(); let marco = null;
+        d.presenca = d.presenca || {}; d.marcos = d.marcos || {};
+        if (!d.presenca[h]) {
+          d.presenca[h] = 1;
+          const ks = Object.keys(d.presenca).sort(); if (ks.length > 60) ks.slice(0, ks.length - 60).forEach((k) => delete d.presenca[k]);
+          d.xp += XP.presenca;
+        }
+        MARCOS.forEach(([m, xp]) => { if (n >= m && !d.marcos[m]) { d.marcos[m] = Date.now(); if (n === m) { marco = [m, xp]; d.xp += xp; } } });
+        salvar();
+        return marco;
+      },
       aoMudar(f) { ouvintes.push(f); },
       aulaFeita: (cid, k) => !!prog[`${cid}/${k}`],
       alternarAula(cid, k, titulo) {
@@ -238,7 +264,7 @@
         const p = remoto.progresso || {};
         Object.keys(p).forEach((ch) => { if (!prog[ch]) prog[ch] = p[ch]; });
         ["xp", "seqMelhor", "respostas", "acertos", "diasMelhor"].forEach((c) => { d[c] = Math.max(d[c] || 0, r[c] || 0); });
-        ["respondidas", "medalhas", "xpAulas", "cursosXp"].forEach((c) => { d[c] = Object.assign({}, r[c] || {}, d[c] || {}); });
+        ["respondidas", "medalhas", "xpAulas", "cursosXp", "presenca", "marcos"].forEach((c) => { d[c] = Object.assign({}, r[c] || {}, d[c] || {}); });
         Object.entries(r.quizzes || {}).forEach(([ch, q]) => {
           const l = d.quizzes[ch];
           d.quizzes[ch] = !l ? q : Object.assign({}, l, { melhor: Math.max(l.melhor, q.melhor), tentativas: Math.max(l.tentativas, q.tentativas), bonus: l.bonus || q.bonus });
@@ -609,7 +635,9 @@
   function chipXp() {
     const nv = nivelDe(Aluno.dados.xp);
     const entrar = Online.ativo ? "" : `<a class="botao-entrar" href="entrar.html?volta=${encodeURIComponent(location.pathname.split("/").pop() + location.search)}">Entrar</a>`;
-    return `${entrar}<a class="chip-xp" href="perfil.html" title="Nível ${nv.n}: ${esc(nv.nome)}"><span class="nivel-n">${nv.n}</span>${fmt(Aluno.dados.xp)} XP</a>`;
+    const of = Aluno.diasSeguidos();
+    const fogo = `<a class="chip-fogo ${of ? "" : "apagado"}" href="perfil.html#ofensiva" title="Ofensiva: ${of} ${of === 1 ? "dia seguido" : "dias seguidos"}">🔥<b>${of}</b></a>`;
+    return `${entrar}${fogo}<a class="chip-xp" href="perfil.html" title="Nível ${nv.n}: ${esc(nv.nome)}"><span class="nivel-n">${nv.n}</span>${fmt(Aluno.dados.xp)} XP</a>`;
   }
   if (topo) {
     const item = (href, id, txt, icone) => `<a href="${href}" class="${pagina === id ? "ativo" : ""}">${icone ? ico(icone) : ""}${txt}</a>`;
@@ -631,6 +659,72 @@
       if (Aluno.dados.xp !== xpAntes) { Efeitos.pulsar(c.querySelector(".chip-xp"), "pulsa"); xpAntes = Aluno.dados.xp; }
     });
   }
+  // ---------------------------------------------------------------- ofensiva (estilo Duolingo: dias seguidos entrando no site)
+  const Ofensiva = (function () {
+    const SEM = ["D", "S", "T", "Q", "Q", "S", "S"];
+    const chave = (t) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    const proximoMarco = (n) => MARCOS.find(([m]) => m > n) || null;
+    const antes = Aluno.diasSeguidos(); // sequência antes de marcar hoje (vale se entrou ontem)
+    const recordeAntes = Aluno.dados.diasMelhor;
+    Aluno.entrarHoje();
+    function semana() {
+      const set = new Set(Aluno.dados.dias), t = new Date(), h = chave(t), out = [];
+      t.setDate(t.getDate() - 6);
+      for (let i = 0; i < 7; i++) { const k = chave(t); out.push({ l: SEM[t.getDay()], ok: set.has(k), hoje: k === h }); t.setDate(t.getDate() + 1); }
+      return out;
+    }
+    function celebrar(n, base, marco) {
+      const prox = proximoMarco(n), ant = prox ? (MARCOS[MARCOS.indexOf(prox) - 1] || [0])[0] : n;
+      const quebrou = n === 1 && recordeAntes > 1;
+      const frase = marco ? `Marco de <b>${marco[0]} dias</b>! +${marco[1]} XP de bônus.`
+        : n === 1 ? (quebrou ? `Sua ofensiva recomeçou. Seu recorde é <b>${recordeAntes} dias</b> — bora bater!` : "Primeiro dia! Volte amanhã para manter a chama acesa.")
+        : `Você entrou ${n} dias seguidos. Volte amanhã para não perder a chama!`;
+      const m = document.createElement("div");
+      m.className = "modal-fundo";
+      m.innerHTML = `<div class="modal ofensiva-modal" role="dialog" aria-modal="true" aria-labelledby="of-titulo">
+          <button class="modal-fechar" aria-label="Fechar">✕</button>
+          <div class="of-chama ${marco ? "marco" : ""}">🔥</div>
+          <div class="of-num" id="of-num">${base}</div>
+          <h2 id="of-titulo">${n === 1 ? "dia de ofensiva" : "dias de ofensiva"}</h2>
+          <p class="of-frase">${frase}</p>
+          <div class="of-semana">${semana().map((x) => `<div class="${x.ok ? "ok" : ""} ${x.hoje ? "hoje" : ""}"><span>${x.l}</span><i>${x.ok ? "🔥" : ""}</i></div>`).join("")}</div>
+          ${prox ? `<div class="of-meta"><small>Próximo marco: <b>${prox[0]} dias</b> (+${prox[1]} XP) · faltam ${prox[0] - n}</small>
+            <div class="progresso"><div class="progresso-barra" style="width:${Math.round(((n - ant) / (prox[0] - ant)) * 100)}%"></div></div></div>` : ""}
+          <p class="of-xp">+${XP.presenca} XP pela presença de hoje</p>
+          <button class="botao botao-primario" style="width:100%" data-ok>Continuar</button>
+        </div>`;
+      document.body.appendChild(m);
+      const fechar = () => m.remove();
+      m.addEventListener("click", (e) => { if (e.target === m || e.target.closest(".modal-fechar,[data-ok]")) fechar(); });
+      document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { fechar(); document.removeEventListener("keydown", esc); } });
+      setTimeout(() => {
+        const el = m.querySelector("#of-num");
+        if (n !== base && Efeitos.contar) { el.textContent = n; Efeitos.pulsar(el, "pulsa"); } else el.textContent = n;
+        if (n > 1 || marco) { const r = m.querySelector(".of-chama").getBoundingClientRect(); Efeitos.confete(r.left + r.width / 2, r.top + r.height / 2, marco ? 90 : 35); }
+      }, 450);
+      m.querySelector("[data-ok]").focus();
+    }
+    function concluir() {
+      const n = Aluno.diasSeguidos();
+      const visto = ler("rota-ofensiva-visto", "");
+      const marco = Aluno.premiarOfensiva(n);
+      if (visto === Aluno.hoje()) return;
+      gravar("rota-ofensiva-visto", Aluno.hoje());
+      if (["admin", "entrar"].includes(pagina) || !document.body) return;
+      celebrar(n, Math.min(antes, n), marco);
+    }
+    // com conta: o servidor guarda os dias (vale em qualquer aparelho); sem conta: só este navegador
+    if (pagina !== "admin" && Online.ativo) {
+      let feito = false;
+      const fim = () => { if (!feito) { feito = true; concluir(); } };
+      Online.rpc("rota_ofensiva", { p_token: Online.estado.token })
+        .then((r) => { if (r && r.dias) Aluno.juntarDias(r.dias); })
+        .catch(() => {}).finally(() => setTimeout(fim, 300));
+      setTimeout(fim, 4000);
+    } else if (pagina !== "admin") setTimeout(concluir, 700);
+    return { semana, proximoMarco, chave };
+  })();
+
   const rodape = document.getElementById("rodape");
   if (rodape) {
     rodape.innerHTML = `<div class="container">
@@ -1015,7 +1109,7 @@
       const semente = Date.now() % 100000 + tentativa;
       caixa.innerHTML = `
         <div class="quiz-topo"><h2>📝 Teste rápido</h2>
-          <div class="info"><span class="pill">${questoes.length} questões</span>${anterior ? `<span class="pill">Melhor nota: ${anterior.melhor}%</span>` : `<span class="pill">+${XP.acerto} XP por acerto</span>`}<span class="pill fogo" data-seq>🔥 Sequência: ${Aluno.dados.seq}</span></div></div>
+          <div class="info"><span class="pill">${questoes.length} questões</span>${anterior ? `<span class="pill">Melhor nota: ${anterior.melhor}%</span>` : `<span class="pill">+${XP.acerto} XP por acerto</span>`}<span class="pill fogo" data-seq>⚡ Acertos seguidos: ${Aluno.dados.seq}</span></div></div>
         ${revisao ? `<div class="questao" style="font-size:.9rem;color:var(--muted)">Modo revisão: você já respondeu estas questões. A nota melhora o seu recorde, mas não conta XP nem sequência.</div>` : ""}
         ${questoes.map((q, i) => {
           const ordem = embaralhar(4, semente * (i + 3));
@@ -1327,6 +1421,24 @@
 
   // ---------------------------------------------------------------- meu progresso (rank pessoal)
   const paginaPerfil = document.getElementById("pagina-perfil");
+  // calendário da ofensiva: últimas 6 semanas (domingo a sábado) + marcos
+  function blocoOfensiva(d, s) {
+    const set = new Set(d.dias), t = new Date(), hojeK = Ofensiva.chave(t);
+    t.setDate(t.getDate() - t.getDay() - 35);
+    const cel = [];
+    for (let i = 0; i < 42; i++) {
+      const k = Ofensiva.chave(t), fut = k > hojeK;
+      cel.push(`<div class="${set.has(k) ? "ok" : ""} ${k === hojeK ? "hoje" : ""} ${fut ? "futuro" : ""}" title="${t.toLocaleDateString("pt-BR")}">${t.getDate()}</div>`);
+      t.setDate(t.getDate() + 1);
+    }
+    const prox = Ofensiva.proximoMarco(s.dias);
+    return `<div class="bloco" id="ofensiva"><h2>🔥 Ofensiva</h2>
+      <p class="secao-sub">Dias seguidos entrando no site. Basta abrir a Rota Industrial uma vez por dia${Online.ativo ? " (vale em qualquer aparelho com a sua conta)" : " — entre na conta para não perder a ofensiva se trocar de aparelho"}.</p>
+      <div class="of-resumo"><div><b>${s.dias}</b><small>${s.dias === 1 ? "dia" : "dias"} agora</small></div><div><b>${s.diasMelhor}</b><small>recorde</small></div><div><b>${d.dias.length}</b><small>dias no total</small></div></div>
+      <div class="of-cal">${["D", "S", "T", "Q", "Q", "S", "S"].map((x) => `<span>${x}</span>`).join("")}${cel.join("")}</div>
+      <div class="of-marcos">${MARCOS.slice(0, 9).map(([m, xp]) => `<span class="${(d.marcos || {})[m] || s.diasMelhor >= m ? "ganho" : ""}" title="+${xp} XP">${m}</span>`).join("")}</div>
+      <small class="secao-sub">${prox ? `Próximo marco: ${prox[0]} dias (+${prox[1]} XP) — faltam ${prox[0] - s.dias}.` : "Você passou por todos os marcos!"}</small></div>`;
+  }
   if (paginaPerfil) {
     function render() {
       const d = Aluno.dados, s = Aluno.resumo(), nv = nivelDe(d.xp);
@@ -1354,8 +1466,8 @@
             <div class="stat"><span class="ic">⚡</span><div class="v">${fmt(d.xp)}</div><div class="l">XP total</div></div>
             <div class="stat"><span class="ic">📘</span><div class="v">${s.aulas}</div><div class="l">aulas concluídas</div></div>
             <div class="stat"><span class="ic">🎯</span><div class="v">${s.respostas ? pctAcerto + "%" : "—"}</div><div class="l">de acerto (${s.acertos}/${s.respostas})</div></div>
-            <div class="stat"><span class="ic">🔥</span><div class="v">${s.seqMelhor}</div><div class="l">melhor sequência (atual ${s.seq})</div></div>
-            <div class="stat"><span class="ic">📅</span><div class="v">${s.dias}</div><div class="l">dias seguidos (recorde ${s.diasMelhor})</div></div>
+            <div class="stat"><span class="ic">⚡</span><div class="v">${s.seqMelhor}</div><div class="l">acertos seguidos (atual ${s.seq})</div></div>
+            <div class="stat"><span class="ic">🔥</span><div class="v">${s.dias}</div><div class="l">dias de ofensiva (recorde ${s.diasMelhor})</div></div>
           </div>
           <section style="padding-top:28px">
             <div class="duas-colunas">
@@ -1377,6 +1489,7 @@
                 </div>
               </div>
               <div>
+                ${blocoOfensiva(d, s)}
                 <div class="bloco"><h2>📝 Anotações e favoritos</h2><p class="secao-sub">${Object.keys(d.notas || {}).length} anotações · ${Object.keys(d.favoritos || {}).length} aulas favoritas</p>
                   <a class="botao botao-secundario botao-pequeno" href="anotacoes.html">Abrir minhas anotações →</a></div>
                 <div class="bloco" id="bloco-duvidas"><h2>💬 Minhas dúvidas</h2>${Online.ativo ? '<p class="vazio">Carregando…</p>' : '<p class="secao-sub" style="margin:0">Entre na conta para mandar dúvidas nas aulas.</p>'}</div>
@@ -1389,8 +1502,10 @@
                     <tr><td>Acertar uma questão (1ª resposta)</td><td><b>+${XP.acerto}</b></td></tr>
                     <tr><td>Gabarito (100%) na 1ª tentativa</td><td><b>+${XP.gabarito}</b></td></tr>
                     <tr><td>Concluir um curso inteiro</td><td><b>+${XP.curso}</b></td></tr>
+                    <tr><td>Entrar no site (1 vez por dia)</td><td><b>+${XP.presenca}</b></td></tr>
+                    <tr><td>Marcos de ofensiva (3, 7, 14, 30… dias)</td><td><b>+15 a +1.000</b></td></tr>
                   </tbody></table>
-                  <p class="secao-sub" style="margin:10px 0 0;font-size:.85rem">A sequência 🔥 conta acertos seguidos na primeira resposta de cada questão. Um erro zera a sequência atual (o recorde fica).</p>
+                  <p class="secao-sub" style="margin:10px 0 0;font-size:.85rem">Os acertos seguidos ⚡ contam acertos seguidos na primeira resposta de cada questão. Um erro zera a sequência atual (o recorde fica).</p>
                 </div>
                 <div class="bloco" id="bloco-online"></div>
                 <div class="bloco"><h2>💾 Seus dados</h2><p class="secao-sub">Tudo fica salvo só neste navegador. Baixe uma cópia para levar para outro aparelho.</p>
@@ -1440,6 +1555,7 @@
       });
     }
     render();
+    if (location.hash === "#ofensiva") setTimeout(() => { const o = document.getElementById("ofensiva"); if (o) o.scrollIntoView({ behavior: "smooth", block: "start" }); }, 300);
   }
 
 
@@ -1663,7 +1779,8 @@
     const TIPOS = [
       { id: "xp", nome: "Geral", rot: "XP", desc: "Todo o XP acumulado." },
       { id: "semana", nome: "Esta semana", rot: "XP na semana", desc: "XP ganho desde segunda-feira (zera toda semana)." },
-      { id: "sequencia", nome: "Sequência 🔥", rot: "Acertos seguidos", desc: "Maior sequência de acertos na primeira resposta." },
+      { id: "ofensiva", nome: "Ofensiva 🔥", rot: "Dias seguidos", desc: "Quem está há mais dias seguidos entrando no site (vale a sequência atual)." },
+      { id: "sequencia", nome: "Acertos seguidos ⚡", rot: "Acertos seguidos", desc: "Maior sequência de acertos na primeira resposta." },
       { id: "media", nome: "Média nos testes", rot: "Média", desc: "Média das melhores notas (mínimo de 5 testes feitos)." }
     ];
     let tipo = new URLSearchParams(location.search).get("tipo");
