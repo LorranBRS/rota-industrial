@@ -1,10 +1,10 @@
 // Rota Industrial — service worker (app instalável e leitura offline)
-// Ao publicar mudanças no site, aumente VERSAO aqui E em ferramentas/gera_paginas.py (os ?v= precisam bater).
-const VERSAO = "rota-v16";
+// Ao publicar mudanças no site, aumente VERSAO aqui E em ferramentas/gera_paginas.py, e troque os ?v= da lista BASICO abaixo para o mesmo número.
+const VERSAO = "rota-v17";
 const BASICO = [
   "./", "index.html", "cursos.html", "curso.html", "aula.html", "busca.html", "perfil.html", "ranking.html",
-  "certificado.html", "verificar.html", "entrar.html", "ferramentas.html", "simulado.html", "anotacoes.html", "sobre.html", "offline.html", "manifest.webmanifest",
-  "assets/css/style.css?v=15", "assets/js/main.js?v=15", "assets/js/ferramentas.js?v=15", "assets/js/simulado.js?v=15", "data/cursos.js?v=15", "data/quizzes.js?v=15", "data/videos.js?v=15",
+  "certificado.html", "verificar.html", "entrar.html", "ferramentas.html", "simulado.html", "anotacoes.html", "feedback.html", "sobre.html", "offline.html", "manifest.webmanifest",
+  "assets/css/style.css?v=17", "assets/js/main.js?v=17", "assets/js/ferramentas.js?v=17", "assets/js/simulado.js?v=17", "data/cursos.js?v=17", "data/quizzes.js?v=17", "data/videos.js?v=17",
   "assets/icones/icone-192.png", "assets/icones/icone-512.png", "assets/icones/apple-touch-icon.png"
 ];
 

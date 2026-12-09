@@ -848,3 +848,41 @@ select.campo-claro { cursor: pointer; }
 /* fotos ilustrativas dentro da aula */
 .aula-texto figure.foto img { width: 100%; height: auto; border-radius: 12px; display: block; }
 .aula-texto figure.foto figcaption { font-size: .85rem; }
+
+/* ---------------------------------------------------------------- feedback (aluno) e painel: feedback + acessos */
+.aula-feedback { margin: 16px 0 0; padding: 12px 16px; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); font-size: .95rem; }
+.aula-feedback a { font-weight: 700; }
+.fb-colunas { align-items: start; }
+.fb-form h2 { margin-top: 0; }
+.fb-rotulo { display: block; font-weight: 700; margin: 16px 0 8px; }
+.fb-rotulo small, .fb-onde small { color: var(--muted); font-weight: 400; }
+.fb-tipos { display: flex; flex-wrap: wrap; gap: 8px; }
+.fb-estrelas { display: flex; align-items: center; gap: 2px; }
+.fb-estrelas button { background: none; border: 0; cursor: pointer; font-size: 2rem; line-height: 1; padding: 2px 3px; color: var(--border); transition: transform .12s, color .12s; }
+.fb-estrelas button.on { color: var(--brand); }
+.fb-estrelas button:hover { transform: scale(1.15); }
+.fb-estrelas span { margin-left: 10px; color: var(--muted); font-weight: 600; }
+.fb-onde { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.fb-onde label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+.fb-onde select { width: 100%; }
+@media (max-width: 600px) { .fb-onde { grid-template-columns: 1fr; } }
+.fb-form textarea { width: 100%; font: inherit; font-size: .98rem; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); resize: vertical; }
+.fb-rodape { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+.fb-rodape small { color: var(--muted); }
+.fb-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.fb-item:last-child { border-bottom: 0; }
+.fb-item p { margin: 8px 0 0; }
+.fb-item-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fb-item-topo small { color: var(--muted); }
+.fb-mini-estrelas { color: var(--brand); letter-spacing: 1px; }
+.estrelas { color: var(--brand); letter-spacing: 1px; margin-left: 4px; }
+.estrelas i { font-style: normal; color: var(--border); }
+.adm-fb.novo { border-left: 4px solid var(--brand); }
+.adm-fb-mini { border-left: 3px solid var(--border); padding: 4px 0 4px 10px; margin: 8px 0; }
+.adm-fb-mini p { margin: 4px 0 0; }
+.adm-fb-mini small { color: var(--muted); }
+.adm-online { display: flex; align-items: center; gap: 8px; margin: 10px 12px 14px; font-size: .85rem; color: #9fb0c4; text-decoration: none; }
+.adm-online i { width: 9px; height: 9px; border-radius: 50%; background: #5b6470; flex: 0 0 auto; }
+.adm-online.tem i { background: #4cc283; box-shadow: 0 0 0 0 rgba(76,194,131,.6); animation: pulso-online 2s infinite; }
+.adm-online.tem { color: #c8f5dc; }
+@keyframes pulso-online { 70% { box-shadow: 0 0 0 8px rgba(76,194,131,0); } 100% { box-shadow: 0 0 0 0 rgba(76,194,131,0); } }

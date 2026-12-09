@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0f1d30; }
+      .fundo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; transform-origin: 50% 50%; opacity: 0; }
+      #grade { position: absolute; inset: 0;
+        background:
+          linear-gradient(rgba(255,255,255,.09) 2px, transparent 2px) 0 0 / 240px 240px,
+          linear-gradient(90deg, rgba(255,255,255,.09) 2px, transparent 2px) 0 0 / 240px 240px,
+          linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 48px 48px,
+          linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 48px 48px,
+          #0f1d30; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="151.213" data-width="1920" data-height="1080">
+      <div id="grade"></div>
+      <video id="fx-c01" class="clip fundo" src="assets/midia/c01-vent-abertura.mp4" data-start="0.0" data-duration="7.136" data-track-index="50" muted playsinline></video>
+      <div id="fy-c01" class="clip" data-start="0.0" data-duration="7.136" data-track-index="51" style="position:absolute; inset:0; opacity:0; background:rgba(10,20,34,0.55)"></div>
+      <img id="fx-c02" class="clip fundo" src="assets/midia/vent-capa.jpg" data-start="7.136" data-duration="9.08" data-track-index="52" alt="">
+      <div id="fy-c02" class="clip" data-start="7.136" data-duration="9.08" data-track-index="53" style="position:absolute; inset:0; opacity:0; background:rgba(10,20,34,0.72)"></div>
+      <img id="fx-c05" class="clip fundo" src="assets/midia/vent-multimetro.jpg" data-start="43.934" data-duration="9.869" data-track-index="58" alt="">
+      <div id="fy-c05" class="clip" data-start="43.934" data-duration="9.869" data-track-index="59" style="position:absolute; inset:0; opacity:0; background:rgba(10,20,34,0.15)"></div>
+      <img id="fx-c07" class="clip fundo" src="assets/midia/vent-controle-capacitor.jpg" data-start="65.416" data-duration="15.612" data-track-index="62" alt="">
+      <div id="fy-c07" class="clip" data-start="65.416" data-duration="15.612" data-track-index="63" style="position:absolute; inset:0; opacity:0; background:rgba(10,20,34,0.86)"></div>
+      <video id="fx-c10" class="clip fundo" src="assets/midia/c10-vent-instalacao.mp4" data-start="107.157" data-duration="18.227" data-track-index="68" muted playsinline></video>
+      <div id="fy-c10" class="clip" data-start="107.157" data-duration="18.227" data-track-index="69" style="position:absolute; inset:0; opacity:0; background:rgba(10,20,34,0.84)"></div>
+      <div id="fio-base" style="position:absolute; left:120px; right:120px; top:1022px; height:8px; border-radius:4px; background:rgba(200,119,58,.35)"></div>
+      <div id="fio-prog" style="position:absolute; left:120px; width:1680px; top:1022px; height:8px; border-radius:4px; background:#f5b300; transform-origin:0 50%"></div>
+      <div id="fio-el" style="position:absolute; left:108px; top:1014px; width:24px; height:24px; border-radius:50%; background:#5aa9ff"></div>
+      <div id="c01" class="clip" data-composition-id="c01" data-composition-src="compositions/c01.html" data-start="0.0" data-duration="7.136" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c02" class="clip" data-composition-id="c02" data-composition-src="compositions/c02.html" data-start="7.136" data-duration="9.08" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c03" class="clip" data-composition-id="c03" data-composition-src="compositions/c03.html" data-start="16.216" data-duration="10.403" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c04" class="clip" data-composition-id="c04" data-composition-src="compositions/c04.html" data-start="26.619" data-duration="17.315" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c05" class="clip" data-composition-id="c05" data-composition-src="compositions/c05.html" data-start="43.934" data-duration="9.869" data-track-index="5" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c06" class="clip" data-composition-id="c06" data-composition-src="compositions/c06.html" data-start="53.803" data-duration="11.613" data-track-index="6" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c07" class="clip" data-composition-id="c07" data-composition-src="compositions/c07.html" data-start="65.416" data-duration="15.612" data-track-index="7" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c08" class="clip" data-composition-id="c08" data-composition-src="compositions/c08.html" data-start="81.028" data-duration="15.532" data-track-index="8" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c09" class="clip" data-composition-id="c09" data-composition-src="compositions/c09.html" data-start="96.56" data-duration="10.597" data-track-index="9" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c10" class="clip" data-composition-id="c10" data-composition-src="compositions/c10.html" data-start="107.157" data-duration="18.227" data-track-index="10" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c11" class="clip" data-composition-id="c11" data-composition-src="compositions/c11.html" data-start="125.384" data-duration="10.919" data-track-index="11" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c12" class="clip" data-composition-id="c12" data-composition-src="compositions/c12.html" data-start="136.303" data-duration="14.91" data-track-index="12" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="narracao" class="clip" src="assets/narracao.wav" data-start="0" data-duration="151.213" data-track-index="40" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tlm = gsap.timeline({ paused: true });
+      tlm.fromTo("#fio-prog", { scaleX: 0 }, { scaleX: 1, duration: 151.213, ease: "none" }, 0);
+      tlm.fromTo("#fio-el", { x: 0 }, { x: 1680, duration: 151.213, ease: "none" }, 0);
+      tlm.set("#fx-c01, #fy-c01", { opacity: 1 }, 0);
+      tlm.to("#fx-c01, #fy-c01", { opacity: 0, duration: 0.3, ease: "power1.in" }, 6.84);
+      tlm.fromTo("#fx-c02", { scale: 1 }, { scale: 1.08, duration: 9.08, ease: "none" }, 7.136);
+      tlm.fromTo("#fx-c02, #fy-c02", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 7.136);
+      tlm.to("#fx-c02, #fy-c02", { opacity: 0, duration: 0.3, ease: "power1.in" }, 15.92);
+      tlm.fromTo("#fx-c05", { scale: 1 }, { scale: 1.08, duration: 9.869, ease: "none" }, 43.934);
+      tlm.fromTo("#fx-c05, #fy-c05", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 43.934);
+      tlm.to("#fx-c05, #fy-c05", { opacity: 0, duration: 0.3, ease: "power1.in" }, 53.50);
+      tlm.fromTo("#fx-c07", { scale: 1 }, { scale: 1.08, duration: 15.612, ease: "none" }, 65.416);
+      tlm.fromTo("#fx-c07, #fy-c07", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 65.416);
+      tlm.to("#fx-c07, #fy-c07", { opacity: 0, duration: 0.3, ease: "power1.in" }, 80.73);
+      tlm.fromTo("#fx-c10, #fy-c10", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 107.157);
+      tlm.to("#fx-c10, #fy-c10", { opacity: 0, duration: 0.3, ease: "power1.in" }, 125.08);
+      window.__timelines["main"] = tlm;
+    </script>
+  </body>
+</html>

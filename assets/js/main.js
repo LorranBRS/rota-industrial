@@ -263,7 +263,7 @@
   window.RotaAluno = Aluno;
 
   // ---------------------------------------------------------------- páginas que exigem login
-  function paginaProtegida() { return ["cursos", "perfil", "busca"].includes(document.body.dataset.pagina); }
+  function paginaProtegida() { return ["cursos", "perfil", "busca", "feedback"].includes(document.body.dataset.pagina); }
   function urlLogin() { return "entrar.html?volta=" + encodeURIComponent(location.pathname.split("/").pop() + location.search); }
 
   // ---------------------------------------------------------------- conta do aluno (telefone + senha, Supabase)
@@ -297,7 +297,11 @@
       aula_invalida: "Aula inválida.",
       duvida_nao_encontrada: "Dúvida não encontrada.",
       resposta_curta: "Escreva a resposta.",
-      simulado_pendente: "Falta passar no simulado final do curso (70 % ou mais)."
+      simulado_pendente: "Falta passar no simulado final do curso (70 % ou mais).",
+      feedback_tipo: "Escolha o tipo do feedback.",
+      feedback_curto: "Escreva a mensagem (pelo menos 5 letras).",
+      feedback_longo: "A mensagem pode ter no máximo 2.000 caracteres.",
+      feedback_nao_encontrado: "Feedback não encontrado."
     };
     const msg = (m) => ERROS[m] || `Erro no servidor (${m}).`;
     async function rpc(fn, args) {
@@ -406,6 +410,21 @@
     };
   })();
   window.RotaOnline = Online;
+  // registro de acesso para as estatísticas do painel: página, curso/aula e se é celular.
+  // Quem não tem conta é contado por um código aleatório guardado neste navegador (sem dado pessoal).
+  if (document.body.dataset.pagina !== "admin" && !/^(localhost|127\.|\[::1\])/.test(location.hostname) && location.protocol !== "file:") {
+    setTimeout(() => {
+      try {
+        let vis = localStorage.getItem("rota-visitante");
+        if (!vis) { vis = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2); localStorage.setItem("rota-visitante", vis); }
+        const arq = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+        const q = new URLSearchParams(location.search);
+        Online.rpc("rota_acesso", { p_token: Online.estado.token || null, p_visitante: vis, p_pagina: arq === "index" ? "inicio" : arq,
+          p_curso: q.get("curso") || q.get("id") || null, p_aula: arq === "aula" ? (q.get("aula") || "1-1") : null,
+          p_movel: !!(window.matchMedia && matchMedia("(pointer: coarse)").matches) }).catch(() => {});
+      } catch (e) { /* sem estatística */ }
+    }, 900);
+  }
   // login obrigatório para os cursos (o <head> das páginas já redireciona; isto é a segunda barreira)
   if (paginaProtegida() && !Online.ativo) { location.replace(urlLogin()); return; }
   if (Online.ativo) {
@@ -597,7 +616,7 @@
     topo.innerHTML = `<div class="container">
       <a class="logo" href="index.html"><span class="logo-icone"><span>RI</span></span><span>Rota <b>Industrial</b></span></a>
       <nav class="menu" id="menu">
-        ${item("index.html", "inicio", "Início")}${item("cursos.html", "cursos", "Cursos")}${item("ferramentas.html", "ferramentas", "Calculadoras", "calc")}${item("busca.html", "busca", "Buscar", "busca")}${item("ranking.html", "ranking", "Ranking", "trofeu")}${item("perfil.html", "perfil", "Meu progresso")}${item("sobre.html", "sobre", "Sobre")}
+        ${item("index.html", "inicio", "Início")}${item("cursos.html", "cursos", "Cursos")}${item("ferramentas.html", "ferramentas", "Calculadoras", "calc")}${item("busca.html", "busca", "Buscar", "busca")}${item("ranking.html", "ranking", "Ranking", "trofeu")}${item("perfil.html", "perfil", "Meu progresso")}${item("feedback.html", "feedback", "Feedback")}${item("sobre.html", "sobre", "Sobre")}
       </nav>
       <span id="chip">${chipXp()}</span>
       <button class="menu-botao" aria-label="Abrir menu" aria-controls="menu">☰</button>
@@ -619,7 +638,7 @@
         <div><a class="logo" href="index.html"><span class="logo-icone"><span>RI</span></span><span>Rota <b>Industrial</b></span></a>
           <p>Cursos práticos de elétrica para os setores industrial, residencial e comercial. Conteúdo introdutório: não substitui as capacitações obrigatórias (como a NR-10).</p></div>
         <div><h4>Estudar</h4><a href="cursos.html">Catálogo de cursos</a><a href="ferramentas.html">Calculadoras elétricas</a><a href="anotacoes.html">Minhas anotações</a><a href="busca.html">Buscar nas aulas</a><a href="perfil.html">Meu progresso</a><a href="ranking.html">Ranking</a><a href="verificar.html">Verificar certificado</a></div>
-        <div><h4>Projeto</h4><a href="sobre.html">Sobre</a><a href="https://github.com/LorranBRS/rota-industrial" target="_blank" rel="noopener">Código no GitHub</a></div>
+        <div><h4>Projeto</h4><a href="sobre.html">Sobre</a><a href="feedback.html">Enviar feedback</a><a href="https://github.com/LorranBRS/rota-industrial" target="_blank" rel="noopener">Código no GitHub</a></div>
       </div>
       <div class="linha"><span>© ${new Date().getFullYear()} Rota Industrial</span><span>Feito no Brasil 🇧🇷</span></div>
     </div>`;
@@ -1180,6 +1199,7 @@
               </div>
               <div class="aula-acoes"><button class="botao" id="marcar"></button><button class="botao botao-secundario" id="favoritar"></button><span class="secao-sub" style="margin:0" id="dica"></span></div>
               <section class="duvidas" id="duvidas"></section>
+              <p class="aula-feedback">💌 O que achou desta aula? <a href="feedback.html?curso=${encodeURIComponent(c.id)}&aula=${encodeURIComponent(k)}">Mande seu feedback</a> — só a equipe da Rota Industrial lê.</p>
               <nav class="aula-nav">
                 ${anterior ? `<a href="${linkAula(c.id, anterior.k)}"><small>← Anterior</small>${esc(anterior.titulo)}</a>` : ""}
                 ${seguinte ? `<a class="seguinte" href="${linkAula(c.id, seguinte.k)}"><small>Próxima →</small>${esc(seguinte.titulo)}</a>` : `<a class="seguinte" href="${linkCurso(c.id)}"><small>Fim do curso</small>Voltar ao curso</a>`}
@@ -1420,6 +1440,93 @@
       });
     }
     render();
+  }
+
+
+  // ---------------------------------------------------------------- feedback (só o administrador lê)
+  const paginaFb = document.getElementById("pagina-feedback");
+  if (paginaFb) {
+    const q = new URLSearchParams(location.search);
+    const TIPOS = [["sugestao", "💡", "Sugestão"], ["problema", "🐞", "Problema no site"], ["conteudo", "📚", "Conteúdo das aulas"], ["elogio", "👏", "Elogio"], ["outro", "💬", "Outro"]];
+    const NOTAS = ["", "Ruim", "Pode melhorar", "Bom", "Muito bom", "Excelente"];
+    const st = { tipo: q.get("aula") ? "conteudo" : "sugestao", nota: 0, curso: acharCurso(q.get("curso")) ? q.get("curso") : "", aula: q.get("aula") || "" };
+    const opcoesAula = () => { const c = acharCurso(st.curso); return c ? aulasDoCurso(c).map((a) => `<option value="${a.k}" ${st.aula === a.k ? "selected" : ""}>${esc(a.titulo)}</option>`).join("") : ""; };
+    paginaFb.innerHTML = `
+      <div class="pagina-topo"><div class="container">
+        <div class="migalha"><a href="index.html">Início</a> › Feedback</div>
+        <h1>Feedback</h1>
+        <p>Conte o que achou do curso, o que pode melhorar ou se algo não funcionou. <b>Só a equipe da Rota Industrial lê</b>: o feedback não aparece para outros alunos.</p>
+      </div></div>
+      <section><div class="container duas-colunas fb-colunas">
+        <form class="bloco fb-form" id="fb-form">
+          <h2>Enviar feedback</h2>
+          <label class="fb-rotulo">Sobre o quê?</label>
+          <div class="fb-tipos">${TIPOS.map(([v, ic, t]) => `<button type="button" class="filtro ${st.tipo === v ? "ativo" : ""}" data-tipo="${v}">${ic} ${t}</button>`).join("")}</div>
+          <label class="fb-rotulo">Sua nota para a Rota Industrial <small>(opcional)</small></label>
+          <div class="fb-estrelas" role="radiogroup" aria-label="Nota de 1 a 5">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="false" aria-label="${n} de 5: ${NOTAS[n]}" data-nota="${n}">★</button>`).join("")}<span id="fb-nota-txt"></span></div>
+          <div class="fb-onde">
+            <label><span>Curso <small>(opcional)</small></span><select id="fb-curso" class="campo-claro"><option value="">Geral / o site todo</option>${cursos.filter((c) => c.status === "disponivel").map((c) => `<option value="${c.id}" ${st.curso === c.id ? "selected" : ""}>${esc(c.titulo)}</option>`).join("")}</select></label>
+            <label id="fb-aula-rot" class="${st.curso ? "" : "oculto"}"><span>Aula <small>(opcional)</small></span><select id="fb-aula" class="campo-claro"><option value="">Curso inteiro</option>${opcoesAula()}</select></label>
+          </div>
+          <label class="fb-rotulo" for="fb-texto">Mensagem</label>
+          <textarea id="fb-texto" rows="6" maxlength="2000" placeholder="Escreva aqui. Se for um problema, conte em que página aconteceu e o que apareceu na tela."></textarea>
+          <div class="fb-rodape"><small id="fb-conta">0 / 2000</small><button class="botao botao-primario" id="fb-enviar">Enviar feedback</button></div>
+          <p class="erro-msg" id="fb-erro"></p>
+        </form>
+        <div class="bloco"><h2>Meus feedbacks</h2><div id="fb-meus"><div class="adm-carregando">Carregando…</div></div></div>
+      </div></section>`;
+    const f = paginaFb.querySelector("#fb-form"), txt = f.querySelector("#fb-texto");
+    const pintarNota = (n) => {
+      f.querySelectorAll("[data-nota]").forEach((b) => { const on = Number(b.dataset.nota) <= n; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(Number(b.dataset.nota) === st.nota)); });
+      f.querySelector("#fb-nota-txt").textContent = NOTAS[n] || "";
+    };
+    f.querySelectorAll("[data-tipo]").forEach((b) => b.addEventListener("click", () => { st.tipo = b.dataset.tipo; f.querySelectorAll("[data-tipo]").forEach((x) => x.classList.toggle("ativo", x === b)); }));
+    f.querySelectorAll("[data-nota]").forEach((b) => {
+      b.addEventListener("click", () => { const n = Number(b.dataset.nota); st.nota = st.nota === n ? 0 : n; pintarNota(st.nota); });
+      b.addEventListener("mouseenter", () => pintarNota(Number(b.dataset.nota)));
+      b.addEventListener("mouseleave", () => pintarNota(st.nota));
+    });
+    f.querySelector("#fb-curso").addEventListener("change", (e) => {
+      st.curso = e.target.value; st.aula = "";
+      f.querySelector("#fb-aula").innerHTML = `<option value="">Curso inteiro</option>${opcoesAula()}`;
+      f.querySelector("#fb-aula-rot").classList.toggle("oculto", !st.curso);
+    });
+    f.querySelector("#fb-aula").addEventListener("change", (e) => { st.aula = e.target.value; });
+    txt.addEventListener("input", () => { f.querySelector("#fb-conta").textContent = `${txt.value.length} / 2000`; });
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const b = f.querySelector("#fb-enviar"), er = f.querySelector("#fb-erro");
+      er.textContent = "";
+      if (txt.value.trim().length < 5) { er.textContent = "Escreva a mensagem (pelo menos 5 letras)."; txt.focus(); return; }
+      b.disabled = true; b.textContent = "Enviando…";
+      try {
+        await Online.rpc("rota_enviar_feedback", { p_token: Online.estado.token, p_tipo: st.tipo, p_nota: st.nota || null, p_texto: txt.value,
+          p_curso: st.curso || null, p_aula: st.aula || null, p_pagina: st.aula ? "aula" : st.curso ? "curso" : "feedback" });
+        txt.value = ""; st.nota = 0; pintarNota(0); f.querySelector("#fb-conta").textContent = "0 / 2000";
+        toast("💌", "Feedback enviado", "Obrigado! A equipe vai ler.");
+        Efeitos.confete && Efeitos.confete();
+        meus();
+      } catch (err) { er.textContent = err.message; }
+      b.disabled = false; b.textContent = "Enviar feedback";
+    });
+    const TIPO_NOME = Object.fromEntries(TIPOS.map(([v, ic, t]) => [v, `${ic} ${t}`]));
+    async function meus() {
+      const el = paginaFb.querySelector("#fb-meus");
+      let l;
+      try { l = await Online.rpc("rota_meus_feedbacks", { p_token: Online.estado.token }); } catch (e) { el.innerHTML = `<p class="erro-msg">${esc(e.message)}</p>`; return; }
+      el.innerHTML = l.length ? l.map((x) => {
+        const c = x.curso && acharCurso(x.curso), a = c && x.aula && aulasDoCurso(c).find((y) => y.k === x.aula);
+        return `<article class="fb-item">
+          <div class="fb-item-topo"><span class="selo">${TIPO_NOME[x.tipo] || x.tipo}</span>${x.nota ? `<span class="fb-mini-estrelas">${"★".repeat(x.nota)}</span>` : ""}
+            <small>${new Date(x.criado).toLocaleDateString("pt-BR")}${c ? ` · ${esc(c.titulo)}${a ? " · " + esc(a.titulo) : ""}` : ""}</small>
+            <span class="selo ${x.lido ? "selo-ok" : ""}" style="margin-left:auto">${x.lido ? "✔ Lido" : "Enviado"}</span></div>
+          <p>${esc(x.texto).replace(/\n/g, "<br>")}</p>
+          ${x.resposta ? `<div class="duvida-resposta"><b>Resposta da Rota Industrial</b> <small>${new Date(x.respondido_em).toLocaleDateString("pt-BR")}</small><p>${esc(x.resposta).replace(/\n/g, "<br>")}</p></div>` : ""}
+        </article>`;
+      }).join("") : '<p class="vazio">Você ainda não enviou nenhum feedback.</p>';
+    }
+    if (Online.ativo) meus();
+    if (q.get("aula") || q.get("curso")) setTimeout(() => txt.focus(), 300);
   }
 
   // ---------------------------------------------------------------- minhas anotações e favoritos

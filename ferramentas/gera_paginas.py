@@ -5,13 +5,13 @@ Ao mudar CSS ou JS, aumente VERSAO para o navegador baixar a versão nova.
 """
 import os
 
-VERSAO = "16"  # manter igual ao usado em sw.js
+VERSAO = "17"  # manter igual ao usado em sw.js
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESC = "Rota Industrial: cursos online gratuitos de elétrica para os setores industrial, residencial e comercial, com testes, ranking e certificado."
 
 
 # páginas que exigem login (catálogo, curso, aulas, simulado, busca, progresso, anotações, certificado)
-PROTEGIDAS = {"cursos", "perfil", "busca"}
+PROTEGIDAS = {"cursos", "perfil", "busca", "feedback"}
 # roda no <head>, antes de desenhar a página: sem sessão salva, vai direto para o login (sem "piscar" o conteúdo)
 GUARDA = """  <script>(function(){try{var c=JSON.parse(localStorage.getItem("rota-conta")||"{}");if(c&&c.token)return;}catch(e){}
     var v=location.pathname.split("/").pop()+location.search;location.replace("entrar.html?volta="+encodeURIComponent(v));})();</script>
@@ -206,6 +206,7 @@ pagina("sobre.html", "Sobre | Rota Industrial", "sobre", corpo='''
       <p>Cada aula tem um teste de múltipla escolha. Acertos valem XP, acertos seguidos formam uma sequência e o XP leva você de <em>Aprendiz</em> a <em>Mestre da Rota</em>. Para estudar, crie uma conta grátis com telefone e senha: o progresso fica salvo na conta e acompanha você em qualquer aparelho.</p>
       <h2>Privacidade</h2>
       <p>Pedimos só nome, telefone e uma senha (não pedimos e-mail). O telefone não aparece para outros alunos: no ranking aparecem só o apelido, o nível e os pontos. O nome digitado no certificado só fica visível para quem tem o código dele. A conta online pode ser apagada a qualquer momento em <a href="perfil.html">Meu progresso</a>.</p>
+      <p>Para melhorar o curso, o site registra quais páginas e aulas são abertas (com data, hora e se foi pelo celular). Quem não tem conta é contado só por um código aleatório guardado no navegador. O <a href="feedback.html">feedback</a> enviado é lido apenas pela equipe da Rota Industrial.</p>
       <h2>Importante</h2>
       <p>Os cursos são <strong>livres e introdutórios</strong>. Eles não substituem a formação técnica nem os treinamentos obrigatórios por norma, como a NR-10. Trabalho em eletricidade exige profissional qualificado, habilitado e autorizado.</p>
       <h2>Próximas áreas</h2>
@@ -257,5 +258,6 @@ pagina("ferramentas.html", "Calculadoras elétricas | Rota Industrial", "ferrame
     <section style="padding-top:28px"><div class="container" id="calculadoras"></div></section>''', desc="Calculadoras elétricas grátis: Lei de Ohm, potência e corrente, queda de tensão, bitola de cabo e disjuntor (NBR 5410), corrente de motor, conversão cv/kW e código de cores de resistor.", js=("ferramentas",))
 pagina("simulado.html", "Simulado | Rota Industrial", "cursos", ' id="pagina-simulado"', js=("simulado",))
 pagina("anotacoes.html", "Minhas anotações | Rota Industrial", "perfil", ' id="pagina-anotacoes"')
+pagina("feedback.html", "Feedback | Rota Industrial", "feedback", ' id="pagina-feedback"')
 
 print("páginas geradas")

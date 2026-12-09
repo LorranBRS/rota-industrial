@@ -77,6 +77,8 @@
   const SECOES = [
     { id: "geral", nome: "Visão geral", ic: "📊" },
     { id: "alunos", nome: "Alunos", ic: "👥" },
+    { id: "feedback", nome: "Feedback", ic: "💌" },
+    { id: "acessos", nome: "Acessos", ic: "📈" },
     { id: "duvidas", nome: "Dúvidas", ic: "💬" },
     { id: "cursos", nome: "Cursos", ic: "📚" },
     { id: "questoes", nome: "Questões", ic: "📝" },
@@ -92,6 +94,7 @@
       <aside class="adm-lado">
         <div class="adm-marca"><span class="logo-icone"><span>RI</span></span><span>Rota <b>Admin</b></span></div>
         <nav class="adm-nav">${SECOES.map((s) => `<a href="#${s.id}" data-sec="${s.id}"><span>${s.ic}</span>${s.nome}</a>`).join("")}</nav>
+        <a class="adm-online" href="#acessos" id="adm-online" title="Pessoas com atividade nos últimos 15 minutos"><i></i><span>— online agora</span></a>
         <div class="adm-eu"><b>${esc(p.nome || p.apelido || "")}</b><small>${esc(p.telefone || "")}</small>
           <div class="adm-eu-acoes"><a href="index.html">Ver site</a> · <a href="#" id="adm-sair">Sair</a></div></div>
       </aside>
@@ -108,7 +111,15 @@
     try {
       const c = await rpc("adm_contadores");
       const a = raiz.querySelector('[data-sec="duvidas"]');
-      if (a) { const v = a.querySelector(".adm-badge"); if (v) v.remove(); if (c.duvidas_pendentes) a.insertAdjacentHTML("beforeend", `<span class="adm-badge">${c.duvidas_pendentes}</span>`); }
+      const badge = (sec, n) => {
+        const el = raiz.querySelector(`[data-sec="${sec}"]`); if (!el) return;
+        const v = el.querySelector(".adm-badge"); if (v) v.remove();
+        if (n) el.insertAdjacentHTML("beforeend", `<span class="adm-badge">${n}</span>`);
+      };
+      if (a) badge("duvidas", c.duvidas_pendentes);
+      badge("feedback", c.feedback_novos);
+      const on = document.getElementById("adm-online");
+      if (on) { on.classList.toggle("tem", !!c.online); on.querySelector("span").textContent = `${c.online || 0} online agora`; }
     } catch (e) { /* ignora */ }
   }
   async function abrir() {
@@ -117,7 +128,7 @@
     const s = SECOES.find((x) => x.id === secao);
     conteudo.innerHTML = `<div class="adm-cabeca"><h1>${s.ic} ${s.nome}</h1><div id="adm-cabeca-acoes"></div></div><div id="adm-corpo"><div class="adm-carregando">Carregando…</div></div>`;
     const corpo = document.getElementById("adm-corpo");
-    try { await ({ geral, alunos, duvidas, cursos, questoes, certificados, aviso, registro })[secao](corpo); }
+    try { await ({ geral, alunos, feedback, acessos, duvidas, cursos, questoes, certificados, aviso, registro })[secao](corpo); }
     catch (e) {
       if (/permissão|sessão/i.test(e.message)) return telaLogin(e.message);
       corpo.innerHTML = `<div class="bloco"><p class="erro-msg">⚠ ${esc(e.message)}</p><button class="botao botao-secundario botao-pequeno" onclick="location.reload()">Tentar de novo</button></div>`;
@@ -250,6 +261,7 @@
       ${porCurso.length ? porCurso.map((x) => `<div class="adm-curso-linha"><div><b>${esc(x.c.titulo)}</b><small>${x.feitas}/${x.tot} aulas${x.media != null ? ` · média ${x.media}% em ${x.testes} testes` : ""}</small></div>${barraH(Math.round((x.feitas / x.tot) * 100), "var(--ok)")}</div>`).join("") : '<p class="vazio">Ainda não começou nenhum curso.</p>'}
       <h3>Certificados</h3>
       ${a.certificados.length ? `<table class="tabela"><tbody>${a.certificados.map((c) => `<tr><td><a href="verificar.html?c=${encodeURIComponent(c.codigo)}" target="_blank" rel="noopener"><code>${esc(c.codigo)}</code></a><br><small style="color:var(--muted)">${esc((CURSOS.find((k) => k.id === c.curso) || {}).titulo || c.curso)} · ${c.media}%</small></td><td>${c.revogado ? '<span class="selo selo-erro">revogado</span>' : '<span class="selo selo-ok">válido</span>'}</td></tr>`).join("")}</tbody></table>` : '<p class="vazio">Nenhum.</p>'}
+      <div id="d-extra"><div class="adm-carregando">Carregando acessos e feedback…</div></div>
       <h3>Ações</h3>
       <div class="adm-acoes">
         ${acao("resetar_senha", "🔑 Gerar senha nova")}
@@ -262,6 +274,7 @@
         ${eu ? "" : acao("apagar", "🗑 Apagar conta", "botao-perigo")}
       </div>
       <p class="erro-msg" id="d-erro"></p>`;
+    extraAluno(a.id);
     const CONFIRMA = {
       bloquear: "Bloquear esta conta? O aluno é desconectado, não consegue entrar e sai do ranking.",
       admin_on: "Dar acesso TOTAL ao painel administrativo para este aluno?",
@@ -319,6 +332,128 @@
     const fechar = () => { f.classList.remove("aberta"); setTimeout(() => f.remove(), 250); };
     f.addEventListener("click", (e) => { if (e.target === f || e.target.closest(".gaveta > .modal-fechar")) fechar(); });
     return { corpo: f.querySelector(".gaveta-corpo"), fechar };
+  }
+
+
+  // ------------------------------------------------------------ nomes amigáveis de páginas e tipos de feedback
+  const PAGINAS = { inicio: "Início", cursos: "Catálogo de cursos", curso: "Página do curso", aula: "Aula", simulado: "Simulado", perfil: "Meu progresso",
+    ranking: "Ranking", busca: "Buscar", ferramentas: "Calculadoras", anotacoes: "Anotações", certificado: "Certificado", verificar: "Verificar certificado",
+    sobre: "Sobre", entrar: "Entrar / criar conta", feedback: "Feedback", offline: "Sem conexão" };
+  const nomePagina = (p) => PAGINAS[p] || p;
+  const ondeFoi = (x) => {
+    if (x.aula && x.curso) { const t = tituloAula(`${x.curso}/${x.aula}`); return `<b>${esc(t.aula)}</b><br><small style="color:var(--muted)">${esc(t.curso)}</small>`; }
+    if (x.curso) { const c = CURSOS.find((k) => k.id === x.curso); return `${esc(nomePagina(x.pagina))}<br><small style="color:var(--muted)">${esc(c ? c.titulo : x.curso)}</small>`; }
+    return esc(nomePagina(x.pagina));
+  };
+  const TIPOS_FB = { sugestao: ["💡", "Sugestão"], problema: ["🐞", "Problema no site"], elogio: ["👏", "Elogio"], conteudo: ["📚", "Conteúdo das aulas"], outro: ["💬", "Outro"] };
+  const estrelas = (n) => n ? `<span class="estrelas" title="${n} de 5">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>` : "";
+  const quem = (x) => x.aluno_id ? `<a href="#" data-aluno="${x.aluno_id}"><b>${esc(x.nome || x.apelido || "Aluno")}</b></a>${x.apelido ? ` <small style="color:var(--muted)">@${esc(x.apelido)}</small>` : ""}`
+    : `<span style="color:var(--muted)">Visitante ${esc(x.visitante || "")}</span>`;
+  const ligarAlunos = (el) => el.querySelectorAll("[data-aluno]").forEach((l) => l.addEventListener("click", (e) => { e.preventDefault(); detalheAluno(Number(l.dataset.aluno)); }));
+
+  // ------------------------------------------------------------ feedback dos alunos (só o admin vê)
+  let filtroFb = "novo";
+  async function feedback(corpo) {
+    const ABAS = [["novo", "Novos"], ["lido", "Lidos"], ["arquivado", "Arquivados"], ["todos", "Todos"]];
+    corpo.innerHTML = `<div class="filtros" id="fb-abas">${ABAS.map(([v, t]) => `<button class="filtro ${filtroFb === v ? "ativo" : ""}" data-f="${v}">${t}</button>`).join("")}</div>
+      <div id="fb-resumo"></div><div id="fb-lista"><div class="adm-carregando">Carregando…</div></div>`;
+    corpo.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { filtroFb = b.dataset.f; feedback(corpo); }));
+    cabecaAcoes(`<button class="botao botao-secundario botao-pequeno" id="atualizar">↻ Atualizar</button>`, { atualizar: () => abrir() });
+    const [l, todos] = await Promise.all([rpc("adm_feedback", { p_status: filtroFb }), filtroFb === "todos" ? null : rpc("adm_feedback", { p_status: "todos" })]);
+    const tudo = todos || l, notas = tudo.filter((f) => f.nota).map((f) => f.nota);
+    const porTipo = Object.keys(TIPOS_FB).map((k) => [k, tudo.filter((f) => f.tipo === k).length]).filter(([, n]) => n);
+    corpo.querySelector("#fb-resumo").innerHTML = tudo.length ? `<div class="stats adm-stats" style="margin-bottom:16px">
+      <div class="stat"><span class="ic">💌</span><div class="v">${tudo.length}</div><div class="l">feedbacks recebidos</div><small class="kpi-extra">${tudo.filter((f) => f.status === "novo").length} sem ler</small></div>
+      <div class="stat"><span class="ic">⭐</span><div class="v">${notas.length ? (notas.reduce((a, b) => a + b, 0) / notas.length).toFixed(1).replace(".", ",") : "—"}</div><div class="l">nota média</div><small class="kpi-extra">${notas.length} avaliaç${notas.length === 1 ? "ão" : "ões"}</small></div>
+      <div class="stat"><span class="ic">🏷</span><div class="v" style="font-size:1rem;line-height:1.5">${porTipo.map(([k, n]) => `${TIPOS_FB[k][0]} ${n}`).join(" &nbsp; ")}</div><div class="l">por tipo</div></div>
+    </div>` : "";
+    const el = corpo.querySelector("#fb-lista");
+    el.innerHTML = l.length ? l.map((f) => {
+      const t = f.curso ? tituloAula(`${f.curso}/${f.aula || ""}`) : null;
+      return `<article class="bloco adm-duvida adm-fb ${f.status === "novo" ? "novo" : ""}" data-id="${f.id}">
+        <div class="adm-duvida-topo"><div>${quem(f)} <small style="color:var(--muted)">· ${atras(f.criado)} · ${data(f.criado, true)}</small><br>
+          <span class="selo">${TIPOS_FB[f.tipo][0]} ${TIPOS_FB[f.tipo][1]}</span> ${estrelas(f.nota)}
+          ${t ? ` <a href="${f.aula ? `aula.html?curso=${encodeURIComponent(f.curso)}&aula=${encodeURIComponent(f.aula)}` : `curso.html?id=${encodeURIComponent(f.curso)}`}" target="_blank" rel="noopener"><small>${esc(t.curso)}${f.aula ? " · " + esc(t.aula) : ""} ↗</small></a>` : ""}</div>
+          <span class="selo ${f.status === "novo" ? "selo-breve" : f.status === "lido" ? "selo-ok" : ""}">${f.status}</span></div>
+        <p class="adm-duvida-texto">${esc(f.texto).replace(/\n/g, "<br>")}</p>
+        ${f.resposta ? `<div class="duvida-resposta"><b>Sua resposta</b> <small>${atras(f.respondido_em)} · o aluno vê na página de feedback</small><p>${esc(f.resposta).replace(/\n/g, "<br>")}</p></div>` : ""}
+        <details><summary>${f.resposta ? "Editar resposta" : "Responder ao aluno"}</summary>
+          <textarea class="campo-claro" rows="3" maxlength="2000" placeholder="A resposta aparece só para este aluno, na página de feedback.">${esc(f.resposta || "")}</textarea>
+          <div class="adm-acoes"><button class="botao botao-primario botao-pequeno" data-responder>Enviar resposta</button>
+          ${f.telefone ? `<a class="botao botao-secundario botao-pequeno" target="_blank" rel="noopener" href="https://wa.me/${esc(f.telefone.replace(/\D/g, ""))}">WhatsApp ↗</a>` : ""}</div>
+        </details>
+        <div class="adm-acoes" style="margin-top:10px">
+          ${f.status !== "lido" ? '<button class="botao botao-secundario botao-pequeno" data-ac="lido">✔ Marcar como lido</button>' : '<button class="botao botao-secundario botao-pequeno" data-ac="novo">Marcar como novo</button>'}
+          ${f.status !== "arquivado" ? '<button class="botao botao-secundario botao-pequeno" data-ac="arquivado">Arquivar</button>' : ""}
+          <button class="botao botao-secundario botao-pequeno" data-ac="apagar" style="color:var(--erro)">Apagar</button></div>
+      </article>`; }).join("") : `<p class="vazio">${filtroFb === "novo" ? "Nenhum feedback novo. 🎉" : "Nada aqui."}</p>`;
+    ligarAlunos(el);
+    el.querySelectorAll(".adm-fb").forEach((art) => {
+      const id = Number(art.dataset.id);
+      art.querySelector("[data-responder]").addEventListener("click", async (e) => {
+        const b = e.currentTarget; b.disabled = true;
+        try { await rpc("adm_feedback_acao", { p_id: id, p_acao: "responder", p_resposta: art.querySelector("textarea").value }); toast("💬", "Resposta enviada"); feedback(corpo); contadores(); }
+        catch (err) { toast("⚠️", "Erro", err.message); b.disabled = false; }
+      });
+      art.querySelectorAll("[data-ac]").forEach((b) => b.addEventListener("click", async () => {
+        const ac = b.dataset.ac;
+        if (ac === "apagar" && !confirm("Apagar este feedback de vez?")) return;
+        try { await rpc("adm_feedback_acao", { p_id: id, p_acao: ac }); toast("✔️", "Feito"); feedback(corpo); contadores(); }
+        catch (err) { toast("⚠️", "Erro", err.message); }
+      }));
+    });
+  }
+
+  // ------------------------------------------------------------ acessos (páginas visitadas)
+  let diasAc = 30;
+  async function acessos(corpo) {
+    const r = await rpc("adm_acessos", { p_dias: diasAc });
+    const t = r.totais || {};
+    const kpi = (v, l, ic, extra) => `<div class="stat"><span class="ic">${ic}</span><div class="v">${v}</div><div class="l">${l}</div>${extra ? `<small class="kpi-extra">${extra}</small>` : ""}</div>`;
+    const lin = (itens, rot) => itens.length ? `<table class="tabela"><tbody>${itens.map((x, i) => `<tr><td class="pos">${i + 1}</td><td>${rot(x)}</td><td><b>${fmt(x.n)}</b><br><small style="color:var(--muted)">${x.u} pessoa${x.u === 1 ? "" : "s"}</small></td></tr>`).join("")}</tbody></table>` : '<p class="vazio">Ainda sem dados.</p>';
+    corpo.innerHTML = `
+      <div class="filtros" style="margin-bottom:14px">${[[7, "7 dias"], [30, "30 dias"], [90, "90 dias"], [365, "1 ano"]].map(([v, l]) => `<button class="filtro ${diasAc === v ? "ativo" : ""}" data-d="${v}">${l}</button>`).join("")}</div>
+      <div class="stats adm-stats">
+        ${kpi(fmt(t.hoje || 0), "visitas hoje", "👀", `${t.visitantes_hoje || 0} pessoa${t.visitantes_hoje === 1 ? "" : "s"} · ${t.alunos_hoje || 0} aluno${t.alunos_hoje === 1 ? "" : "s"}`)}
+        ${kpi(fmt(t.visitas || 0), `visitas em ${r.dias} dias`, "📈", `${t.visitantes || 0} pessoas diferentes`)}
+        ${kpi(fmt(t.alunos || 0), `alunos que entraram`, "🎒", `em ${r.dias} dias`)}
+        ${kpi((r.online.length + (r.visitantes_online || 0)), "online agora", "🟢", `${r.online.length} aluno${r.online.length === 1 ? "" : "s"} · ${r.visitantes_online || 0} visitante${r.visitantes_online === 1 ? "" : "s"}`)}
+        ${kpi(t.movel != null ? t.movel + "%" : "—", "pelo celular", "📱", t.desde ? `registro desde ${data(t.desde)}` : "")}
+      </div>
+      ${r.online.length ? `<div class="bloco" style="margin-top:20px"><h2>🟢 Estudando agora</h2><p class="secao-sub">Alunos com atividade nos últimos 15 minutos</p>
+        <table class="tabela"><tbody>${r.online.map((o) => `<tr><td>${quem(o)}</td><td>${ondeFoi(o)}</td><td>${atras(o.quando)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      <div class="duas-colunas" style="margin-top:20px">
+        <div class="bloco"><h2>Visitas por dia</h2><p class="secao-sub">Barras: visitas · passe o mouse para ver o número</p>${barras(r.por_dia, { titulo: "Visitas por dia", cor: "#1f7f95" })}</div>
+        <div class="bloco"><h2>Pessoas por dia</h2><p class="secao-sub">Alunos e visitantes diferentes em cada dia</p>${barras(r.por_dia.map((d) => ({ dia: d.dia, n: d.u })), { titulo: "Pessoas por dia", cor: "#2e8a5a" })}</div>
+      </div>
+      <div class="bloco"><h2>Horário das visitas</h2><p class="secao-sub">Hora do dia (Brasília), últimos ${r.dias} dias</p>${barras(r.horas.map((h) => ({ dia: String(h.h).padStart(2, "0") + "h", n: h.n })), { titulo: "Visitas por hora", cor: "#5b4bb5", rotulo: (d) => d.dia })}</div>
+      <div class="duas-colunas">
+        <div class="bloco"><h2>Páginas mais vistas</h2>${lin(r.paginas, (x) => esc(nomePagina(x.pagina)))}</div>
+        <div class="bloco"><h2>Aulas mais abertas</h2>${lin(r.aulas, (x) => { const a = tituloAula(x.aula); return `<b>${esc(a.aula)}</b><br><small style="color:var(--muted)">${esc(a.curso)}</small>`; })}</div>
+      </div>
+      <div class="bloco"><h2>Cursos mais visitados</h2>${lin(r.cursos, (x) => esc((CURSOS.find((c) => c.id === x.curso) || {}).titulo || x.curso))}</div>
+      <div class="bloco"><h2>Últimos acessos</h2><p class="secao-sub">As 150 visitas mais recentes. Clique no nome para abrir a ficha do aluno.</p>
+        ${r.recentes.length ? `<div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Quando</th><th>Quem</th><th>Onde</th><th></th></tr></thead><tbody>
+        ${r.recentes.map((x) => `<tr><td title="${data(x.quando, true)}">${atras(x.quando)}</td><td>${quem(x)}</td><td>${ondeFoi(x)}</td><td>${x.movel ? "📱" : x.movel === false ? "💻" : ""}</td></tr>`).join("")}
+        </tbody></table></div>` : '<p class="vazio">Nenhum acesso registrado ainda. Os acessos começam a contar a partir de agora.</p>'}</div>
+      <p class="secao-sub">As visitas das contas de administrador não entram nesta conta. Visitantes sem conta aparecem como “Visitante” com um código aleatório do navegador.</p>`;
+    corpo.querySelectorAll(".v").forEach((n) => Ef.contar(n));
+    corpo.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => { diasAc = Number(b.dataset.d); acessos(corpo); }));
+    ligarAlunos(corpo);
+    cabecaAcoes(`<button class="botao botao-secundario botao-pequeno" id="atualizar">↻ Atualizar</button>`, { atualizar: () => abrir() });
+  }
+
+  // acessos e feedbacks na ficha do aluno
+  async function extraAluno(id) {
+    const el = document.getElementById("d-extra"); if (!el) return;
+    let x;
+    try { x = await rpc("adm_aluno_extra", { p_id: id }); } catch (e) { el.innerHTML = `<p class="erro-msg">${esc(e.message)}</p>`; return; }
+    el.innerHTML = `<h3>Acessos</h3>
+      <p class="secao-sub">${fmt(x.visitas)} página${x.visitas === 1 ? "" : "s"} vista${x.visitas === 1 ? "" : "s"} · ${x.dias_ativos} dia${x.dias_ativos === 1 ? "" : "s"} com acesso${x.primeiro ? ` · desde ${data(x.primeiro)}` : ""} · ${x.duvidas} dúvida${x.duvidas === 1 ? "" : "s"}</p>
+      ${x.acessos.length ? `<div class="tabela-rolagem" style="max-height:280px;overflow:auto"><table class="tabela"><tbody>${x.acessos.map((a) => `<tr><td title="${data(a.quando, true)}">${data(a.quando, true)}</td><td>${ondeFoi(a)}</td><td>${a.movel ? "📱" : a.movel === false ? "💻" : ""}</td></tr>`).join("")}</tbody></table></div>`
+        : '<p class="vazio">Nenhum acesso registrado ainda.</p>'}
+      <h3>Feedbacks</h3>
+      ${x.feedbacks.length ? x.feedbacks.map((f) => `<div class="adm-fb-mini"><small>${TIPOS_FB[f.tipo][0]} ${TIPOS_FB[f.tipo][1]} · ${atras(f.criado)} ${estrelas(f.nota)}</small><p>${esc(f.texto).replace(/\n/g, "<br>")}</p></div>`).join("") : '<p class="vazio">Nenhum feedback enviado.</p>'}`;
   }
 
   // ------------------------------------------------------------ dúvidas dos alunos
@@ -475,6 +610,8 @@
       apelido: "mudou o apelido", nome: "mudou o nome", admin_on: "deu acesso admin", admin_off: "removeu acesso admin", encerrar_sessoes: "desconectou aparelhos",
       zerar_progresso: "zerou o progresso", apagar: "apagou a conta", revogar_certificado: "revogou certificado", restaurar_certificado: "restaurou certificado",
       config_aviso: "alterou o aviso do site", config_cursos: "alterou o status dos cursos",
+      feedback_responder: "respondeu feedback", feedback_lido: "marcou feedback como lido", feedback_novo: "marcou feedback como novo",
+      feedback_arquivado: "arquivou feedback", feedback_apagar: "apagou feedback",
       responder_duvida: "respondeu", ocultar_duvida: "ocultou", reabrir_duvida: "reabriu", apagar_duvida: "apagou" };
     corpo.innerHTML = `<div class="bloco"><p class="secao-sub">Tudo o que os administradores fizeram no painel (últimas 200 ações).</p>
       ${l.length ? `<div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th><th>Alvo</th></tr></thead><tbody>
