@@ -1,0 +1,206 @@
+{
+ "id": "seg-2-1",
+ "curso": "seguranca-eletricidade",
+ "curso_nome": "Segurança em Eletricidade",
+ "aula": "2-1",
+ "kicker": "SEGURANÇA · AULA 4",
+ "cenas": [
+  {
+   "tipo": "pergunta",
+   "texto": "O EPI É A PRIMEIRA PROTEÇÃO?",
+   "destaque": "PRIMEIRA",
+   "falas": [
+    {
+     "id": "s01",
+     "fala": "Muita gente acha que segurança é só vestir o EPI. Mas ele é a última linha de defesa, não a primeira."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "ORDEM DE PRIORIDADE",
+   "itens": [
+    {
+     "titulo": "Eliminar o risco",
+     "texto": "trabalhar desenergizado",
+     "palavra": "eliminar",
+     "cor": "verde"
+    },
+    {
+     "titulo": "Proteção coletiva (EPC)",
+     "texto": "protege todo mundo",
+     "palavra": "coletiva",
+     "cor": "am"
+    },
+    {
+     "titulo": "Proteção individual (EPI)",
+     "texto": "protege só quem está usando",
+     "palavra": "individual",
+     "cor": "pos"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s02",
+     "fala": "A ordem é: primeiro, eliminar o risco, trabalhando desenergizado. Depois, a proteção coletiva, o EPC. E por último, a proteção individual, o EPI, que protege só quem está usando."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "EPC: PROTEGE TODO MUNDO",
+   "itens": [
+    {
+     "titulo": "Cones, fitas e grades",
+     "texto": "isolam a área",
+     "palavra": "cones",
+     "cor": "am"
+    },
+    {
+     "titulo": "Placas de sinalização",
+     "palavra": "placas",
+     "cor": "am"
+    },
+    {
+     "titulo": "Cadeados de bloqueio",
+     "palavra": "cadeados",
+     "cor": "am"
+    },
+    {
+     "titulo": "Aterramento temporário",
+     "palavra": "aterramento",
+     "cor": "am"
+    },
+    {
+     "titulo": "Mantas e tapetes isolantes",
+     "palavra": "mantas",
+     "cor": "am"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s03",
+     "fala": "São EPCs: cones, fitas e grades que isolam a área, placas de sinalização, cadeados de bloqueio, o conjunto de aterramento temporário, e mantas e tapetes isolantes."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "EPI DO ELETRICISTA",
+   "itens": [
+    {
+     "titulo": "Capacete para trabalho elétrico",
+     "palavra": "capacete",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Óculos e protetor facial",
+     "palavra": "óculos",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Luva isolante + luva de couro",
+     "palavra": "luvas",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Calçado isolante, sem metal",
+     "palavra": "calçado",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Vestimenta adequada ao risco",
+     "palavra": "vestimenta",
+     "cor": "neg"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s04",
+     "fala": "O EPI do eletricista: capacete para trabalho elétrico, óculos e protetor facial, luvas isolantes com luva de couro por cima, calçado isolante sem partes metálicas, e vestimenta adequada ao risco."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "ANTES DE USAR",
+   "itens": [
+    {
+     "titulo": "CA válido",
+     "texto": "Certificado de Aprovação (NR-6)",
+     "palavra": "certificado",
+     "marca": "✓",
+     "cor": "verde"
+    },
+    {
+     "titulo": "Teste de inflar a luva",
+     "texto": "procure furos, cortes e ressecamento",
+     "palavra": "inflar",
+     "marca": "✓",
+     "cor": "verde"
+    },
+    {
+     "titulo": "Tire anéis, relógio e correntes",
+     "palavra": "anéis",
+     "marca": "✓",
+     "cor": "verde"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s05",
+     "fala": "Antes de usar: confira se o EPI tem certificado de aprovação válido. Faça o teste de inflar a luva isolante, procurando furos. E tire anéis, relógio e correntes."
+    }
+   ]
+  },
+  {
+   "tipo": "alerta",
+   "titulo": "LUVA FURADA NÃO ISOLA",
+   "texto": "A luva de couro protege contra cortes. Quem isola é a de borracha: furou, não use.",
+   "destaque": "Quem isola é a de borracha",
+   "apoio": {
+    "texto": "Fita isolante no cabo não transforma ferramenta comum em isolada.",
+    "palavra": "fita isolante",
+    "fala": "s07"
+   },
+   "falas": [
+    {
+     "id": "s06",
+     "fala": "Atenção: a luva de couro só protege contra cortes. Quem isola é a de borracha. Se ela tem um furo, não use."
+    },
+    {
+     "id": "s07",
+     "fala": "E fita isolante enrolada no cabo não transforma uma ferramenta comum em ferramenta isolada."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "frases": [
+    {
+     "texto": "Eliminar o risco, depois EPC, depois EPI",
+     "palavra": "eliminar"
+    },
+    {
+     "texto": "EPI só com CA válido e inspecionado",
+     "palavra": "inspecionado"
+    },
+    {
+     "texto": "Luva de borracha furada: descarte",
+     "destaque": "descarte",
+     "palavra": "furada"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s08",
+     "fala": "Resumindo: primeiro eliminar o risco, depois o EPC, e por último o EPI. Todo EPI com certificado válido e inspecionado. E luva de borracha furada vai para o descarte."
+    },
+    {
+     "id": "s09",
+     "fala": "Agora, faça o teste rápido logo abaixo do vídeo."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "id": "seg-1-3",
+ "curso": "seguranca-eletricidade",
+ "curso_nome": "Segurança em Eletricidade",
+ "aula": "1-3",
+ "kicker": "SEGURANÇA · AULA 3",
+ "cenas": [
+  {
+   "tipo": "pergunta",
+   "texto": "COMO COMEÇA UM INCÊNDIO ELÉTRICO?",
+   "destaque": "INCÊNDIO",
+   "falas": [
+    {
+     "id": "s01",
+     "fala": "Quase todo incêndio de origem elétrica começa do mesmo jeito: calor demais num ponto da instalação."
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "linhas": [
+    "INCÊNDIOS DE",
+    "ORIGEM ELÉTRICA"
+   ],
+   "destaque": "ORIGEM ELÉTRICA",
+   "sub": {
+    "texto": "Causas, sinais de alerta e o extintor certo",
+    "palavra": "causas"
+   },
+   "falas": [
+    {
+     "id": "s02",
+     "fala": "Nesta aula: as causas, os sinais de alerta, e o extintor certo para fogo em equipamento energizado."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "CAUSAS MAIS COMUNS",
+   "itens": [
+    {
+     "titulo": "Sobrecarga",
+     "texto": "cabo com mais corrente do que suporta",
+     "palavra": "sobrecarga",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Mau contato",
+     "texto": "conexão frouxa ou oxidada esquenta no ponto",
+     "palavra": "mau contato",
+     "cor": "am"
+    },
+    {
+     "titulo": "Benjamins e extensões",
+     "texto": "vários aparelhos numa tomada",
+     "palavra": "benjamins",
+     "cor": "am"
+    },
+    {
+     "titulo": "Disjuntor trocado por maior",
+     "texto": "o cabo fica sem proteção",
+     "palavra": "disjuntor",
+     "fala": "s04",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Emendas mal feitas",
+     "texto": "aquecem escondidas no forro",
+     "palavra": "emendas",
+     "fala": "s04",
+     "cor": "neg"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s03",
+     "fala": "As causas mais comuns: sobrecarga, quando o cabo leva mais corrente do que suporta; mau contato, numa conexão frouxa ou oxidada; e benjamins e extensões com vários aparelhos."
+    },
+    {
+     "id": "s04",
+     "fala": "E ainda o disjuntor trocado por um maior, que deixa o cabo sem proteção, e as emendas mal feitas, escondidas no forro."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "SINAIS DE ALERTA",
+   "itens": [
+    {
+     "titulo": "Cheiro de plástico queimado",
+     "palavra": "cheiro",
+     "marca": "!",
+     "cor": "am"
+    },
+    {
+     "titulo": "Tomada morna, plugue escurecido",
+     "palavra": "morna",
+     "marca": "!",
+     "cor": "am"
+    },
+    {
+     "titulo": "Disjuntor que desarma sempre",
+     "palavra": "desarma",
+     "marca": "!",
+     "cor": "am"
+    },
+    {
+     "titulo": "Chiado e estalos no quadro",
+     "palavra": "chiado",
+     "marca": "!",
+     "cor": "am"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s05",
+     "fala": "Fique atento aos sinais: cheiro de plástico queimado, tomada morna ou plugue escurecido, disjuntor que desarma com frequência, e chiado ou estalos no quadro."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "SE O FOGO COMEÇAR",
+   "itens": [
+    {
+     "titulo": "Desligue a energia no quadro",
+     "texto": "se der para fazer com segurança",
+     "palavra": "desligue",
+     "cor": "am"
+    },
+    {
+     "titulo": "Avise as pessoas e ligue 193",
+     "palavra": "avise",
+     "cor": "am"
+    },
+    {
+     "titulo": "Combata só foco pequeno",
+     "texto": "com rota de fuga às costas",
+     "palavra": "foco for pequeno",
+     "cor": "am"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s06",
+     "fala": "Se o fogo começar: desligue a energia no quadro, se puder fazer isso com segurança. Avise as pessoas e ligue para os bombeiros, no cento e noventa e três. E só combata se o foco for pequeno e você tiver rota de fuga."
+    }
+   ]
+  },
+  {
+   "tipo": "comparacao",
+   "esq": {
+    "titulo": "ÁGUA, ESPUMA",
+    "sub": "conduzem eletricidade",
+    "cor": "pos",
+    "palavra": "água",
+    "itens": [
+     {
+      "texto": "nunca em equipamento energizado",
+      "palavra": "nunca"
+     }
+    ]
+   },
+   "dir": {
+    "titulo": "CO₂ OU PÓ",
+    "sub": "extintor BC ou ABC",
+    "cor": "verde",
+    "palavra": "gás carbônico",
+    "fala": "s08",
+    "itens": [
+     {
+      "texto": "classe C: equipamento energizado",
+      "palavra": "classe C",
+      "fala": "s08"
+     }
+    ]
+   },
+   "falas": [
+    {
+     "id": "s07",
+     "fala": "Em equipamento energizado, nunca use água nem espuma: elas conduzem a eletricidade até você."
+    },
+    {
+     "id": "s08",
+     "fala": "O certo é o extintor de gás carbônico ou de pó, BC ou ABC. É a classe C, de equipamentos energizados."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "frases": [
+    {
+     "texto": "Calor num ponto é o começo do incêndio",
+     "palavra": "calor"
+    },
+    {
+     "texto": "Disjuntor nunca se troca por um maior",
+     "palavra": "disjuntor"
+    },
+    {
+     "texto": "Energizado: CO₂ ou pó, nunca água",
+     "destaque": "nunca água",
+     "palavra": "gás carbônico"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s09",
+     "fala": "Resumindo: o incêndio começa com calor num ponto. Disjuntor nunca se troca por um maior. E em equipamento energizado, gás carbônico ou pó, nunca água."
+    },
+    {
+     "id": "s10",
+     "fala": "Agora, faça o teste rápido logo abaixo do vídeo."
+    }
+   ]
+  }
+ ]
+}

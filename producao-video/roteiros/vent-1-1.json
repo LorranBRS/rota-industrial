@@ -1,0 +1,299 @@
+{
+ "id": "vent-1-1",
+ "curso": "ventilador-teto",
+ "curso_nome": "Ventilador de Teto",
+ "aula": "1-1",
+ "kicker": "AULA ESPECIAL",
+ "cenas": [
+  {
+   "tipo": "pergunta",
+   "texto": "PARECE FÁCIL. ATÉ O VENTILADOR BALANÇAR.",
+   "destaque": "BALANÇAR",
+   "tam": 110,
+   "falas": [
+    {
+     "id": "s01",
+     "fala": "Instalar ventilador de teto parece fácil. Até ele balançar, zumbir, ou o disjuntor desarmar."
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "linhas": [
+    "VENTILADOR",
+    "DE TETO"
+   ],
+   "destaque": "VENTILADOR",
+   "sub": {
+    "texto": "Identificação, ligação e instalação",
+    "palavra": "identificar"
+   },
+   "falas": [
+    {
+     "id": "s02",
+     "fala": "Nesta aula especial, você vai aprender a identificar os fios do motor, ligar o controle de parede e instalar com segurança."
+    }
+   ]
+  },
+  {
+   "tipo": "alerta",
+   "titulo": "CONFIRA A TENSÃO",
+   "texto": "Ventilador de 127 V ligado em 220 V queima o motor.",
+   "destaque": "queima o motor",
+   "apoio": {
+    "texto": "Está na etiqueta do ventilador. Compare com a tensão do ponto.",
+    "palavra": "etiqueta"
+   },
+   "falas": [
+    {
+     "id": "s03",
+     "fala": "Antes de tudo, confira na etiqueta a tensão do ventilador. Um ventilador de cento e vinte e sete volts ligado em duzentos e vinte queima o motor."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "DENTRO DO MOTOR",
+   "itens": [
+    {
+     "titulo": "Bobina principal",
+     "texto": "de trabalho: recebe a tensão da rede",
+     "palavra": "principal",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Bobina auxiliar",
+     "texto": "de partida: em série com o capacitor",
+     "palavra": "auxiliar",
+     "cor": "am"
+    },
+    {
+     "titulo": "Comum",
+     "texto": "o ponto onde as duas se encontram",
+     "palavra": "comum",
+     "fala": "s05",
+     "cor": "verde"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s04",
+     "fala": "O motor do ventilador tem duas bobinas. A principal, de trabalho, recebe a tensão da rede. A auxiliar, de partida, fica em série com o capacitor, que faz o motor girar."
+    },
+    {
+     "id": "s05",
+     "fala": "As duas se encontram num ponto: o comum. Por isso o motor tem três fios."
+    }
+   ]
+  },
+  {
+   "tipo": "diagrama",
+   "svg": "vent-identificacao",
+   "titulo": "SEM MANUAL? USE O MULTÍMETRO",
+   "partes": [
+    {
+     "ate": 0.55
+    },
+    {
+     "ate": 1,
+     "palavra": "maior leitura",
+     "fala": "s07"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s06",
+     "fala": "As cores dos fios mudam de marca para marca. Se o manual sumiu, use o multímetro em ohms, com tudo desligado, e meça os três pares de fios."
+    },
+    {
+     "id": "s07",
+     "fala": "A maior leitura é entre principal e auxiliar, as duas em série. O fio que fica fora dela é o comum. E, a partir do comum, a menor resistência costuma ser a principal."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "O CAPACITOR",
+   "itens": [
+    {
+     "titulo": "Na troca: mesmo valor em µF",
+     "texto": "e tensão igual ou maior",
+     "palavra": "mesmo valor",
+     "cor": "am"
+    },
+    {
+     "titulo": "Menos µF, giro mais lento",
+     "texto": "é assim que muitos controles mudam a velocidade",
+     "palavra": "menor capacitância",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Reversão: inverte a auxiliar",
+     "texto": "só com o ventilador parado",
+     "palavra": "reversão",
+     "cor": "pos"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s08",
+     "fala": "Na troca do capacitor, use o mesmo valor em microfarad. Muitos controles mudam a velocidade trocando o capacitor: menor capacitância, giro mais lento. E a reversão inverte a bobina auxiliar, sempre com o ventilador parado."
+    }
+   ]
+  },
+  {
+   "tipo": "diagrama",
+   "svg": "vent-ligacao",
+   "titulo": "LIGAÇÃO COM CONTROLE DE PAREDE",
+   "partes": [
+    {
+     "ate": 0.55
+    },
+    {
+     "ate": 1,
+     "palavra": "neutro",
+     "fala": "s10"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s09",
+     "fala": "Na ligação, a fase vai para o controle de parede. Dele saem os retornos: um para a luz, e outro para o motor."
+    },
+    {
+     "id": "s10",
+     "fala": "O neutro e o terra vão direto ao ventilador. E atenção: use o neutro do mesmo circuito, senão o DR desarma."
+    }
+   ]
+  },
+  {
+   "tipo": "diagrama",
+   "svg": "vent-instalacao",
+   "titulo": "FIXAÇÃO E ALTURA",
+   "partes": [
+    {
+     "ate": 0.62
+    },
+    {
+     "ate": 1,
+     "palavra": "deixe as pás"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s11",
+     "fala": "Na fixação, prenda na laje ou na estrutura, nunca só no forro de gesso ou PVC. E deixe as pás a dois metros e trinta ou mais do piso, conforme o manual."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "PASSO A PASSO",
+   "itens": [
+    {
+     "titulo": "Desligue e teste a ausência de tensão",
+     "palavra": "desligue",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Fixe o suporte na laje",
+     "palavra": "fixe",
+     "cor": "am"
+    },
+    {
+     "titulo": "Pendure e faça as ligações",
+     "palavra": "pendure",
+     "cor": "am"
+    },
+    {
+     "titulo": "Instale o controle de parede",
+     "palavra": "controle",
+     "cor": "am"
+    },
+    {
+     "titulo": "Aperte bem todas as pás",
+     "palavra": "aperte",
+     "fala": "s13",
+     "cor": "am"
+    },
+    {
+     "titulo": "Teste luz, velocidades e reversão",
+     "palavra": "teste a luz",
+     "fala": "s13",
+     "cor": "verde"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s12",
+     "fala": "O passo a passo: desligue o disjuntor e teste a ausência de tensão. Fixe o suporte na laje. Pendure o ventilador e faça as ligações. Instale o controle de parede."
+    },
+    {
+     "id": "s13",
+     "fala": "Depois, aperte bem todas as pás, religue, e teste a luz, todas as velocidades e a reversão."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "SE DER PROBLEMA",
+   "itens": [
+    {
+     "titulo": "Gira devagar ou só com empurrão",
+     "texto": "capacitor fraco ou queimado",
+     "palavra": "devagar",
+     "marca": "!",
+     "cor": "am"
+    },
+    {
+     "titulo": "Balança muito",
+     "texto": "reaperte as pás e faça o balanceamento",
+     "palavra": "balança",
+     "marca": "!",
+     "cor": "am"
+    },
+    {
+     "titulo": "O DR desarma",
+     "texto": "neutro de outro circuito ou fuga",
+     "palavra": "o DR",
+     "marca": "!",
+     "cor": "pos"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s14",
+     "fala": "Se der problema: gira devagar ou só com empurrão, é o capacitor. Balança muito, reaperte as pás e faça o balanceamento. Se o DR desarma, confira o neutro."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "frases": [
+    {
+     "texto": "Confira a tensão antes de ligar",
+     "palavra": "tensão"
+    },
+    {
+     "texto": "Sem manual: o multímetro acha o comum",
+     "palavra": "multímetro"
+    },
+    {
+     "texto": "Fixe na laje, nunca só no forro",
+     "destaque": "nunca só no forro",
+     "palavra": "laje"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s15",
+     "fala": "Resumindo: confira a tensão antes de ligar. Sem manual, o multímetro acha o comum. E fixe sempre na laje, nunca só no forro."
+    },
+    {
+     "id": "s16",
+     "fala": "Agora, faça o teste rápido logo abaixo do vídeo."
+    }
+   ]
+  }
+ ]
+}

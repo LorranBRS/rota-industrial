@@ -1,0 +1,229 @@
+{
+ "id": "seg-1-2",
+ "curso": "seguranca-eletricidade",
+ "curso_nome": "Segurança em Eletricidade",
+ "aula": "1-2",
+ "kicker": "SEGURANÇA · AULA 2",
+ "cenas": [
+  {
+   "tipo": "pergunta",
+   "texto": "DÁ PARA SE QUEIMAR SEM ENCOSTAR EM NADA?",
+   "destaque": "SEM ENCOSTAR",
+   "tam": 104,
+   "falas": [
+    {
+     "id": "s01",
+     "fala": "Dá para se queimar gravemente num painel elétrico sem encostar em nada? Dá. O nome disso é arco elétrico."
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "linhas": [
+    "ARCO",
+    "ELÉTRICO"
+   ],
+   "destaque": "ARCO",
+   "sub": {
+    "texto": "Corrente passando pelo ar: curto, manobra com carga, ferramenta no barramento",
+    "palavra": "pelo ar"
+   },
+   "falas": [
+    {
+     "id": "s02",
+     "fala": "O arco é a corrente passando pelo ar, entre dois condutores, ou entre um condutor e a terra. Acontece num curto-circuito, ao abrir uma chave com carga, ou quando uma ferramenta cai no barramento."
+    }
+   ]
+  },
+  {
+   "tipo": "numero",
+   "valor": "15.000 °C",
+   "tam": 200,
+   "rotulo": "no centro do arco: mais quente que a superfície do Sol",
+   "destaque_rotulo": "superfície do Sol",
+   "palavra": "quinze mil",
+   "apoio": {
+    "texto": "Queima a pele a distância, mesmo sem contato.",
+    "palavra": "a distância"
+   },
+   "falas": [
+    {
+     "id": "s03",
+     "fala": "O centro do arco pode passar de quinze mil graus Celsius, mais quente que a superfície do Sol. Ele queima a pele a distância, mesmo sem contato."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "O QUE O ARCO PRODUZ",
+   "itens": [
+    {
+     "titulo": "Calor intenso",
+     "texto": "queimaduras a distância",
+     "palavra": "calor",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Metal derretido",
+     "texto": "gotas de cobre lançadas em alta velocidade",
+     "palavra": "metal",
+     "cor": "am"
+    },
+    {
+     "titulo": "Onda de pressão",
+     "texto": "arremessa a pessoa e rompe tímpanos",
+     "palavra": "pressão",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Luz e ultravioleta",
+     "texto": "lesões nos olhos",
+     "palavra": "luz",
+     "cor": "am"
+    },
+    {
+     "titulo": "Gases tóxicos",
+     "texto": "fumaça",
+     "palavra": "gases",
+     "cor": "cinza"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s04",
+     "fala": "Além do calor, o arco lança metal derretido, gera uma onda de pressão que pode arremessar a pessoa, uma luz forte que fere os olhos, e gases tóxicos."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "CAUSAS COMUNS",
+   "itens": [
+    {
+     "titulo": "Ferramenta caída no barramento",
+     "palavra": "ferramenta",
+     "marca": "!",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Multímetro na função errada",
+     "palavra": "multímetro",
+     "marca": "!",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Disjuntor ou fusível manobrado com carga",
+     "palavra": "disjuntores",
+     "marca": "!",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Poeira, umidade e animais no painel",
+     "palavra": "poeira",
+     "marca": "!",
+     "cor": "am"
+    },
+    {
+     "titulo": "Bornes frouxos e contatos gastos",
+     "palavra": "bornes",
+     "marca": "!",
+     "cor": "am"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s05",
+     "fala": "As causas mais comuns: uma ferramenta que cai sobre o barramento, o multímetro na função errada, tirar ou pôr disjuntores e fusíveis com carga, poeira, umidade e animais dentro do painel, e bornes frouxos."
+    }
+   ]
+  },
+  {
+   "tipo": "comparacao",
+   "esq": {
+    "titulo": "SINTÉTICO",
+    "sub": "poliéster, náilon",
+    "cor": "pos",
+    "palavra": "sintética",
+    "itens": [
+     {
+      "texto": "derrete e gruda na pele",
+      "palavra": "derrete"
+     }
+    ]
+   },
+   "dir": {
+    "titulo": "PROTEÇÃO",
+    "sub": "vestimenta antichama (ATPV)",
+    "cor": "verde",
+    "palavra": "antichama",
+    "fala": "s07",
+    "itens": [
+     {
+      "texto": "classificação maior que a energia do painel",
+      "palavra": "maior",
+      "fala": "s07"
+     },
+     {
+      "texto": "algodão por baixo",
+      "palavra": "algodão",
+      "fala": "s07"
+     }
+    ]
+   },
+   "falas": [
+    {
+     "id": "s06",
+     "fala": "Roupa sintética, como poliéster e náilon, derrete e gruda na pele."
+    },
+    {
+     "id": "s07",
+     "fala": "A proteção é a vestimenta antichama, com classificação maior que a energia calculada para o painel, e roupa de algodão por baixo."
+    }
+   ]
+  },
+  {
+   "tipo": "alerta",
+   "titulo": "A VESTIMENTA É A ÚLTIMA BARREIRA",
+   "texto": "Antes dela: trabalhar desenergizado, manter distância e manobrar de longe.",
+   "destaque": "desenergizado",
+   "apoio": {
+    "texto": "Quem não está autorizado e protegido fica longe do painel aberto.",
+    "palavra": "de longe"
+   },
+   "falas": [
+    {
+     "id": "s08",
+     "fala": "Mas a vestimenta é a última barreira. Antes dela vem trabalhar desenergizado, manter distância, e fazer as manobras de longe, com o painel fechado."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "frases": [
+    {
+     "texto": "O arco queima mesmo sem contato",
+     "palavra": "sem contato"
+    },
+    {
+     "texto": "Sintético derrete: antichama + algodão",
+     "palavra": "sintética"
+    },
+    {
+     "texto": "Melhor proteção: trabalhar desenergizado",
+     "destaque": "desenergizado",
+     "palavra": "melhor proteção"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s09",
+     "fala": "Resumindo: o arco queima mesmo sem contato. Roupa sintética agrava a queimadura. E a melhor proteção é trabalhar desenergizado."
+    },
+    {
+     "id": "s10",
+     "fala": "Agora, faça o teste rápido logo abaixo do vídeo."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "id": "seg-1-1",
+ "curso": "seguranca-eletricidade",
+ "curso_nome": "Segurança em Eletricidade",
+ "aula": "1-1",
+ "kicker": "SEGURANÇA · AULA 1",
+ "cenas": [
+  {
+   "tipo": "pergunta",
+   "texto": "NO CHOQUE, QUEM MATA: A TENSÃO OU A CORRENTE?",
+   "destaque": "CORRENTE",
+   "tam": 104,
+   "falas": [
+    {
+     "id": "s01",
+     "fala": "No choque elétrico, quem mata é a tensão ou a corrente? A resposta muda o jeito de olhar para uma simples tomada."
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "linhas": [
+    "CHOQUE",
+    "ELÉTRICO"
+   ],
+   "destaque": "CHOQUE",
+   "sub": {
+    "texto": "Corrente passando pelo corpo, entre dois pontos com DDP",
+    "palavra": "passagem"
+   },
+   "falas": [
+    {
+     "id": "s02",
+     "fala": "Choque é a passagem de corrente pelo corpo. Acontece quando o corpo fica entre dois pontos com diferença de potencial: fase e terra, fase e neutro, ou duas fases."
+    }
+   ]
+  },
+  {
+   "tipo": "formula",
+   "formula": "I = U / R",
+   "tam": 170,
+   "simbolos": [
+    {
+     "simbolo": "I",
+     "texto": "corrente no corpo",
+     "palavra": "corrente"
+    },
+    {
+     "simbolo": "U",
+     "texto": "tensão (V)",
+     "palavra": "tensão"
+    },
+    {
+     "simbolo": "R",
+     "texto": "resistência do corpo",
+     "palavra": "resistência"
+    }
+   ],
+   "exemplo": {
+    "palavra": "pele molhada",
+    "fala": "s04",
+    "linhas": [
+     {
+      "texto": "127 V ÷ 1.000 Ω ≈ 127 mA",
+      "destaque": "127 mA",
+      "palavra": "passam cerca",
+      "fala": "s04"
+     }
+    ]
+   },
+   "falas": [
+    {
+     "id": "s03",
+     "fala": "Quem mata é a corrente. Mas é a tensão que empurra essa corrente, e a resistência do corpo é que limita."
+    },
+    {
+     "id": "s04",
+     "fala": "Com a pele molhada, a resistência pode cair para perto de mil ohms. Numa tomada de cento e vinte e sete volts, passam cerca de cento e vinte e sete miliampères."
+    }
+   ]
+  },
+  {
+   "tipo": "diagrama",
+   "svg": "seg-efeitos-corrente",
+   "titulo": "EFEITOS DA CORRENTE NO CORPO",
+   "partes": [
+    {
+     "ate": 0.5
+    },
+    {
+     "ate": 1,
+     "palavra": "algumas dezenas",
+     "fala": "s06"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s05",
+     "fala": "Os efeitos crescem com a corrente. Acima de uns dez miliampères, a mão pode grudar no condutor, e a pessoa não consegue soltar."
+    },
+    {
+     "id": "s06",
+     "fala": "Com algumas dezenas de miliampères, a respiração pode parar, e o coração pode entrar em fibrilação: ele treme em vez de bombear."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "O QUE AGRAVA O CHOQUE",
+   "itens": [
+    {
+     "titulo": "Intensidade",
+     "texto": "mais corrente, efeitos piores",
+     "palavra": "intensidade",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Tempo",
+     "texto": "por isso o DR desliga em fração de segundo",
+     "palavra": "tempo",
+     "cor": "am"
+    },
+    {
+     "titulo": "Caminho",
+     "texto": "mão-mão e mão-pé passam pelo coração",
+     "palavra": "caminho",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Umidade",
+     "texto": "pele, piso molhado e metal",
+     "palavra": "umidade",
+     "cor": "neg"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s07",
+     "fala": "O que agrava o choque: a intensidade da corrente, o tempo de passagem, o caminho pelo corpo, já que de mão para mão ou de mão para pé ela atravessa o coração, e a umidade."
+    }
+   ]
+  },
+  {
+   "tipo": "diagrama",
+   "svg": "seg-toque-passo",
+   "titulo": "TENSÃO DE TOQUE E DE PASSO",
+   "partes": [
+    {
+     "ate": 0.47,
+     "palavra": "tensão de toque"
+    },
+    {
+     "ate": 1,
+     "palavra": "tensão de passo",
+     "fala": "s09"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s08",
+     "fala": "Também dá para levar choque sem tocar num fio. Na tensão de toque, a carcaça de uma máquina com defeito fica energizada, e a corrente vai da mão para os pés."
+    },
+    {
+     "id": "s09",
+     "fala": "Na tensão de passo, o solo perto de um cabo caído fica energizado, e a corrente entra por um pé e sai pelo outro."
+    }
+   ]
+  },
+  {
+   "tipo": "alerta",
+   "titulo": "CABO CAÍDO NO CHÃO",
+   "texto": "Não se aproxime. Afaste as pessoas e ligue 193 e para a concessionária.",
+   "destaque": "Não se aproxime",
+   "apoio": {
+    "texto": "Se já estiver perto: saia com passos curtos, sem afastar os pés.",
+    "palavra": "passos curtos"
+   },
+   "falas": [
+    {
+     "id": "s10",
+     "fala": "Viu um cabo de rede caído no chão? Não se aproxime. Afaste as pessoas e ligue para os bombeiros e para a concessionária. Se já estiver perto, saia com passos curtos, sem afastar os pés."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "frases": [
+    {
+     "texto": "Quem mata é a corrente; a tensão empurra",
+     "palavra": "quem mata"
+    },
+    {
+     "texto": "Pele molhada: resistência cai, risco sobe",
+     "palavra": "molhada"
+    },
+    {
+     "texto": "Dezenas de mA já podem ser fatais",
+     "destaque": "fatais",
+     "palavra": "dezenas"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s11",
+     "fala": "Resumindo: quem mata é a corrente, empurrada pela tensão. Com a pele molhada, o risco sobe. E algumas dezenas de miliampères já podem ser fatais."
+    },
+    {
+     "id": "s12",
+     "fala": "Agora, faça o teste rápido logo abaixo do vídeo."
+    }
+   ]
+  }
+ ]
+}

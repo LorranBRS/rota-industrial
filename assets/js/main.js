@@ -12,6 +12,7 @@
   const P = {
     calc: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>',
     raio: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    ventilador: '<circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 6 12 3 14.5 3.5S15 8 12.5 10.4"/><path d="M13.6 12.9c3.4 2.6 4.6 5.6 2.6 7.2s-3.9-2.7-3.6-6"/><path d="M10.3 12.6c-3.9 1.3-7 .7-7.1-1.9s4.3-2 7-.4"/>',
     circuito: '<path d="M2 12h4l1.5-4 3 8 3-8 3 8 1.5-4h4"/>',
     casa: '<path d="M3 11 12 4l9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
     loja: '<path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V20h14v-7.5M10 20v-5h4v5"/>',
@@ -34,7 +35,8 @@
     "instalacoes-residenciais": { ico: "casa", c1: "#2e8a5a", c2: "#155233" },
     "instalacoes-comerciais": { ico: "loja", c1: "#1f7f95", c2: "#0e4756" },
     "comandos-eletricos": { ico: "painel", c1: "#3b4b63", c2: "#18222f" },
-    "motores-eletricos": { ico: "motor", c1: "#b25d1f", c2: "#6a330c" }
+    "motores-eletricos": { ico: "motor", c1: "#b25d1f", c2: "#6a330c" },
+    "ventilador-teto": { ico: "ventilador", c1: "#2a9d8f", c2: "#14524b" }
   };
   const visual = (id) => VISUAL[id] || { ico: "livro", c1: "#17304f", c2: "#0f1d30" };
 
@@ -751,6 +753,7 @@
     return { todas, feitas, total: todas.length, pct: Math.round((feitas / todas.length) * 100), media, notas: notas.length, comTeste: comTeste.length, proxima,
       certificado: feitas === todas.length && testesOk && simOk, testesOk, sim, simOk };
   }
+  const qtdAulas = (n) => `${n} ${n === 1 ? "aula" : "aulas"}`;
   const seloStatus = (st) => st === "disponivel" ? '<span class="selo selo-ok">Disponível</span>' : '<span class="selo selo-breve">Em breve</span>';
 
   function cartaoCurso(c, numero) {
@@ -762,7 +765,7 @@
           <h3>${esc(c.titulo)}</h3>
           <p>${esc(c.resumo)}</p>
           ${e.feitas ? `<div class="mini-progresso" title="${e.pct}% concluído"><div style="width:${e.pct}%"></div></div>` : ""}
-          <div class="rodape"><span>${c.setores.map(nomeSetor).join(" · ")}</span><span>${esc(c.cargaHoraria)} · ${e.total} aulas</span></div>
+          <div class="rodape"><span>${c.setores.map(nomeSetor).join(" · ")}</span><span>${esc(c.cargaHoraria)} · ${qtdAulas(e.total)}</span></div>
         </div></a>`;
   }
 
@@ -841,7 +844,7 @@
       const e = estadoCurso(c);
       return `<a class="passo ${e.feitas === e.total ? "completo" : ""}" href="${linkCurso(c.id)}">
         <span class="marco">${e.feitas === e.total ? "✓" : i + 1}</span>
-        <div><h3>${esc(c.titulo)}</h3><p>${esc(c.nivel)} · ${esc(c.cargaHoraria)} · ${e.total} aulas</p></div>
+        <div><h3>${esc(c.titulo)}</h3><p>${esc(c.nivel)} · ${esc(c.cargaHoraria)} · ${qtdAulas(e.total)}</p></div>
         <div class="lado">${e.feitas ? `${e.pct}% concluído<div class="mini-progresso"><div style="width:${e.pct}%"></div></div>` : "Começar →"}</div></a>`;
     }).join("");
   }
@@ -870,16 +873,31 @@
   const catalogo = document.getElementById("catalogo");
   if (catalogo) {
     const params = new URLSearchParams(location.search);
-    const area = params.get("area");
+    let area = params.get("area") || "";
     let setorAtivo = params.get("setor") || "todos";
     const filtros = document.getElementById("filtros");
+    const filtrosArea = document.getElementById("filtros-area");
+    const tituloCat = document.getElementById("catalogo-titulo"), subCat = document.getElementById("catalogo-sub");
+    const subPadrao = subCat ? subCat.textContent : "";
     const opcoes = [{ id: "todos", nome: "Todos" }, ...dados.setores];
+    const areasComCurso = dados.areas.filter((a) => a.ativa && cursos.some((c) => c.area === a.id));
     const render = () => {
+      const a = dados.areas.find((x) => x.id === area);
+      if (tituloCat) tituloCat.textContent = a ? a.nome : "Catálogo de cursos";
+      if (subCat) subCat.textContent = a ? a.descricao : subPadrao;
+      if (filtrosArea) filtrosArea.innerHTML = areasComCurso.length > 1
+        ? [{ id: "", nome: "Todas as áreas", icone: "" }, ...areasComCurso].map((o) => `<button class="filtro ${o.id === area ? "ativo" : ""}" data-area="${o.id}">${o.icone ? o.icone + " " : ""}${esc(o.nome)}</button>`).join("") : "";
       filtros.innerHTML = opcoes.map((o) => `<button class="filtro ${o.id === setorAtivo ? "ativo" : ""}" data-setor="${o.id}">${esc(o.nome)}</button>`).join("");
       const lista = cursos.filter((c) => (!area || c.area === area) && (setorAtivo === "todos" || c.setores.includes(setorAtivo)));
-      catalogo.innerHTML = lista.length ? lista.map((c) => cartaoCurso(c, cursos.indexOf(c) + 1)).join("") : '<p class="secao-sub">Nenhum curso neste filtro ainda.</p>';
+      catalogo.innerHTML = lista.length ? lista.map((c) => cartaoCurso(c, c.area === "eletrica" ? cursos.indexOf(c) + 1 : 0)).join("") : '<p class="secao-sub">Nenhum curso neste filtro ainda.</p>';
     };
     filtros.addEventListener("click", (e) => { const b = e.target.closest("[data-setor]"); if (b) { setorAtivo = b.dataset.setor; render(); } });
+    if (filtrosArea) filtrosArea.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-area]"); if (!b) return;
+      area = b.dataset.area; render();
+      const u = new URL(location.href); if (area) u.searchParams.set("area", area); else u.searchParams.delete("area");
+      history.replaceState(null, "", u);
+    });
     render();
   }
 
@@ -899,10 +917,10 @@
             <div class="migalha"><a href="index.html">Início</a> › <a href="cursos.html?area=${c.area}">${esc(areaNome)}</a> › ${esc(c.titulo)}</div>
             <h1>${esc(c.titulo)}</h1>
             <p>${esc(c.resumo)}</p>
-            <div class="selos">${seloStatus(c.status)}<span class="selo">${esc(c.nivel)}</span><span class="selo">${esc(c.cargaHoraria)}</span><span class="selo">${c.modulos.length} módulos · ${e.total} aulas</span><span class="selo">${e.comTeste} testes</span>${c.setores.map((s) => `<span class="selo">${esc(nomeSetor(s))}</span>`).join("")}</div>
+            <div class="selos">${seloStatus(c.status)}<span class="selo">${esc(c.nivel)}</span><span class="selo">${esc(c.cargaHoraria)}</span><span class="selo">${c.modulos.length} ${c.modulos.length === 1 ? "módulo" : "módulos"} · ${qtdAulas(e.total)}</span><span class="selo">${e.comTeste} ${e.comTeste === 1 ? "teste" : "testes"}</span>${c.setores.map((s) => `<span class="selo">${esc(nomeSetor(s))}</span>`).join("")}</div>
           </div>
           <div class="painel-progresso">
-            <div class="grande">${e.pct}%</div><div>concluído · ${e.feitas} de ${e.total} aulas</div>
+            <div class="grande">${e.pct}%</div><div>concluído · ${e.feitas} de ${qtdAulas(e.total)}</div>
             <div class="progresso"><div class="progresso-barra" style="width:${e.pct}%"></div></div>
             <a class="botao botao-primario" href="${linkAula(c.id, e.proxima.k)}">${e.feitas ? (e.feitas === e.total ? "Revisar o curso" : "Continuar") : "Começar pela 1ª aula"} →</a>
             ${e.certificado ? `<a class="botao botao-secundario" style="margin-top:8px;background:transparent;color:#fff;border-color:rgba(255,255,255,.3)" href="certificado.html?curso=${c.id}">🎓 Ver certificado</a>` : ""}
@@ -1122,7 +1140,7 @@
       function lateral() {
         const e = estadoCurso(c);
         return `<a class="lateral-curso" href="${linkCurso(c.id)}">${esc(c.titulo)}</a>
-          <div class="lateral-progresso">${e.feitas} de ${e.total} aulas · ${e.pct}%</div>
+          <div class="lateral-progresso">${e.feitas} de ${qtdAulas(e.total)} · ${e.pct}%</div>
           <div class="progresso" style="height:6px"><div class="progresso-barra" style="width:${e.pct}%"></div></div>
           ${c.modulos.map((mod, mi) => `<div class="lateral-modulo">Módulo ${mi + 1} — ${esc(mod.titulo)}</div>
             <ol>${mod.aulas.map((t, ai) => {

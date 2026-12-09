@@ -121,5 +121,9 @@ window.ROTA_QUIZ = {
     "2-2": [["Só com teste antes e depois e os demais passos cumpridos", "Sim, se o detector não apitou", "Sim, se o disjuntor estiver desligado", "Sim, depois de 5 minutos"], ["Protege contra religação, tensão induzida e carga residual", "Serve só para medir a tensão", "Para acelerar a religação", "Não serve se o circuito já está desligado"]],
     "2-3": [["Três, um de cada, numa garra múltipla", "Um, do encarregado", "Dois", "Nenhum, basta a etiqueta"], ["Não: a etiqueta avisa, o cadeado impede", "Sim, se for vermelha", "Sim, se tiver o nome do responsável", "Sim, em baixa tensão"]],
     "3-1": [["Desligar; se não der, afastar com objeto seco e isolante", "Puxar o colega pelo braço", "Jogar água para ele soltar", "Esperar o SAMU sem fazer nada"], ["Não, sem avaliação médica", "Sim, se não houver queimadura", "Sim, depois de beber água", "Sim, porque foi em 127 V"]]
+  },
+
+  "ventilador-teto": {
+    "1-1": [["O fio A", "O fio B", "O fio C", "Não dá para saber só medindo"], ["Capacitor fraco ou queimado", "Tensão da rede alta demais", "Falta de aterramento", "Pás muito leves"], ["Na laje ou na estrutura, passando pelo forro", "Direto no forro de gesso, com bucha comum", "Em qualquer lugar, se o ventilador for leve", "Na parede, com mão-francesa"], ["Invertendo a bobina auxiliar (com o capacitor) em relação à principal", "Trocando fase e neutro na tomada", "Trocando o capacitor por um maior", "Invertendo o fio terra"], ["Usar o neutro do mesmo circuito da fase", "Trocar o DR por um disjuntor comum", "Ligar o ventilador sem neutro", "Aumentar o disjuntor do circuito"]]
   }
 };

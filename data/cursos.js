@@ -17,6 +17,13 @@ window.ROTA = {
       descricao: "Da eletricidade básica aos comandos industriais: instalações, segurança e manutenção."
     },
     {
+      id: "especiais",
+      nome: "Aulas especiais",
+      icone: "⭐",
+      ativa: true,
+      descricao: "Aulas avulsas e práticas sobre serviços do dia a dia, como a instalação de ventilador de teto."
+    },
+    {
       id: "automacao",
       nome: "Automação",
       icone: "🤖",
@@ -174,6 +181,21 @@ window.ROTA = {
       modulos: [
         { titulo: "Funcionamento", aulas: ["Campo girante", "Motor de indução trifásico", "Motores monofásicos"] },
         { titulo: "Na prática", aulas: ["Lendo a placa do motor", "Ligações de 6 e 12 pontas", "Teste de isolação (megômetro)"] }
+      ]
+    },
+
+    // ---------- Aulas especiais (área "especiais"): aulas avulsas, fora da trilha de Elétrica
+    {
+      id: "ventilador-teto",
+      area: "especiais",
+      setores: ["residencial", "comercial"],
+      titulo: "Ventilador de Teto",
+      nivel: "Iniciante",
+      cargaHoraria: "1h",
+      status: "disponivel",
+      resumo: "Aula especial: identificar os fios e as bobinas do motor, ligar com controle de parede e instalar com segurança.",
+      modulos: [
+        { titulo: "Ventilador de teto", aulas: ["Identificação dos fios e instalação"] }
       ]
     }
   ]

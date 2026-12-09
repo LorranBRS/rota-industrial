@@ -5,7 +5,7 @@ Ao mudar CSS ou JS, aumente VERSAO para o navegador baixar a versão nova.
 """
 import os
 
-VERSAO = "13"  # manter igual ao usado em sw.js
+VERSAO = "14"  # manter igual ao usado em sw.js
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESC = "Rota Industrial: cursos online gratuitos de elétrica para os setores industrial, residencial e comercial, com testes, ranking e certificado."
 
@@ -159,10 +159,11 @@ pagina("index.html", "Rota Industrial | Cursos de elétrica com testes, ranking 
 pagina("cursos.html", "Cursos | Rota Industrial", "cursos", corpo='''
     <div class="pagina-topo"><div class="container">
       <div class="migalha"><a href="index.html">Início</a> › Cursos</div>
-      <h1>Catálogo de cursos</h1>
-      <p>Filtre pelo setor em que você atua. Todos os cursos têm aulas escritas, diagramas e testes com nota.</p>
+      <h1 id="catalogo-titulo">Catálogo de cursos</h1>
+      <p id="catalogo-sub">Filtre pela área e pelo setor em que você atua. Todos os cursos têm aulas escritas, diagramas e testes com nota.</p>
     </div></div>
     <section><div class="container">
+      <div class="filtros filtros-area" id="filtros-area"></div>
       <div class="filtros" id="filtros"></div>
       <div class="grade" id="catalogo"></div>
     </div></section>''')

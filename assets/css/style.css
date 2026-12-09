@@ -177,6 +177,8 @@ a.cartao:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); b
 
 /* ---------- Filtros ---------- */
 .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.filtros-area { margin-bottom: 12px; }
+.filtros-area:empty { display: none; }
 .filtro { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; font-weight: 600; font-size: .92rem; }
 .filtro:hover { border-color: var(--muted); }
 .filtro.ativo { background: var(--navy); border-color: var(--navy); color: #fff; }

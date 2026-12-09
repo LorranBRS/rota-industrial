@@ -1,0 +1,193 @@
+{
+ "id": "seg-3-2",
+ "curso": "seguranca-eletricidade",
+ "curso_nome": "Segurança em Eletricidade",
+ "aula": "3-2",
+ "kicker": "SEGURANÇA · AULA 8",
+ "cenas": [
+  {
+   "tipo": "pergunta",
+   "texto": "NÃO RESPONDE E NÃO RESPIRA. E AGORA?",
+   "destaque": "E AGORA?",
+   "tam": 110,
+   "falas": [
+    {
+     "id": "s01",
+     "fala": "A pessoa não responde e não respira normalmente. Cada minuto sem ajuda diminui a chance de sobreviver."
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "linhas": [
+    "NOÇÕES",
+    "DE RCP"
+   ],
+   "destaque": "RCP",
+   "sub": {
+    "texto": "Ressuscitação cardiopulmonar: manter o sangue circulando até o socorro",
+    "palavra": "circulando"
+   },
+   "falas": [
+    {
+     "id": "s02",
+     "fala": "A RCP, ressuscitação cardiopulmonar, mantém o sangue circulando até o desfibrilador e a equipe médica chegarem. Feita por quem está perto, ela aumenta muito a chance de sobreviver."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "ANTES DE COMEÇAR",
+   "itens": [
+    {
+     "titulo": "Local seguro: energia desligada",
+     "palavra": "seguro",
+     "cor": "am"
+    },
+    {
+     "titulo": "Chame alto e toque nos ombros",
+     "palavra": "chame",
+     "cor": "am"
+    },
+    {
+     "titulo": "Ligue 192 e peça o DEA",
+     "texto": "desfibrilador externo automático",
+     "palavra": "ligue",
+     "cor": "pos"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s03",
+     "fala": "Antes: confira se o local é seguro, com a energia desligada. Chame alto e toque nos ombros. Ligue para o cento e noventa e dois e peça para buscarem um DEA, o desfibrilador."
+    }
+   ]
+  },
+  {
+   "tipo": "diagrama",
+   "svg": "seg-rcp",
+   "titulo": "COMPRESSÕES NO ADULTO",
+   "partes": [
+    {
+     "ate": 0.43
+    },
+    {
+     "ate": 1,
+     "palavra": "forte e rápido",
+     "fala": "s05"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s04",
+     "fala": "Coloque a base de uma mão no centro do peito, a outra por cima, com os braços esticados."
+    },
+    {
+     "id": "s05",
+     "fala": "Comprima forte e rápido: de cem a cento e vinte vezes por minuto, afundando de cinco a seis centímetros, e deixe o peito voltar totalmente."
+    }
+   ]
+  },
+  {
+   "tipo": "comparacao",
+   "esq": {
+    "titulo": "SEM TREINO",
+    "sub": "em ventilação",
+    "cor": "am",
+    "palavra": "não é treinado",
+    "itens": [
+     {
+      "texto": "só compressões, sem parar",
+      "palavra": "só compressões"
+     }
+    ]
+   },
+   "dir": {
+    "titulo": "TREINADO",
+    "sub": "em ventilação",
+    "cor": "neg",
+    "palavra": "se é treinado",
+    "itens": [
+     {
+      "texto": "30 compressões e 2 ventilações",
+      "palavra": "trinta"
+     }
+    ]
+   },
+   "falas": [
+    {
+     "id": "s06",
+     "fala": "Se você não é treinado em ventilação, faça só compressões, sem parar. Se é treinado, faça trinta compressões e duas ventilações."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "QUANDO O DEA CHEGAR",
+   "itens": [
+    {
+     "titulo": "Ligue e siga a voz do aparelho",
+     "palavra": "siga",
+     "cor": "verde"
+    },
+    {
+     "titulo": "Ninguém toca na vítima no choque",
+     "palavra": "ninguém",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Revezem a cada 2 minutos",
+     "texto": "até a equipe médica assumir",
+     "palavra": "revezem",
+     "cor": "am"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s07",
+     "fala": "Quando o DEA chegar, ligue e siga as instruções faladas pelo aparelho. Ninguém toca na vítima durante o choque. E revezem a cada dois minutos, até a equipe médica assumir."
+    }
+   ]
+  },
+  {
+   "tipo": "alerta",
+   "titulo": "ISTO É SÓ UMA NOÇÃO",
+   "texto": "RCP se aprende com treino prático em manequim. Faça um curso presencial e repita o treino.",
+   "destaque": "treino prático",
+   "falas": [
+    {
+     "id": "s08",
+     "fala": "Atenção: esta aula é só uma noção. A RCP se aprende com treino prático em manequim. Faça um curso presencial, e repita o treinamento de tempos em tempos."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "frases": [
+    {
+     "texto": "Não responde e não respira: comece",
+     "palavra": "não respira"
+    },
+    {
+     "texto": "Forte e rápido: 100 a 120 por minuto",
+     "palavra": "forte"
+    },
+    {
+     "texto": "Use o DEA assim que chegar",
+     "destaque": "DEA",
+     "palavra": "use o DEA"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s09",
+     "fala": "Resumindo: não responde e não respira, comece. Forte e rápido, de cem a cento e vinte por minuto. E use o DEA assim que chegar."
+    },
+    {
+     "id": "s10",
+     "fala": "Agora, faça o teste rápido logo abaixo do vídeo."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "id": "seg-2-3",
+ "curso": "seguranca-eletricidade",
+ "curso_nome": "Segurança em Eletricidade",
+ "aula": "2-3",
+ "kicker": "SEGURANÇA · AULA 6",
+ "cenas": [
+  {
+   "tipo": "pergunta",
+   "texto": "E SE ALGUÉM RELIGAR ENQUANTO VOCÊ TRABALHA?",
+   "destaque": "RELIGAR",
+   "tam": 104,
+   "falas": [
+    {
+     "id": "s01",
+     "fala": "Você está com a mão dentro da máquina, e alguém, do outro lado da fábrica, religa a chave. É para isso que existe o bloqueio."
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "linhas": [
+    "BLOQUEIO E",
+    "ETIQUETAGEM"
+   ],
+   "destaque": "BLOQUEIO",
+   "sub": {
+    "texto": "LOTO (lockout / tagout): o passo 2 da desenergização",
+    "palavra": "passo dois"
+   },
+   "falas": [
+    {
+     "id": "s02",
+     "fala": "Bloqueio e etiquetagem é o passo dois da desenergização: garantir que ninguém religue o circuito enquanto alguém trabalha nele."
+    }
+   ]
+  },
+  {
+   "tipo": "diagrama",
+   "svg": "seg-loto",
+   "titulo": "UM CADEADO POR TRABALHADOR",
+   "partes": [
+    {
+     "ate": 0.55
+    },
+    {
+     "ate": 1,
+     "palavra": "garra múltipla",
+     "fala": "s04"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s03",
+     "fala": "A regra de ouro: cada trabalhador coloca o seu próprio cadeado, e só ele tem a chave."
+    },
+    {
+     "id": "s04",
+     "fala": "Com várias pessoas, usa-se a garra múltipla. A chave só religa quando o último cadeado sair."
+    }
+   ]
+  },
+  {
+   "tipo": "comparacao",
+   "esq": {
+    "titulo": "ETIQUETA",
+    "sub": "avisa",
+    "cor": "am",
+    "palavra": "etiqueta",
+    "itens": [
+     {
+      "texto": "quem bloqueou, por quê, quando, contato",
+      "palavra": "quem bloqueou"
+     }
+    ]
+   },
+   "dir": {
+    "titulo": "CADEADO",
+    "sub": "impede",
+    "cor": "verde",
+    "palavra": "cadeado",
+    "fala": "s06",
+    "itens": [
+     {
+      "texto": "ninguém religa sem a chave",
+      "palavra": "impede",
+      "fala": "s06"
+     }
+    ]
+   },
+   "falas": [
+    {
+     "id": "s05",
+     "fala": "A etiqueta informa quem bloqueou, por quê, quando, e como contatar. Mas a etiqueta só avisa."
+    },
+    {
+     "id": "s06",
+     "fala": "Quem impede a religação é o cadeado. Etiqueta sozinha não é bloqueio."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "PASSO A PASSO",
+   "itens": [
+    {
+     "titulo": "Identificar todas as fontes",
+     "palavra": "identificar",
+     "cor": "am"
+    },
+    {
+     "titulo": "Avisar quem será afetado",
+     "palavra": "avisar",
+     "cor": "am"
+    },
+    {
+     "titulo": "Desligar e isolar as fontes",
+     "palavra": "desligar",
+     "cor": "am"
+    },
+    {
+     "titulo": "Bloquear e etiquetar cada ponto",
+     "palavra": "bloquear e etiquetar",
+     "cor": "am"
+    },
+    {
+     "titulo": "Liberar energia armazenada",
+     "palavra": "liberar",
+     "fala": "s08",
+     "cor": "am"
+    },
+    {
+     "titulo": "Testar: a máquina não pode partir",
+     "palavra": "testar",
+     "fala": "s08",
+     "cor": "verde"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s07",
+     "fala": "O passo a passo: identificar todas as fontes de energia, avisar quem será afetado, desligar e isolar as fontes, e bloquear e etiquetar cada ponto."
+    },
+    {
+     "id": "s08",
+     "fala": "Depois, liberar a energia armazenada, como capacitores, molas e pressão. E testar: tente ligar, a máquina não pode partir."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "NÃO É SÓ ELETRICIDADE",
+   "itens": [
+    {
+     "titulo": "Elétrica",
+     "texto": "seccionadora com cadeado",
+     "palavra": "elétrica",
+     "cor": "am"
+    },
+    {
+     "titulo": "Pneumática e hidráulica",
+     "texto": "válvula bloqueada, pressão aliviada",
+     "palavra": "pneumática",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Mecânica",
+     "texto": "calço em peças suspensas",
+     "palavra": "mecânica",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Térmica",
+     "texto": "esperar esfriar",
+     "palavra": "térmica",
+     "cor": "pos"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s09",
+     "fala": "E não é só eletricidade: o bloqueio vale para energia elétrica, pneumática, hidráulica, mecânica e térmica. Em máquinas, a NR-12 também exige isso.",
+     "tts": "E não é só eletricidade: o bloqueio vale para energia elétrica, pneumática, hidráulica, mecânica e térmica. Em máquinas, a norma NR doze também exige isso."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "frases": [
+    {
+     "texto": "Cada um com o seu cadeado",
+     "palavra": "seu cadeado"
+    },
+    {
+     "texto": "Etiqueta avisa, cadeado impede",
+     "palavra": "etiqueta avisa"
+    },
+    {
+     "texto": "Bloqueou? Teste a partida",
+     "destaque": "Teste a partida",
+     "palavra": "teste a partida"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s10",
+     "fala": "Resumindo: cada um com o seu cadeado. A etiqueta avisa, o cadeado impede. E depois de bloquear, teste a partida."
+    },
+    {
+     "id": "s11",
+     "fala": "Agora, faça o teste rápido logo abaixo do vídeo."
+    }
+   ]
+  }
+ ]
+}

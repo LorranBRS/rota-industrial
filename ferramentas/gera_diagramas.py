@@ -1203,6 +1203,72 @@ tx += t(150, 200, "relé falta de fase", MUTED, anc="start", tam=11)
 tx += t(320, 528, "Seletor SA: Manual (botões) · 0 (desligado) · Automático (boias). KFF desliga se faltar fase.", peso="700", tam=12)
 arquivos["cmd-boia"] = svg(640, 545, (b, tx))
 
+# ===== Aulas especiais: Ventilador de teto =====
+NEUTRO, TERRA, PURPLE = "#2f8fd8", GREEN, "#7b3fa0"
+
+def capacitor_h(x, y, gap=8, h=26):
+    """capacitor num fio horizontal, centrado em x"""
+    return (f'<line x1="{x-gap}" y1="{y-h/2}" x2="{x-gap}" y2="{y+h/2}" stroke-width="3.5"/>'
+            f'<line x1="{x+gap}" y1="{y-h/2}" x2="{x+gap}" y2="{y+h/2}" stroke-width="3.5"/>')
+
+# V1. identificação das bobinas com o multímetro
+b = L((200, 60), (200, 85), (120, 85), (120, 115)) + L((200, 85), (280, 85), (280, 115))
+b += rv(120, 150) + rv(280, 150)
+b += L((120, 185), (120, 245)) + L((280, 185), (280, 245))
+b += L((120, 245), (120, 280), (192, 280)) + L((208, 280), (280, 280), (280, 245)) + capacitor_h(200, 280)
+tx = dot(200, 60) + dot(120, 245) + dot(280, 245)
+tx += t(200, 45, "C (comum)", peso="800", tam=16)
+tx += t(100, 150, "principal", anc="end", peso="700", tam=13) + t(100, 166, "(trabalho)", MUTED, anc="end", tam=12)
+tx += t(300, 150, "auxiliar", anc="start", peso="700", tam=13) + t(300, 166, "(partida)", MUTED, anc="start", tam=12)
+tx += t(108, 240, "P", anc="end", peso="800", tam=16) + t(292, 240, "A", anc="start", peso="800", tam=16)
+tx += t(200, 310, "capacitor", ORANGE, peso="700", tam=13) + t(200, 326, "em série com a auxiliar", MUTED, tam=12)
+tx += f'<rect x="380" y="40" width="260" height="230" rx="10" fill="#f6f7f9" stroke="{INK}" stroke-width="1.5"/>'
+tx += t(510, 66, "Multímetro em Ω, tudo desligado", peso="800", tam=13)
+for i, (par, val, nota, cor) in enumerate((("C ↔ P", "30 Ω", "menor: principal", BLUE), ("C ↔ A", "50 Ω", "auxiliar", BLUE),
+                                            ("P ↔ A", "80 Ω", "maior = soma das duas", RED))):
+    y = 105 + i * 46
+    tx += t(400, y, par, anc="start", peso="800", tam=16) + t(480, y, val, cor, anc="start", peso="800", tam=16) + t(400, y + 18, nota, MUTED, anc="start", tam=12)
+tx += t(510, 246, "O fio que fica FORA da maior", ORANGE, peso="800", tam=13) + t(510, 262, "leitura é o comum.", ORANGE, peso="800", tam=13)
+tx += t(505, 300, "Valores de exemplo: cada motor tem os seus.", MUTED, tam=11)
+arquivos["vent-identificacao"] = svg(640, 340, (b, tx))
+
+# V2. ligação com controle de parede
+b = fio([(120, 62), (300, 62), (300, 205)], RED)
+b += fio([(120, 88), (500, 88)], NEUTRO)
+b += fio([(120, 114), (500, 114)], TERRA)
+b += fio([(380, 232), (545, 232), (545, 160)], ORANGE)
+b += fio([(380, 262), (605, 262), (605, 160)], PURPLE)
+tx = caixa(10, 40, 110, 95, "Quadro", "disjuntor do circuito", "#f6f7f9")
+tx += caixa(220, 205, 160, 80, "Controle", "luz · velocidade · reversão")
+tx += f'<rect x="500" y="40" width="150" height="120" rx="8" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+tx += f'<ellipse cx="575" cy="80" rx="62" ry="9" fill="#d9dde3" stroke="{INK}" stroke-width="1.5"/><rect x="555" y="66" width="40" height="26" rx="6" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+tx += t(575, 118, "Ventilador", peso="800", tam=14) + t(575, 136, "motor + capacitor + luz", MUTED, tam=11)
+tx += t(200, 54, "fase", RED, peso="800", tam=13) + t(420, 80, "neutro (direto)", NEUTRO, peso="800", tam=13) + t(420, 106, "terra (carcaça)", TERRA, peso="800", tam=13)
+tx += t(392, 225, "retorno da luz", ORANGE, anc="start", peso="800", tam=12) + t(392, 282, "retorno do motor (velocidades)", PURPLE, anc="start", peso="800", tam=12)
+tx += t(330, 318, "A fase passa pelo controle; neutro e terra vão direto ao ventilador.", peso="700", tam=14)
+tx += t(330, 338, "Os bornes mudam de modelo para modelo: siga as marcas do controle e o manual.", MUTED, tam=12)
+arquivos["vent-ligacao"] = svg(660, 350, (b, tx))
+
+# V3. fixação e altura
+b = '<rect x="20" y="20" width="320" height="34" fill="#d9dde3" stroke-width="2"/>'
+b += ''.join(f'<line x1="{x}" y1="54" x2="{x+22}" y2="20" stroke="{MUTED}" stroke-width="1.2"/>' for x in range(28, 330, 26))
+b += f'<line x1="20" y1="100" x2="340" y2="100" stroke="{MUTED}" stroke-width="2" stroke-dasharray="8 6"/>'
+b += '<rect x="168" y="54" width="24" height="12" fill="#fff"/>' + L((180, 66), (180, 150))
+b += '<rect x="140" y="150" width="80" height="34" rx="10" fill="#fff"/>'
+b += f'<line x1="50" y1="182" x2="310" y2="182" stroke-width="7"/>'
+b += '<circle cx="180" cy="204" r="14" fill="#fff"/>'
+b += '<line x1="20" y1="340" x2="340" y2="340" stroke-width="4"/>'
+b += f'<line x1="360" y1="186" x2="360" y2="336" stroke="{RED}" stroke-width="2" marker-start="url(#sv)" marker-end="url(#sv)"/>'
+tx = t(180, 42, "laje (estrutura)", peso="700", tam=12)
+tx += t(26, 93, "forro (gesso, PVC)", ORANGE, anc="start", peso="700", tam=11) + t(26, 118, "não sustenta o peso", ORANGE, anc="start", peso="700", tam=11)
+tx += t(200, 128, "haste", MUTED, anc="start", tam=12) + t(180, 172, "motor", peso="700", tam=12) + t(318, 176, "pás", MUTED, anc="start", tam=12)
+tx += t(180, 360, "piso", MUTED, tam=12)
+tx += t(372, 256, "pás a 2,30 m", RED, anc="start", peso="800", tam=14) + t(372, 274, "ou mais do piso", RED, anc="start", peso="700", tam=12)
+tx += t(372, 292, "(confira o manual)", MUTED, anc="start", tam=11)
+for i, s in enumerate(("Fixe na laje ou na estrutura,", "nunca só no forro.", "Bucha e parafuso para o peso", "e a vibração do ventilador.", "Pás com folga de paredes,", "luminárias e móveis altos.")):
+    tx += t(372, 60 + i * 20 + (i // 2) * 10, s, INK if i % 2 == 0 else MUTED, anc="start", peso="700" if i % 2 == 0 else "400", tam=13)
+arquivos["vent-instalacao"] = svg(600, 375, (b, tx))
+
 for nome, conteudo in arquivos.items():
     open(os.path.join(OUT, nome + ".svg"), "w", encoding="utf-8").write(conteudo)
 print(len(arquivos), "arquivos")

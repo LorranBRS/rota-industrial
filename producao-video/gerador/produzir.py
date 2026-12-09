@@ -308,7 +308,8 @@ def c_diagrama(c, P, Q, r, d, nome):
 def c_lista(c, P, Q, r, d, nome):
     itens = c["itens"]
     tem_tit = bool(c.get("titulo"))
-    passo = 150 if len(itens) <= 4 else 124
+    com_texto = any(it.get("texto") for it in itens)
+    passo = 150 if len(itens) <= 4 else (140 if com_texto else 124)
     alto = len(itens) * passo
     y0 = (1080 - alto - (130 if tem_tit else 0)) / 2 + (130 if tem_tit else 0)
     corpo, js = "", ""
@@ -320,7 +321,7 @@ def c_lista(c, P, Q, r, d, nome):
         marca = esc(it.get("marca", str(k + 1)))
         corpo += f"""<div class="bloco linha" id="{nome}-i{k}" style="left:200px; top:{y0 + k*passo:.0f}px; width:1560px">
           <div class="marca" style="background:{cor}">{marca}</div>
-          <div><div class="tt" style="font-size:62px">{esc(it['titulo'])}</div>{f'<div class="tx cz" style="font-size:40px">{esc(it["texto"])}</div>' if it.get('texto') else ''}</div></div>"""
+          <div><div class="tt" style="font-size:62px">{esc(it['titulo'])}</div>{f'<div class="tx cz" style="font-size:40px; margin-top:8px">{esc(it["texto"])}</div>' if it.get('texto') else ''}</div></div>"""
         js += f'L("#{nome}-i{k}", {Q(it)});'
     return corpo, js
 
@@ -353,7 +354,7 @@ def c_comparacao(c, P, Q, r, d, nome):
         cor = CORES.get(b.get("cor", "am"), AM)
         itens = "".join(f'<div class="tx" id="{nome}-{lado}-i{k}" style="font-size:50px; margin:26px 0; padding-left:30px; border-left:8px solid {cor}">{realce(it["texto"], it.get("destaque"))}</div>' for k, it in enumerate(b["itens"]))
         corpo += f"""<div class="bloco" id="{nome}-{lado}" style="left:{x}px; top:0; height:1000px; width:760px; display:flex; flex-direction:column; justify-content:center">
-          <div class="tt" style="font-size:100px; color:{cor}">{esc(b['titulo'])}</div>{f'<div class="tx cz" style="font-size:40px">{esc(b["sub"])}</div>' if b.get('sub') else ''}{itens}</div>"""
+          <div class="tt" style="font-size:100px; line-height:1.2; color:{cor}">{esc(b['titulo'])}</div>{f'<div class="tx cz" style="font-size:40px; margin-top:16px">{esc(b["sub"])}</div>' if b.get('sub') else ''}{itens}</div>"""
         js += f'T("#{nome}-{lado}", {Q(b)});' + "".join(f'L("#{nome}-{lado}-i{k}", {Q(it)});' for k, it in enumerate(b["itens"]))
     return corpo, js
 
@@ -478,13 +479,19 @@ def legendas_piloto():
 # =============================================================== CHECK + RENDER + PUBLICAR
 def render(r):
     d = r["dir"]
-    p = subprocess.run(["npx", "hyperframes", "check", "--json"], cwd=d, capture_output=True, text=True, timeout=900)
-    try:
-        rel = json.loads(p.stdout[p.stdout.find("{"):])
-    except Exception:
-        raise SystemExit(f"check sem JSON: {p.stdout[-400:]} {p.stderr[-400:]}")
-    achados = [(k, f["code"], f.get("severity"), f.get("selector"), f.get("time"), (f.get("message") or "")[:120])
-               for k, v in rel.items() if isinstance(v, dict) and "findings" in v for f in v["findings"]]
+    TRANSITORIOS = {"check_runtime_failure", "check_cleanup_failure"}   # navegador lento (CPU ocupada com a voz)
+    for tentativa in range(3):
+        p = subprocess.run(["npx", "hyperframes", "check", "--json"], cwd=d, capture_output=True, text=True, timeout=900)
+        try:
+            rel = json.loads(p.stdout[p.stdout.find("{"):])
+        except Exception:
+            raise SystemExit(f"check sem JSON: {p.stdout[-400:]} {p.stderr[-400:]}")
+        achados = [(k, f["code"], f.get("severity"), f.get("selector"), f.get("time"), (f.get("message") or "")[:120])
+                   for k, v in rel.items() if isinstance(v, dict) and "findings" in v for f in v["findings"]]
+        if rel.get("ok") or not achados or any(a[1] not in TRANSITORIOS for a in achados if a[2] == "error"):
+            break
+        print(f"  check: navegador não respondeu, tentando de novo ({tentativa + 2}/3)")
+        time.sleep(20)
     for a in achados:
         print("  check:", *a)
     if not rel.get("ok"):

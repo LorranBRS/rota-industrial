@@ -1,0 +1,176 @@
+{
+ "id": "seg-3-1",
+ "curso": "seguranca-eletricidade",
+ "curso_nome": "Segurança em Eletricidade",
+ "aula": "3-1",
+ "kicker": "SEGURANÇA · AULA 7",
+ "cenas": [
+  {
+   "tipo": "pergunta",
+   "texto": "SEU COLEGA ESTÁ LEVANDO CHOQUE. VOCÊ PUXA?",
+   "destaque": "VOCÊ PUXA?",
+   "tam": 104,
+   "falas": [
+    {
+     "id": "s01",
+     "fala": "Seu colega está levando choque. O impulso é puxar. Mas se ele ainda está na energia, você vira a segunda vítima."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "PASSO A PASSO",
+   "itens": [
+    {
+     "titulo": "Desligue a energia",
+     "texto": "disjuntor, chave geral ou plugue",
+     "palavra": "desligue",
+     "cor": "am"
+    },
+    {
+     "titulo": "Não dá para desligar?",
+     "texto": "baixa tensão: afaste com material seco e isolante",
+     "palavra": "não der",
+     "cor": "am"
+    },
+    {
+     "titulo": "Ligue 192 ou 193",
+     "palavra": "ligue para",
+     "fala": "s03",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Avalie: responde? respira?",
+     "texto": "se não: comece a RCP",
+     "palavra": "avalie",
+     "fala": "s03",
+     "cor": "pos"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s02",
+     "fala": "Primeiro, desligue a energia: disjuntor, chave geral, ou tire o plugue da tomada. Se não der para desligar, em baixa tensão, afaste a vítima com um material seco e isolante, como um cabo de vassoura de madeira."
+    },
+    {
+     "id": "s03",
+     "fala": "Depois, ligue para o cento e noventa e dois ou o cento e noventa e três. E avalie: a vítima responde? Está respirando normalmente? Se não, comece a RCP."
+    }
+   ]
+  },
+  {
+   "tipo": "alerta",
+   "titulo": "ALTA TENSÃO: NÃO SE APROXIME",
+   "texto": "Rede de rua, cabo caído, subestação: isole a área e chame a concessionária e o 193.",
+   "destaque": "isole a área",
+   "falas": [
+    {
+     "id": "s04",
+     "fala": "Na alta tensão, como rede de rua, cabo caído ou subestação, não se aproxime. Isole a área e chame a concessionária e os bombeiros."
+    }
+   ]
+  },
+  {
+   "tipo": "comparacao",
+   "esq": {
+    "titulo": "FAÇA",
+    "sub": "queimadura elétrica",
+    "cor": "verde",
+    "palavra": "resfrie",
+    "itens": [
+     {
+      "texto": "água corrente por ~20 min",
+      "palavra": "água corrente"
+     },
+     {
+      "texto": "tire anéis e relógio",
+      "palavra": "anéis"
+     },
+     {
+      "texto": "cubra com pano limpo",
+      "palavra": "pano limpo"
+     }
+    ]
+   },
+   "dir": {
+    "titulo": "NÃO FAÇA",
+    "sub": "pioram a lesão",
+    "cor": "pos",
+    "palavra": "não use",
+    "fala": "s06",
+    "itens": [
+     {
+      "texto": "gelo, pasta de dente, manteiga",
+      "palavra": "gelo",
+      "fala": "s06"
+     },
+     {
+      "texto": "furar bolhas",
+      "palavra": "bolhas",
+      "fala": "s06"
+     },
+     {
+      "texto": "arrancar roupa grudada",
+      "palavra": "roupa grudada",
+      "fala": "s06"
+     }
+    ]
+   },
+   "falas": [
+    {
+     "id": "s05",
+     "fala": "Na queimadura elétrica, com a energia já desligada: resfrie com água corrente por uns vinte minutos, tire anéis e relógio, e cubra com um pano limpo."
+    },
+    {
+     "id": "s06",
+     "fala": "Não use gelo, pasta de dente nem manteiga. Não fure bolhas, e não arranque roupa grudada na pele."
+    }
+   ]
+  },
+  {
+   "tipo": "pergunta",
+   "texto": "ELE DISSE QUE ESTÁ BEM. PODE VOLTAR AO TRABALHO?",
+   "destaque": "PODE VOLTAR",
+   "tam": 100,
+   "palavra": "e se",
+   "apoio": {
+    "texto": "Todo choque precisa de avaliação médica: lesões internas e arritmias aparecem depois.",
+    "palavra": "avaliação médica"
+   },
+   "falas": [
+    {
+     "id": "s07",
+     "fala": "E se a vítima levantar e disser que está bem? Mesmo assim, precisa de avaliação médica. A corrente pode causar queimaduras internas e alterações no coração que aparecem depois."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "frases": [
+    {
+     "texto": "Desligue antes de tocar na vítima",
+     "palavra": "desligue"
+    },
+    {
+     "texto": "Alta tensão: distância e 193",
+     "palavra": "alta tensão"
+    },
+    {
+     "texto": "Todo choque: avaliação médica",
+     "destaque": "avaliação médica",
+     "palavra": "avaliação"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s08",
+     "fala": "Resumindo: desligue antes de tocar na vítima. Em alta tensão, distância e bombeiros. E todo choque precisa de avaliação médica."
+    },
+    {
+     "id": "s09",
+     "fala": "Primeiros socorros se aprendem na prática: faça um curso presencial. Agora, faça o teste rápido logo abaixo do vídeo."
+    }
+   ]
+  }
+ ]
+}

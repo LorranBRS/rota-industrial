@@ -1,0 +1,194 @@
+{
+ "id": "seg-2-2",
+ "curso": "seguranca-eletricidade",
+ "curso_nome": "Segurança em Eletricidade",
+ "aula": "2-2",
+ "kicker": "SEGURANÇA · AULA 5",
+ "cenas": [
+  {
+   "tipo": "pergunta",
+   "texto": "DESLIGUEI O DISJUNTOR. ESTÁ SEGURO?",
+   "destaque": "ESTÁ SEGURO?",
+   "tam": 110,
+   "falas": [
+    {
+     "id": "s01",
+     "fala": "Desliguei o disjuntor, então está seguro? Não. Muitos acidentes acontecem justamente com quem desligou."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "POR QUE DESLIGAR NÃO BASTA",
+   "itens": [
+    {
+     "titulo": "Era o disjuntor de outro circuito",
+     "palavra": "outro circuito",
+     "marca": "!",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Alguém religou sem saber",
+     "palavra": "religou",
+     "marca": "!",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Outra fonte: gerador, nobreak, solar",
+     "palavra": "outra fonte",
+     "marca": "!",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Capacitor ainda carregado",
+     "palavra": "capacitor",
+     "marca": "!",
+     "cor": "pos"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s02",
+     "fala": "O disjuntor era de outro circuito. Alguém religou sem saber. Havia outra fonte, como gerador, nobreak ou placa solar. Ou um capacitor ainda estava carregado."
+    }
+   ]
+  },
+  {
+   "tipo": "diagrama",
+   "svg": "seg-desenergizacao",
+   "titulo": "OS 6 PASSOS DA NR-10",
+   "eixo": "y",
+   "partes": [
+    {
+     "ate": 0.47,
+     "palavra": "seccionamento"
+    },
+    {
+     "ate": 1,
+     "palavra": "quatro",
+     "fala": "s04"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s03",
+     "fala": "Por isso a NR-10 define seis passos. Um: seccionamento, abrir o circuito certo. Dois: bloquear a religação. Três: constatar a ausência de tensão, medindo.",
+     "tts": "Por isso a norma NR dez define seis passos. Um: seccionamento, abrir o circuito certo. Dois: bloquear a religação. Três: constatar a ausência de tensão, medindo."
+    },
+    {
+     "id": "s04",
+     "fala": "Quatro: aterramento temporário. Cinco: proteger o que continua energizado por perto. Seis: sinalizar. Só então a instalação está desenergizada."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "TESTA, MEDE, TESTA",
+   "itens": [
+    {
+     "titulo": "Teste numa fonte energizada",
+     "texto": "o detector está funcionando?",
+     "palavra": "testa o instrumento",
+     "cor": "am"
+    },
+    {
+     "titulo": "Meça o circuito desligado",
+     "texto": "todos os condutores",
+     "palavra": "mede o circuito",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Teste de novo na fonte",
+     "texto": "não falhou no meio?",
+     "palavra": "testa de novo",
+     "cor": "am"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s05",
+     "fala": "No passo três, cuidado com detector com defeito. Use a regra: testa, mede, testa. Testa o instrumento numa fonte energizada, mede o circuito desligado, e testa de novo."
+    }
+   ]
+  },
+  {
+   "tipo": "pergunta",
+   "texto": "PARA QUE ATERRAR SE JÁ ESTÁ DESLIGADO?",
+   "destaque": "ATERRAR",
+   "tam": 104,
+   "palavra": "para que",
+   "apoio": {
+    "texto": "Religação por engano ou tensão induzida vão para a terra, não para você.",
+    "palavra": "religar"
+   },
+   "falas": [
+    {
+     "id": "s06",
+     "fala": "E para que aterrar, se já está desligado? Se alguém religar por engano, ou aparecer tensão induzida, a energia vai para a terra, em vez de passar por você."
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "FONTES ESQUECIDAS",
+   "itens": [
+    {
+     "titulo": "Geradores e nobreaks",
+     "palavra": "geradores",
+     "cor": "pos"
+    },
+    {
+     "titulo": "Placas solares",
+     "texto": "geram com sol, mesmo sem a rede",
+     "palavra": "placas solares",
+     "cor": "am"
+    },
+    {
+     "titulo": "Capacitores",
+     "texto": "espere a descarga",
+     "palavra": "capacitores",
+     "cor": "neg"
+    },
+    {
+     "titulo": "Comando de outro quadro",
+     "palavra": "comando",
+     "cor": "pos"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s07",
+     "fala": "Lembre das fontes esquecidas: geradores e nobreaks; placas solares, que geram com sol mesmo com a rede desligada; capacitores, que precisam descarregar; e circuitos de comando que vêm de outro quadro."
+    }
+   ]
+  },
+  {
+   "tipo": "fim",
+   "frases": [
+    {
+     "texto": "Desligar o disjuntor não basta",
+     "palavra": "não basta"
+    },
+    {
+     "texto": "6 passos antes de pôr a mão",
+     "palavra": "seis passos"
+    },
+    {
+     "texto": "Detector: testa, mede, testa",
+     "destaque": "testa, mede, testa",
+     "palavra": "testa, mede"
+    }
+   ],
+   "falas": [
+    {
+     "id": "s08",
+     "fala": "Resumindo: desligar o disjuntor não basta. São seis passos antes de pôr a mão. E no detector: testa, mede, testa."
+    },
+    {
+     "id": "s09",
+     "fala": "Agora, faça o teste rápido logo abaixo do vídeo."
+    }
+   ]
+  }
+ ]
+}
