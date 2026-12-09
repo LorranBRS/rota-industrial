@@ -136,5 +136,55 @@ window.ROTA_VIDEOS = {
       "duracao": "1:14",
       "legenda": "assets/videos/fund-7-2.vtt?v=14871"
     }
+  },
+  "seguranca-eletricidade": {
+    "1-1": {
+      "src": "assets/videos/seg-1-1.mp4?v=75353",
+      "poster": "assets/videos/seg-1-1.jpg?v=75353",
+      "duracao": "1:57",
+      "legenda": "assets/videos/seg-1-1.vtt?v=75355"
+    },
+    "1-2": {
+      "src": "assets/videos/seg-1-2.mp4?v=75852",
+      "poster": "assets/videos/seg-1-2.jpg?v=75852",
+      "duracao": "1:37",
+      "legenda": "assets/videos/seg-1-2.vtt?v=75854"
+    },
+    "1-3": {
+      "src": "assets/videos/seg-1-3.mp4?v=76707",
+      "poster": "assets/videos/seg-1-3.jpg?v=76707",
+      "duracao": "1:33",
+      "legenda": "assets/videos/seg-1-3.vtt?v=76709"
+    },
+    "2-1": {
+      "src": "assets/videos/seg-2-1.mp4?v=77346",
+      "poster": "assets/videos/seg-2-1.jpg?v=77346",
+      "duracao": "1:29",
+      "legenda": "assets/videos/seg-2-1.vtt?v=77347"
+    },
+    "2-2": {
+      "src": "assets/videos/seg-2-2.mp4?v=77981",
+      "poster": "assets/videos/seg-2-2.jpg?v=77981",
+      "duracao": "1:32",
+      "legenda": "assets/videos/seg-2-2.vtt?v=77982"
+    },
+    "2-3": {
+      "src": "assets/videos/seg-2-3.mp4?v=78760",
+      "poster": "assets/videos/seg-2-3.jpg?v=78760",
+      "duracao": "1:29",
+      "legenda": "assets/videos/seg-2-3.vtt?v=78761"
+    },
+    "3-1": {
+      "src": "assets/videos/seg-3-1.mp4?v=79395",
+      "poster": "assets/videos/seg-3-1.jpg?v=79395",
+      "duracao": "1:33",
+      "legenda": "assets/videos/seg-3-1.vtt?v=79396"
+    },
+    "3-2": {
+      "src": "assets/videos/seg-3-2.mp4?v=79996",
+      "poster": "assets/videos/seg-3-2.jpg?v=79996",
+      "duracao": "1:37",
+      "legenda": "assets/videos/seg-3-2.vtt?v=79997"
+    }
   }
 };

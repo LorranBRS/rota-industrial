@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:03.170
+Desliguei o disjuntor, então está seguro?
+
+2
+00:00:03.170 --> 00:00:03.445
+Não.
+
+3
+00:00:03.445 --> 00:00:07.697
+Muitos acidentes acontecem
+justamente com quem desligou.
+
+4
+00:00:08.297 --> 00:00:10.582
+O disjuntor era de outro circuito.
+
+5
+00:00:10.582 --> 00:00:12.261
+Alguém religou sem saber.
+
+6
+00:00:12.261 --> 00:00:16.024
+Havia outra fonte, como gerador,
+nobreak ou placa solar.
+
+7
+00:00:16.024 --> 00:00:19.044
+Ou um capacitor ainda estava carregado.
+
+8
+00:00:19.644 --> 00:00:22.152
+Por isso a NR-10 define seis passos.
+
+9
+00:00:22.152 --> 00:00:25.077
+Um: seccionamento, abrir o circuito certo.
+
+10
+00:00:25.077 --> 00:00:26.958
+Dois: bloquear a religação.
+
+11
+00:00:26.958 --> 00:00:30.562
+Três: constatar a ausência
+de tensão, medindo.
+
+12
+00:00:31.162 --> 00:00:33.286
+Quatro: aterramento temporário.
+
+13
+00:00:33.286 --> 00:00:36.849
+Cinco: proteger o que continua
+energizado por perto.
+
+14
+00:00:36.849 --> 00:00:37.946
+Seis: sinalizar.
+
+15
+00:00:37.946 --> 00:00:41.155
+Só então a instalação está desenergizada.
+
+16
+00:00:41.755 --> 00:00:44.929
+No passo três, cuidado
+com detector com defeito.
+
+17
+00:00:44.929 --> 00:00:47.045
+Use a regra: testa, mede, testa.
+
+18
+00:00:47.045 --> 00:00:51.608
+Testa o instrumento numa fonte
+energizada, mede o circuito desligado,
+
+19
+00:00:51.608 --> 00:00:53.066
+e testa de novo.
+
+20
+00:00:53.666 --> 00:00:56.311
+E para que aterrar, se já está desligado?
+
+21
+00:00:56.311 --> 00:01:00.052
+Se alguém religar por engano,
+ou aparecer tensão induzida,
+
+22
+00:01:00.052 --> 00:01:03.935
+a energia vai para a terra,
+em vez de passar por você.
+
+23
+00:01:04.535 --> 00:01:09.007
+Lembre das fontes esquecidas:
+geradores e nobreaks; placas solares,
+
+24
+00:01:09.007 --> 00:01:14.613
+que geram com sol mesmo com a rede desligada;
+capacitores, que precisam descarregar;
+
+25
+00:01:14.613 --> 00:01:18.150
+e circuitos de comando
+que vêm de outro quadro.
+
+26
+00:01:18.750 --> 00:01:21.497
+Resumindo: desligar o disjuntor não basta.
+
+27
+00:01:21.497 --> 00:01:23.786
+São seis passos antes de pôr a mão.
+
+28
+00:01:23.786 --> 00:01:26.410
+E no detector: testa, mede, testa.
+
+29
+00:01:27.010 --> 00:01:30.583
+Agora, faça o teste rápido
+logo abaixo do vídeo.

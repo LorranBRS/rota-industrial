@@ -10,6 +10,10 @@
    "texto": "PARECE FÁCIL. ATÉ O VENTILADOR BALANÇAR.",
    "destaque": "BALANÇAR",
    "tam": 110,
+   "fundo": {
+    "arquivo": "vent-abertura.mp4",
+    "escurecer": 0.55
+   },
    "falas": [
     {
      "id": "s01",
@@ -24,6 +28,10 @@
     "DE TETO"
    ],
    "destaque": "VENTILADOR",
+   "fundo": {
+    "arquivo": "vent-capa.jpg",
+    "escurecer": 0.72
+   },
    "sub": {
     "texto": "Identificação, ligação e instalação",
     "palavra": "identificar"
@@ -87,24 +95,36 @@
    ]
   },
   {
+   "tipo": "foto",
+   "fundo": {
+    "arquivo": "vent-multimetro.jpg"
+   },
+   "legenda": {
+    "texto": "Sem manual? Meça as bobinas com o multímetro",
+    "destaque": "multímetro",
+    "palavra": "multímetro"
+   },
+   "falas": [
+    {
+     "id": "s06",
+     "fala": "As cores dos fios mudam de marca para marca. Se o manual sumiu, use o multímetro em ohms, com tudo desligado, e meça os três pares de fios."
+    }
+   ]
+  },
+  {
    "tipo": "diagrama",
    "svg": "vent-identificacao",
-   "titulo": "SEM MANUAL? USE O MULTÍMETRO",
+   "titulo": "QUAL FIO É O COMUM?",
    "partes": [
     {
      "ate": 0.55
     },
     {
      "ate": 1,
-     "palavra": "maior leitura",
-     "fala": "s07"
+     "palavra": "fio que fica fora"
     }
    ],
    "falas": [
-    {
-     "id": "s06",
-     "fala": "As cores dos fios mudam de marca para marca. Se o manual sumiu, use o multímetro em ohms, com tudo desligado, e meça os três pares de fios."
-    },
     {
      "id": "s07",
      "fala": "A maior leitura é entre principal e auxiliar, as duas em série. O fio que fica fora dela é o comum. E, a partir do comum, a menor resistência costuma ser a principal."
@@ -114,6 +134,10 @@
   {
    "tipo": "lista",
    "titulo": "O CAPACITOR",
+   "fundo": {
+    "arquivo": "vent-controle-capacitor.jpg",
+    "escurecer": 0.86
+   },
    "itens": [
     {
      "titulo": "Na troca: mesmo valor em µF",
@@ -189,6 +213,10 @@
   {
    "tipo": "lista",
    "titulo": "PASSO A PASSO",
+   "fundo": {
+    "arquivo": "vent-instalacao.mp4",
+    "escurecer": 0.84
+   },
    "itens": [
     {
      "titulo": "Desligue e teste a ausência de tensão",

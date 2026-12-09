@@ -4,7 +4,8 @@ Cada aula é um roteiro em producao-video/roteiros/<id>.json:
   { "id": "fund-1-2", "curso": "fundamentos-eletricidade", "aula": "1-2", "kicker": "FUNDAMENTOS · AULA 2",
     "cenas": [ { "tipo": "titulo", "falas": [ {"id": "s01", "fala": "..."} ], ...parâmetros do tipo } ] }
 
-Tipos de cena: titulo, pergunta, diagrama, lista, formula, comparacao, numero, alerta, fim.
+Tipos de cena: titulo, pergunta, diagrama, lista, formula, comparacao, numero, alerta, fim, foto.
+Qualquer cena aceita "fundo": {"arquivo": "x.jpg" (assets/img/fotos) ou "x.mp4" (producao-video/midia), "escurecer": 0..1}.
 Cada elemento que deve aparecer junto com a fala tem "palavra": um trecho da fala (opcional "fala": id).
 
 Uso:
@@ -191,6 +192,38 @@ def montar(r):
         filt.append("".join(f"[a{k}]" for k in range(len(lista))) + f"concat=n={len(lista)}:v=0:a=1,apad=pad_dur={FIM_EXTRA},loudnorm=I=-16:TP=-1.5:LRA=11[out]")
         sh(*cmd, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "48000", f"{d}/assets/narracao.wav")
 
+    # fundos: foto (zoom lento) ou vídeo (loop, sem som) atrás da cena, com camada escura por cima
+    fundos_html, fundos_js = [], []
+    for i, c in enumerate(r["cenas"]):
+        fu = c.get("fundo")
+        if not fu:
+            continue
+        nome, t0, dur = f"c{i+1:02d}", ini_cena[i], dur_cena[i]
+        os.makedirs(f"{d}/assets/midia", exist_ok=True)
+        arq = fu["arquivo"]
+        escuro = fu.get("escurecer", 0.15 if c["tipo"] == "foto" else 0.75)
+        if arq.endswith(".mp4"):
+            dest = f"assets/midia/{nome}-{arq}"
+            orig = os.path.join(BASE, "midia", arq)
+            lento = min(2.2, max(1.0, dur / dur_wav(orig)))   # câmera lenta (até 2,2×) antes de repetir: evita o "pulo" do loop
+            sh("ffmpeg", "-loglevel", "error", "-y", "-stream_loop", "-1", "-i", orig, "-t", f"{dur:.3f}", "-an",
+               "-vf", f"setpts={lento:.3f}*PTS,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30", "-c:v", "libx264", "-crf", "20",
+               "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{d}/{dest}")
+            el = f'<video id="fx-{nome}" class="clip fundo" src="{dest}" data-start="{t0}" data-duration="{dur}" data-track-index="{50 + 2*i}" muted playsinline></video>'
+        else:
+            dest = f"assets/midia/{arq}"
+            shutil.copy(os.path.join(SITE, "assets/img/fotos", arq), f"{d}/{dest}")
+            el = f'<img id="fx-{nome}" class="clip fundo" src="{dest}" data-start="{t0}" data-duration="{dur}" data-track-index="{50 + 2*i}" alt="">'
+            fundos_js.append(f'tlm.fromTo("#fx-{nome}", {{ scale: 1 }}, {{ scale: 1.08, duration: {dur}, ease: "none" }}, {t0});')
+        fundos_html.append(f'      {el}\n      <div id="fy-{nome}" class="clip" data-start="{t0}" data-duration="{dur}" data-track-index="{51 + 2*i}" style="position:absolute; inset:0; opacity:0; background:rgba(10,20,34,{escuro})"></div>')
+        if t0 == 0:   # primeira cena: fundo já visível no quadro 0
+            fundos_js.append(f'tlm.set("#fx-{nome}, #fy-{nome}", {{ opacity: 1 }}, 0);')
+        else:
+            fundos_js.append(f'tlm.fromTo("#fx-{nome}, #fy-{nome}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4, ease: "power1.out" }}, {t0});')
+        fundos_js.append(f'tlm.to("#fx-{nome}, #fy-{nome}", {{ opacity: 0, duration: 0.3, ease: "power1.in" }}, {t0 + dur - 0.3:.2f});')
+    fundos = "\n".join(fundos_html)
+    fundos_tl = "\n      ".join(fundos_js)
+
     hosts = "\n".join(
         f'      <div id="c{i+1:02d}" class="clip" data-composition-id="c{i+1:02d}" data-composition-src="compositions/c{i+1:02d}.html" data-start="{ini_cena[i]}" data-duration="{dur_cena[i]}" data-track-index="{i+1}" data-track-kind="graphics" data-width="1920" data-height="1080"></div>'
         for i in range(len(r["cenas"])))
@@ -203,6 +236,7 @@ def montar(r):
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #0f1d30; }}
+      .fundo {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; transform-origin: 50% 50%; opacity: 0; }}
       #grade {{ position: absolute; inset: 0;
         background:
           linear-gradient(rgba(255,255,255,.09) 2px, transparent 2px) 0 0 / 240px 240px,
@@ -215,6 +249,7 @@ def montar(r):
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="1920" data-height="1080">
       <div id="grade"></div>
+{fundos}
       <div id="fio-base" style="position:absolute; left:120px; right:120px; top:1022px; height:8px; border-radius:4px; background:rgba(200,119,58,.35)"></div>
       <div id="fio-prog" style="position:absolute; left:120px; width:1680px; top:1022px; height:8px; border-radius:4px; background:#f5b300; transform-origin:0 50%"></div>
       <div id="fio-el" style="position:absolute; left:108px; top:1014px; width:24px; height:24px; border-radius:50%; background:#5aa9ff"></div>
@@ -226,6 +261,7 @@ def montar(r):
       const tlm = gsap.timeline({{ paused: true }});
       tlm.fromTo("#fio-prog", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {total}, ease: "none" }}, 0);
       tlm.fromTo("#fio-el", {{ x: 0 }}, {{ x: 1680, duration: {total}, ease: "none" }}, 0);
+      {fundos_tl}
       window.__timelines["main"] = tlm;
     </script>
   </body>
@@ -402,8 +438,20 @@ def c_fim(c, P, Q, r, d, nome):
     return corpo, js
 
 
+def c_foto(c, P, Q, r, d, nome):
+    """mídia em tela cheia (definida em "fundo") com uma frase na faixa de baixo"""
+    corpo, js = "", ""
+    lg = c.get("legenda")
+    if lg:
+        corpo += (f'<div class="bloco" id="{nome}-faixa" style="left:0; top:700px; width:1920px; height:380px; '
+                  f'background:linear-gradient(180deg, rgba(10,20,34,0), rgba(10,20,34,.92) 55%)"></div>'
+                  f'<div class="bloco tt" id="{nome}-lt" style="left:160px; top:850px; width:1600px; font-size:76px">{realce(lg["texto"], lg.get("destaque"))}</div>')
+        js += f'T("#{nome}-faixa", 0.05); T("#{nome}-lt", {Q(lg)});'
+    return corpo, js
+
+
 CENA = {"titulo": c_titulo, "pergunta": c_pergunta, "diagrama": c_diagrama, "lista": c_lista, "formula": c_formula,
-        "comparacao": c_comparacao, "numero": c_numero, "alerta": c_alerta, "fim": c_fim}
+        "comparacao": c_comparacao, "numero": c_numero, "alerta": c_alerta, "fim": c_fim, "foto": c_foto}
 
 
 # =============================================================== LEGENDAS (WebVTT)

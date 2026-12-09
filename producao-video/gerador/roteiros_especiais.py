@@ -21,8 +21,10 @@ ROTEIROS["vent-1-1"] = {
     "curso": "ventilador-teto", "curso_nome": "Ventilador de Teto", "aula": "1-1", "kicker": "AULA ESPECIAL",
     "cenas": [
         {"tipo": "pergunta", "texto": "PARECE FÁCIL. ATÉ O VENTILADOR BALANÇAR.", "destaque": "BALANÇAR", "tam": 110,
+         "fundo": {"arquivo": "vent-abertura.mp4", "escurecer": 0.55},
          "falas": [F(1, "Instalar ventilador de teto parece fácil. Até ele balançar, zumbir, ou o disjuntor desarmar.")]},
         {"tipo": "titulo", "linhas": ["VENTILADOR", "DE TETO"], "destaque": "VENTILADOR",
+         "fundo": {"arquivo": "vent-capa.jpg", "escurecer": 0.72},
          "sub": {"texto": "Identificação, ligação e instalação", "palavra": "identificar"},
          "falas": [F(2, "Nesta aula especial, você vai aprender a identificar os fios do motor, ligar o controle de parede e instalar com segurança.")]},
         {"tipo": "alerta", "titulo": "CONFIRA A TENSÃO", "texto": "Ventilador de 127 V ligado em 220 V queima o motor.", "destaque": "queima o motor",
@@ -34,11 +36,13 @@ ROTEIROS["vent-1-1"] = {
             {"titulo": "Comum", "texto": "o ponto onde as duas se encontram", "palavra": "comum", "fala": "s05", "cor": "verde"}],
          "falas": [F(4, "O motor do ventilador tem duas bobinas. A principal, de trabalho, recebe a tensão da rede. A auxiliar, de partida, fica em série com o capacitor, que faz o motor girar."),
                    F(5, "As duas se encontram num ponto: o comum. Por isso o motor tem três fios.")]},
-        {"tipo": "diagrama", "svg": "vent-identificacao", "titulo": "SEM MANUAL? USE O MULTÍMETRO",
-         "partes": [{"ate": 0.55}, {"ate": 1, "palavra": "maior leitura", "fala": "s07"}],
-         "falas": [F(6, "As cores dos fios mudam de marca para marca. Se o manual sumiu, use o multímetro em ohms, com tudo desligado, e meça os três pares de fios."),
-                   F(7, "A maior leitura é entre principal e auxiliar, as duas em série. O fio que fica fora dela é o comum. E, a partir do comum, a menor resistência costuma ser a principal.")]},
-        {"tipo": "lista", "titulo": "O CAPACITOR", "itens": [
+        {"tipo": "foto", "fundo": {"arquivo": "vent-multimetro.jpg"},
+         "legenda": {"texto": "Sem manual? Meça as bobinas com o multímetro", "destaque": "multímetro", "palavra": "multímetro"},
+         "falas": [F(6, "As cores dos fios mudam de marca para marca. Se o manual sumiu, use o multímetro em ohms, com tudo desligado, e meça os três pares de fios.")]},
+        {"tipo": "diagrama", "svg": "vent-identificacao", "titulo": "QUAL FIO É O COMUM?",
+         "partes": [{"ate": 0.55}, {"ate": 1, "palavra": "fio que fica fora"}],
+         "falas": [F(7, "A maior leitura é entre principal e auxiliar, as duas em série. O fio que fica fora dela é o comum. E, a partir do comum, a menor resistência costuma ser a principal.")]},
+        {"tipo": "lista", "titulo": "O CAPACITOR", "fundo": {"arquivo": "vent-controle-capacitor.jpg", "escurecer": 0.86}, "itens": [
             {"titulo": "Na troca: mesmo valor em µF", "texto": "e tensão igual ou maior", "palavra": "mesmo valor", "cor": "am"},
             {"titulo": "Menos µF, giro mais lento", "texto": "é assim que muitos controles mudam a velocidade", "palavra": "menor capacitância", "cor": "neg"},
             {"titulo": "Reversão: inverte a auxiliar", "texto": "só com o ventilador parado", "palavra": "reversão", "cor": "pos"}],
@@ -50,7 +54,7 @@ ROTEIROS["vent-1-1"] = {
         {"tipo": "diagrama", "svg": "vent-instalacao", "titulo": "FIXAÇÃO E ALTURA",
          "partes": [{"ate": 0.62}, {"ate": 1, "palavra": "deixe as pás"}],
          "falas": [F(11, "Na fixação, prenda na laje ou na estrutura, nunca só no forro de gesso ou PVC. E deixe as pás a dois metros e trinta ou mais do piso, conforme o manual.")]},
-        {"tipo": "lista", "titulo": "PASSO A PASSO", "itens": [
+        {"tipo": "lista", "titulo": "PASSO A PASSO", "fundo": {"arquivo": "vent-instalacao.mp4", "escurecer": 0.84}, "itens": [
             {"titulo": "Desligue e teste a ausência de tensão", "palavra": "desligue", "cor": "pos"},
             {"titulo": "Fixe o suporte na laje", "palavra": "fixe", "cor": "am"},
             {"titulo": "Pendure e faça as ligações", "palavra": "pendure", "cor": "am"},

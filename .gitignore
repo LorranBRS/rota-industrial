@@ -12,3 +12,4 @@ producao-video/*/assets/voz*/
 producao-video/*/assets/*.wav
 producao-video/*/.thumbnails/
 producao-video/*/.waveform-cache/
+producao-video/midia/
