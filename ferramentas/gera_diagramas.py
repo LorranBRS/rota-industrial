@@ -1299,6 +1299,76 @@ for i, s in enumerate(("Fixe na laje ou na estrutura,", "nunca só no forro.", "
     tx += t(372, 60 + i * 20 + (i // 2) * 10, s, INK if i % 2 == 0 else MUTED, anc="start", peso="700" if i % 2 == 0 else "400", tam=13)
 arquivos["vent-instalacao"] = svg(600, 375, (b, tx))
 
+
+# M1. multímetro: seletor, bornes e o que é cada função
+def dcsym(x, y, cor, w=16):   # símbolo de contínua: traço cheio sobre traço tracejado
+    return (f'<line x1="{x}" y1="{y}" x2="{x+w}" y2="{y}" stroke="{cor}" stroke-width="2"/>'
+            f'<line x1="{x}" y1="{y+5}" x2="{x+w}" y2="{y+5}" stroke="{cor}" stroke-width="2" stroke-dasharray="3 2.5"/>')
+CT, CC, CR, CO = "#c0392b", "#e08a00", "#1f5fa8", "#5b6470"   # tensão, corrente, resistência/testes, outras
+POS = [("OFF", CO), ("V~", CT), ("V", CT), ("mV", CT), ("Ω", CR), ("▶|  )))", CR), ("-||-", CO), ("Hz %", CO),
+       ("°C", CO), ("µA", CC), ("mA", CC), ("A", CC)]
+tx = f'<rect x="20" y="16" width="300" height="488" rx="30" fill="#f2c230" stroke="{INK}" stroke-width="2.5"/>'
+tx += f'<rect x="38" y="32" width="264" height="456" rx="20" fill="#2b3138"/>'
+tx += f'<rect x="58" y="50" width="224" height="88" rx="8" fill="#c9d8c0" stroke="#11161b" stroke-width="2"/>'
+tx += t(240, 112, "220.4", "#1b2a1b", anc="end", peso="700", tam=48) + t(270, 112, "V~", "#1b2a1b", peso="800", tam=15)
+tx += t(70, 70, "AUTO", "#1b2a1b", anc="start", peso="800", tam=10) + t(70, 128, "TRUE RMS", "#1b2a1b", anc="start", peso="700", tam=9)
+for k, nome in enumerate(("HOLD", "RANGE", "SEL", "REL")):
+    x = 62 + k * 56
+    tx += f'<rect x="{x}" y="152" width="48" height="24" rx="6" fill="#4a535d" stroke="#11161b" stroke-width="1.5"/>' + t(x + 24, 168, nome, "#ffffff", peso="700", tam=10)
+cx, cy = 170, 300
+tx += f'<circle cx="{cx}" cy="{cy}" r="58" fill="#e4e7eb" stroke="#11161b" stroke-width="3"/>'
+tx += f'<rect x="{cx-13}" y="{cy-58}" width="26" height="116" rx="10" fill="#c3c8cf" stroke="#11161b" stroke-width="2" transform="rotate(-123 {cx} {cy})"/>'
+tx += f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy-50}" stroke="{CT}" stroke-width="5" stroke-linecap="round" transform="rotate(-123 {cx} {cy})"/>'
+for k, (rot, cor) in enumerate(POS):
+    a = math.radians(-150 + k * 300 / 11)
+    lx, ly = cx + 92 * math.sin(a), cy - 92 * math.cos(a)
+    mx, my = cx + 66 * math.sin(a), cy - 66 * math.cos(a)
+    tx += f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="3" fill="#ffffff"/>'
+    cor_txt = {CT: "#ff8a7a", CC: "#ffc15a", CR: "#8cc0ff", CO: "#e4e7eb"}[cor]
+    tx += t(round(lx, 1), round(ly + 5, 1), rot, cor_txt, peso="800", tam=14 if len(rot) < 5 else 12)
+    if rot == "V":
+        tx += dcsym(round(lx + 7, 1), round(ly - 4, 1), cor_txt, 13)
+for k, (rot, cor) in enumerate((("10A", CC), ("mA µA", CC), ("COM", INK), ("VΩHz", CT))):
+    x = 72 + k * 66
+    tx += f'<circle cx="{x}" cy="440" r="17" fill="#11161b" stroke="{cor if cor != INK else "#e4e7eb"}" stroke-width="4"/>'
+    tx += t(x, 474, rot, "#ffffff", peso="800", tam=11)
+# legenda à direita
+LEG = [("OFF", CO, "Desligado: poupa a bateria"), ("V~", CT, "Tensão alternada: tomadas, quadros"),
+       ("V", CT, "Tensão contínua: pilhas, baterias, fontes"), ("mV", CT, "Tensão muito baixa: sensores, sinais"),
+       ("Ω", CR, "Resistência: sempre com tudo desligado"), ("▶| )))", CR, "Diodo e continuidade (bip)"),
+       ("-||-", CO, "Capacitância: capacitor descarregado"), ("Hz %", CO, "Frequência e ciclo de trabalho"),
+       ("°C", CO, "Temperatura, com sonda termopar"), ("µA mA", CC, "Corrente pequena, borne mA, em série"),
+       ("A", CC, "Corrente alta, borne 10A, em série")]
+tx += t(360, 40, "O que é cada posição do seletor", peso="800", tam=17, anc="start")
+for i, (rot, cor, desc) in enumerate(LEG):
+    y = 70 + i * 37
+    tx += f'<rect x="360" y="{y}" width="74" height="28" rx="7" fill="{cor}"/>' + t(397, y + 19, rot, "#ffffff", peso="800", tam=13)
+    if rot == "V":
+        tx += dcsym(405, y + 11, "#ffffff", 13)
+    tx += t(446, y + 19, desc, anc="start", tam=14, peso="600")
+tx += t(360, 486, "Ponteira preta: sempre no COM.", anc="start", peso="800", tam=14)
+tx += t(360, 506, "Vermelha: no VΩHz para quase tudo.", CT, anc="start", peso="700", tam=13)
+tx += t(360, 524, "No 10A ou no mA só para medir corrente.", CC, anc="start", peso="700", tam=13)
+arquivos["mult-seletor"] = svg(790, 535, ("", tx))
+
+# M2. teste de diodo: polarização direta e reversa
+def diodo(x, y):   # diodo horizontal, anodo à esquerda
+    return (f'<line x1="{x-60}" y1="{y}" x2="{x-14}" y2="{y}"/><line x1="{x+14}" y1="{y}" x2="{x+60}" y2="{y}"/>'
+            f'<path d="M {x-14} {y-16} L {x-14} {y+16} L {x+14} {y} Z" fill="{INK}"/><line x1="{x+14}" y1="{y-16}" x2="{x+14}" y2="{y+16}"/>')
+b, tx = "", ""
+for dx, (esq, dir_, leit, nota, cor) in ((0, (RED, INK, "0,58 V", "Direta: conduz", GREEN)), (360, (INK, RED, "OL", "Reversa: bloqueia", BLUE))):
+    x = 170 + dx
+    b += diodo(x, 120)
+    b += f'<line x1="{x-60}" y1="120" x2="{x-60}" y2="190" stroke="{esq}" stroke-width="4"/><line x1="{x+60}" y1="120" x2="{x+60}" y2="190" stroke="{dir_}" stroke-width="4"/>'
+    tx += t(x - 60, 104, "A", MUTED, peso="800", tam=13) + t(x + 60, 104, "K", MUTED, peso="800", tam=13)
+    tx += f'<rect x="{x-80}" y="190" width="160" height="70" rx="10" fill="#2b3138"/>'
+    tx += f'<rect x="{x-64}" y="202" width="128" height="46" rx="5" fill="#c9d8c0"/>' + t(x, 236, leit, "#1b2a1b", peso="800", tam=26)
+    tx += t(x - 60, 286, "vermelha" if esq == RED else "preta", esq, peso="700", tam=12) + t(x + 60, 286, "vermelha" if dir_ == RED else "preta", dir_, peso="700", tam=12)
+    tx += t(x, 48, nota, cor, peso="800", tam=18)
+tx += t(350, 320, "Diodo bom: cerca de 0,5 a 0,7 V num sentido e OL no outro.", peso="700", tam=14)
+tx += t(350, 342, "Leitura baixa nos dois sentidos: em curto. OL nos dois: aberto.", MUTED, tam=13)
+arquivos["mult-diodo"] = svg(700, 360, (b, tx))
+
 for nome, conteudo in arquivos.items():
     open(os.path.join(OUT, nome + ".svg"), "w", encoding="utf-8").write(conteudo)
 print(len(arquivos), "arquivos")

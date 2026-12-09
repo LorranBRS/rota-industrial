@@ -13,6 +13,7 @@
     calc: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>',
     raio: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     ventilador: '<circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 6 12 3 14.5 3.5S15 8 12.5 10.4"/><path d="M13.6 12.9c3.4 2.6 4.6 5.6 2.6 7.2s-3.9-2.7-3.6-6"/><path d="M10.3 12.6c-3.9 1.3-7 .7-7.1-1.9s4.3-2 7-.4"/>',
+    multimetro: '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><circle cx="12" cy="14" r="2.6"/><path d="M12 14l1.4-1.4M9 19.2h.01M15 19.2h.01"/>',
     circuito: '<path d="M2 12h4l1.5-4 3 8 3-8 3 8 1.5-4h4"/>',
     casa: '<path d="M3 11 12 4l9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
     loja: '<path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V20h14v-7.5M10 20v-5h4v5"/>',
@@ -36,7 +37,8 @@
     "instalacoes-comerciais": { ico: "loja", c1: "#1f7f95", c2: "#0e4756" },
     "comandos-eletricos": { ico: "painel", c1: "#3b4b63", c2: "#18222f" },
     "motores-eletricos": { ico: "motor", c1: "#b25d1f", c2: "#6a330c" },
-    "ventilador-teto": { ico: "ventilador", c1: "#2a9d8f", c2: "#14524b", foto: "assets/img/fotos/vent-capa.jpg" }
+    "ventilador-teto": { ico: "ventilador", c1: "#2a9d8f", c2: "#14524b", foto: "assets/img/fotos/vent-capa.jpg" },
+    "multimetro": { ico: "multimetro", c1: "#d9a400", c2: "#6b5200", foto: "assets/img/fotos/mult-capa.jpg" }
   };
   const visual = (id) => VISUAL[id] || { ico: "livro", c1: "#17304f", c2: "#0f1d30" };
 

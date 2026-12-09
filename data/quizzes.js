@@ -125,5 +125,11 @@ window.ROTA_QUIZ = {
 
   "ventilador-teto": {
     "1-1": [["O fio A", "O fio B", "O fio C", "Não dá para saber só medindo"], ["Capacitor fraco ou queimado", "Tensão da rede alta demais", "Falta de aterramento", "Pás muito leves"], ["Na laje ou na estrutura, passando pelo forro", "Direto no forro de gesso, com bucha comum", "Em qualquer lugar, se o ventilador for leve", "Na parede, com mão-francesa"], ["Invertendo a bobina auxiliar (com o capacitor) em relação à principal", "Trocando fase e neutro na tomada", "Trocando o capacitor por um maior", "Invertendo o fio terra"], ["Usar o neutro do mesmo circuito da fase", "Trocar o DR por um disjuntor comum", "Ligar o ventilador sem neutro", "Aumentar o disjuntor do circuito"]]
+  },
+
+  "multimetro": {
+    "1-1": [["No COM", "No 10A", "No VΩ", "No mA"], ["Circuito aberto (sem caminho)", "Curto-circuito", "Bateria cheia", "Resistência zero"], ["Congelar a leitura no visor", "Mudar a escala", "Ligar a luz do visor", "Zerar as ponteiras"], ["Pela maior escala", "Pela menor escala", "Por qualquer escala", "Pela escala de corrente"], ["Mede certo com ondas distorcidas", "É mais barato", "Não precisa de bateria", "Mede sem as ponteiras"]],
+    "1-2": [["Em paralelo, com o circuito ligado", "Em série, com o circuito aberto", "Em série, com o circuito desligado", "Com o borne 10A"], ["As ponteiras estão invertidas", "A pilha está em curto", "O multímetro está com defeito", "A escala está errada"], ["Perto de 0 V", "Cerca de 127 V", "Cerca de 220 V", "Exatamente 60 V"], ["Os campos da fase e do neutro se anulam", "O alicate está com bateria fraca", "O cabo está sem corrente", "O alicate só mede corrente contínua"], ["Voltar a ponteira vermelha para o VΩ", "Trocar o fusível", "Apertar o HOLD", "Deixar no 10A"]],
+    "1-3": [["O multímetro usa a própria corrente para medir", "Para economizar bateria", "Porque a escala é automática", "Porque o visor apaga"], ["Fusível queimado", "Fusível bom", "Fusível em curto", "Multímetro sem bateria"], ["Bom", "Em curto", "Aberto", "Invertido"], ["Descarregar o capacitor", "Ligar o circuito", "Colocar no borne 10A", "Medir em paralelo com a rede"], ["Não, confirme medindo com as ponteiras", "Sim, o fio está sem tensão", "Sim, se o fio for azul", "Só se for 127 V"]]
   }
 };

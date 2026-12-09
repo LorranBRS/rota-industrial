@@ -21,7 +21,7 @@ window.ROTA = {
       nome: "Aulas especiais",
       icone: "⭐",
       ativa: true,
-      descricao: "Aulas avulsas e práticas sobre serviços do dia a dia, como a instalação de ventilador de teto."
+      descricao: "Aulas avulsas e práticas sobre serviços e ferramentas do dia a dia: ventilador de teto, multímetro e mais."
     },
     {
       id: "automacao",
@@ -196,6 +196,19 @@ window.ROTA = {
       resumo: "Aula especial: identificar os fios e as bobinas do motor, ligar com controle de parede e instalar com segurança.",
       modulos: [
         { titulo: "Ventilador de teto", aulas: ["Identificação dos fios e instalação"] }
+      ]
+    },
+    {
+      id: "multimetro",
+      area: "especiais",
+      setores: ["residencial", "comercial", "industrial"],
+      titulo: "Multímetro na Prática",
+      nivel: "Iniciante",
+      cargaHoraria: "1h30",
+      status: "disponivel",
+      resumo: "Aula especial: conhecer cada função do multímetro e medir tensão, corrente, resistência, continuidade, diodo e capacitância com segurança.",
+      modulos: [
+        { titulo: "Multímetro na prática", aulas: ["Conhecendo o multímetro", "Medindo tensão e corrente", "Resistência, continuidade, diodo e outras funções"] }
       ]
     }
   ]
