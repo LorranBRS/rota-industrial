@@ -186,5 +186,13 @@ window.ROTA_VIDEOS = {
       "duracao": "1:37",
       "legenda": "assets/videos/seg-3-2.vtt?v=79997"
     }
+  },
+  "ventilador-teto": {
+    "1-1": {
+      "src": "assets/videos/vent-1-1.mp4?v=5779",
+      "poster": "assets/videos/vent-1-1.jpg?v=5779",
+      "duracao": "2:31",
+      "legenda": "assets/videos/vent-1-1.vtt?v=5780"
+    }
   }
 };
