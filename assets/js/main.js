@@ -97,7 +97,7 @@
     { id: "simulado-100", ic: "💯", nome: "Simulado perfeito", desc: "100 % num simulado final", ok: (s) => s.simPerfeitos >= 1 },
     { id: "trilha", ic: "🏆", nome: "Rota completa", desc: "Concluiu toda a trilha de Elétrica", ok: (s) => s.cursosFeitos.length >= cursos.filter((c) => c.area === "eletrica").length }
   ];
-  const XP = { aula: 20, acerto: 10, gabarito: 20, curso: 100, simulado: 80, presenca: 5 };
+  const XP = { aula: 20, acerto: 10, gabarito: 20, curso: 100, simulado: 80, presenca: 5, meta: 10 };
   // ofensiva (dias seguidos entrando no site): marcos e o bônus de XP de cada um
   const MARCOS = [[3, 15], [7, 30], [14, 50], [30, 100], [50, 150], [100, 300], [150, 300], [200, 400], [365, 500], [500, 500], [1000, 1000]];
 
@@ -106,25 +106,29 @@
     const CH = "rota-aluno";
     const novo = () => ({ versao: 1, apelido: "", nomeCertificado: "", xp: 0, seq: 0, seqMelhor: 0, respostas: 0, acertos: 0,
       respondidas: {}, quizzes: {}, medalhas: {}, xpAulas: {}, cursosXp: {}, dias: [], diasMelhor: 0, ultima: null, criado: Date.now(),
-      favoritos: {}, notas: {}, simulados: {}, presenca: {}, marcos: {} });
+      favoritos: {}, notas: {}, simulados: {}, presenca: {}, marcos: {}, estudo: {}, protegidos: [], protetores: 0 });
     let d = Object.assign(novo(), ler(CH, {}));
     // progresso das aulas (formato antigo, mantido): {"curso/m-a": timestamp}
     let prog = ler("rota-progresso", {});
     const ouvintes = [];
 
     const hoje = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+    const chaveDia = (t) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    const diaMenos = (n) => { const t = new Date(); t.setDate(t.getDate() - n); return chaveDia(t); };
+    // dias seguidos: dia protegido (🧊) liga a sequência mas não soma
     function diasSeguidos() {
-      const set = new Set(d.dias);
+      const set = new Set(d.dias), prot = new Set(d.protegidos || []);
       let n = 0;
       const t = new Date();
-      if (!set.has(hoje())) t.setDate(t.getDate() - 1); // ainda vale se estudou ontem
+      if (!set.has(hoje())) t.setDate(t.getDate() - 1); // ainda vale se entrou ontem
       for (;;) {
-        const k = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
-        if (!set.has(k)) break;
-        n++; t.setDate(t.getDate() - 1);
+        const k = chaveDia(t);
+        if (set.has(k)) n++; else if (!prot.has(k)) break;
+        t.setDate(t.getDate() - 1);
       }
       return n;
     }
+    let aoMeta = null;
     function marcarDia() {
       const h = hoje();
       if (!d.dias.includes(h)) { d.dias.push(h); if (d.dias.length > 400) d.dias.shift(); }
@@ -153,6 +157,16 @@
       gravar("rota-progresso", prog);
       ouvintes.forEach((f) => { try { f(d); } catch (e) { /* ignora */ } });
     }
+    // meta do dia: concluir 1 aula ou 1 teste deixa a chama "cheia" (+XP uma vez por dia)
+    function cumprirMeta() {
+      const h = hoje(); d.estudo = d.estudo || {};
+      if (d.estudo[h]) return;
+      d.estudo[h] = 1;
+      const ks = Object.keys(d.estudo).sort(); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach((k) => delete d.estudo[k]);
+      d.xp += XP.meta;
+      setTimeout(() => { toast("🔥", "Meta do dia cumprida!", `Chama cheia hoje · +${XP.meta} XP`, "medalha"); const c = document.querySelector(".chip-fogo"); if (c) Efeitos.pulsar(c, "pulsa"); }, 900);
+      if (aoMeta) try { aoMeta(); } catch (e) { /* ignora */ }
+    }
     function ganhar(n, motivo, ic) {
       const antes = nivelDe(d.xp).n;
       d.xp += n;
@@ -167,24 +181,47 @@
       get progresso() { return prog; },
       resumo, diasSeguidos, hoje,
       // ofensiva: marca o dia de hoje (entrar no site já conta), junta os dias vindos da conta e dá os bônus
-      entrarHoje() { const tinha = d.dias.includes(hoje()); marcarDia(); gravar(CH, d); return !tinha; },
-      juntarDias(lista) {
-        if (!Array.isArray(lista)) return;
-        d.dias = [...new Set([...lista.map(String).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)), ...d.dias])].sort().slice(-400);
+      // local = sem conta: o próprio navegador usa os protetores (com conta, quem decide é o servidor)
+      entrarHoje(local) {
+        const tinha = d.dias.includes(hoje()); let usados = 0;
+        d.protegidos = d.protegidos || []; d.protetores = d.protetores || 0;
+        if (!tinha && local && d.protetores > 0) {
+          const todos = new Set([...d.dias, ...d.protegidos]);
+          let falta = 0;
+          for (let i = 1; i <= d.protetores + 1; i++) { if (todos.has(diaMenos(i))) { falta = i - 1; break; } }
+          if (falta > 0 && falta <= d.protetores) {
+            for (let i = 1; i <= falta; i++) d.protegidos.push(diaMenos(i));
+            d.protegidos = [...new Set(d.protegidos)].sort().slice(-100);
+            d.protetores -= falta; usados = falta;
+          }
+        }
+        marcarDia(); gravar(CH, d);
+        return { novo: !tinha, usados };
+      },
+      juntarDias(r) {
+        if (!r || !Array.isArray(r.dias)) return;
+        const ok = (l) => (l || []).map(String).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x));
+        d.dias = [...new Set([...ok(r.dias), ...d.dias])].sort().slice(-400);
+        d.protegidos = ok(r.protegidos).slice(-100);
+        d.protetores = Number(r.protetores) || 0;
+        d.estudo = d.estudo || {}; ok(r.estudo).forEach((k) => { d.estudo[k] = 1; });
         d.diasMelhor = Math.max(d.diasMelhor, diasSeguidos());
         gravar(CH, d);
       },
-      premiarOfensiva(n) {
-        const h = hoje(); let marco = null;
+      metaHoje: () => !!(d.estudo || {})[hoje()],
+      definirAoMeta(f) { aoMeta = f; },
+      premiarOfensiva(n, local) {
+        const h = hoje(); let marco = null, ganhou = false;
         d.presenca = d.presenca || {}; d.marcos = d.marcos || {};
         if (!d.presenca[h]) {
           d.presenca[h] = 1;
           const ks = Object.keys(d.presenca).sort(); if (ks.length > 60) ks.slice(0, ks.length - 60).forEach((k) => delete d.presenca[k]);
           d.xp += XP.presenca;
+          if (local && n >= 7 && n % 7 === 0 && (d.protetores || 0) < 2) { d.protetores = (d.protetores || 0) + 1; ganhou = true; }
         }
         MARCOS.forEach(([m, xp]) => { if (n >= m && !d.marcos[m]) { d.marcos[m] = Date.now(); if (n === m) { marco = [m, xp]; d.xp += xp; } } });
         salvar();
-        return marco;
+        return { marco, ganhou };
       },
       aoMudar(f) { ouvintes.push(f); },
       aulaFeita: (cid, k) => !!prog[`${cid}/${k}`],
@@ -194,7 +231,7 @@
         else {
           prog[ch] = Date.now();
           if (!d.xpAulas[ch]) { d.xpAulas[ch] = 1; ganhar(XP.aula, `Aula concluída: ${titulo}`, "📘"); }
-          marcarDia();
+          marcarDia(); cumprirMeta();
         }
         salvar();
         return !!prog[ch];
@@ -217,6 +254,7 @@
       terminarTeste(cid, k, nota, primeiraVez) {
         const ch = `${cid}/${k}`;
         const q = d.quizzes[ch] || { melhor: 0, tentativas: 0, primeira: nota };
+        cumprirMeta();
         q.tentativas++; q.ultima = nota; q.melhor = Math.max(q.melhor, nota); q.data = Date.now();
         d.quizzes[ch] = q;
         if (primeiraVez && nota === 100 && !q.bonus) { q.bonus = 1; ganhar(XP.gabarito, "Gabarito na primeira tentativa!", "🎯"); }
@@ -251,6 +289,7 @@
       registrarSimulado(cid, nota, segundos) {
         d.simulados = d.simulados || {};
         const x = d.simulados[cid] || { melhor: 0, tentativas: 0 };
+        cumprirMeta();
         x.tentativas++; x.ultima = nota; x.melhor = Math.max(x.melhor, nota); x.data = Date.now(); x.tempo = segundos;
         d.simulados[cid] = x;
         if (nota >= 70 && !x.xp) { x.xp = 1; ganhar(XP.simulado, `Aprovado no simulado: ${(acharCurso(cid) || {}).titulo}`, "🎖️"); }
@@ -264,7 +303,7 @@
         const p = remoto.progresso || {};
         Object.keys(p).forEach((ch) => { if (!prog[ch]) prog[ch] = p[ch]; });
         ["xp", "seqMelhor", "respostas", "acertos", "diasMelhor"].forEach((c) => { d[c] = Math.max(d[c] || 0, r[c] || 0); });
-        ["respondidas", "medalhas", "xpAulas", "cursosXp", "presenca", "marcos"].forEach((c) => { d[c] = Object.assign({}, r[c] || {}, d[c] || {}); });
+        ["respondidas", "medalhas", "xpAulas", "cursosXp", "presenca", "marcos", "estudo"].forEach((c) => { d[c] = Object.assign({}, r[c] || {}, d[c] || {}); });
         Object.entries(r.quizzes || {}).forEach(([ch, q]) => {
           const l = d.quizzes[ch];
           d.quizzes[ch] = !l ? q : Object.assign({}, l, { melhor: Math.max(l.melhor, q.melhor), tentativas: Math.max(l.tentativas, q.tentativas), bonus: l.bonus || q.bonus });
@@ -636,7 +675,8 @@
     const nv = nivelDe(Aluno.dados.xp);
     const entrar = Online.ativo ? "" : `<a class="botao-entrar" href="entrar.html?volta=${encodeURIComponent(location.pathname.split("/").pop() + location.search)}">Entrar</a>`;
     const of = Aluno.diasSeguidos();
-    const fogo = `<a class="chip-fogo ${of ? "" : "apagado"}" href="perfil.html#ofensiva" title="Ofensiva: ${of} ${of === 1 ? "dia seguido" : "dias seguidos"}">🔥<b>${of}</b></a>`;
+    const meta = Aluno.metaHoje(), prot = Aluno.dados.protetores || 0;
+    const fogo = `<a class="chip-fogo ${!of ? "apagado" : meta ? "cheia" : "fraca"}" href="perfil.html#ofensiva" title="Ofensiva: ${of} ${of === 1 ? "dia seguido" : "dias seguidos"}${meta ? " · meta de hoje cumprida" : " · conclua 1 aula ou teste para a chama cheia"}${prot ? ` · ${prot} protetor${prot > 1 ? "es" : ""}` : ""}">🔥<b>${of}</b>${prot ? `<span class="chip-gelo">🧊${prot > 1 ? prot : ""}</span>` : ""}</a>`;
     return `${entrar}${fogo}<a class="chip-xp" href="perfil.html" title="Nível ${nv.n}: ${esc(nv.nome)}"><span class="nivel-n">${nv.n}</span>${fmt(Aluno.dados.xp)} XP</a>`;
   }
   if (topo) {
@@ -664,33 +704,48 @@
     const SEM = ["D", "S", "T", "Q", "Q", "S", "S"];
     const chave = (t) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
     const proximoMarco = (n) => MARCOS.find(([m]) => m > n) || null;
-    const antes = Aluno.diasSeguidos(); // sequência antes de marcar hoje (vale se entrou ontem)
     const recordeAntes = Aluno.dados.diasMelhor;
-    Aluno.entrarHoje();
+    const local = !Online.ativo;
+    const ent = Aluno.entrarHoje(local);
+    const info = { novo: ent.novo, usados: ent.usados, ganhou: false };
+    // estado de cada dia: estudo (chama cheia), acesso (chama fraca), protegido (🧊) ou vazio
+    function estadoDia(k) {
+      const d = Aluno.dados;
+      if ((d.estudo || {})[k]) return "estudo";
+      if (d.dias.includes(k)) return "acesso";
+      if ((d.protegidos || []).includes(k)) return "protegido";
+      return "";
+    }
+    const ICONE = { estudo: "🔥", acesso: "🔥", protegido: "🧊", "": "" };
     function semana() {
-      const set = new Set(Aluno.dados.dias), t = new Date(), h = chave(t), out = [];
+      const t = new Date(), h = chave(t), out = [];
       t.setDate(t.getDate() - 6);
-      for (let i = 0; i < 7; i++) { const k = chave(t); out.push({ l: SEM[t.getDay()], ok: set.has(k), hoje: k === h }); t.setDate(t.getDate() + 1); }
+      for (let i = 0; i < 7; i++) { const k = chave(t); out.push({ l: SEM[t.getDay()], e: estadoDia(k), hoje: k === h }); t.setDate(t.getDate() + 1); }
       return out;
     }
+    const escudos = (n) => n ? `<span class="of-escudos" title="Protetores de ofensiva">${"🧊".repeat(n)}<small>${n} protetor${n > 1 ? "es" : ""}</small></span>` : "";
     function celebrar(n, base, marco) {
       const prox = proximoMarco(n), ant = prox ? (MARCOS[MARCOS.indexOf(prox) - 1] || [0])[0] : n;
       const quebrou = n === 1 && recordeAntes > 1;
-      const frase = marco ? `Marco de <b>${marco[0]} dias</b>! +${marco[1]} XP de bônus.`
+      const frase = info.usados ? `Você faltou ${info.usados > 1 ? `${info.usados} dias` : "ontem"}, mas ${info.usados > 1 ? "seus protetores salvaram" : "um protetor 🧊 salvou"} a sua ofensiva!${marco ? ` E chegou ao marco de <b>${marco[0]} dias</b> (+${marco[1]} XP)!` : ""}`
+        : marco ? `Marco de <b>${marco[0]} dias</b>! +${marco[1]} XP de bônus.`
         : n === 1 ? (quebrou ? `Sua ofensiva recomeçou. Seu recorde é <b>${recordeAntes} dias</b> — bora bater!` : "Primeiro dia! Volte amanhã para manter a chama acesa.")
         : `Você entrou ${n} dias seguidos. Volte amanhã para não perder a chama!`;
+      const prot = Aluno.dados.protetores || 0;
       const m = document.createElement("div");
       m.className = "modal-fundo";
       m.innerHTML = `<div class="modal ofensiva-modal" role="dialog" aria-modal="true" aria-labelledby="of-titulo">
           <button class="modal-fechar" aria-label="Fechar">✕</button>
-          <div class="of-chama ${marco ? "marco" : ""}">🔥</div>
+          <div class="of-chama ${marco ? "marco" : ""}">${info.usados ? "🧊" : "🔥"}</div>
           <div class="of-num" id="of-num">${base}</div>
           <h2 id="of-titulo">${n === 1 ? "dia de ofensiva" : "dias de ofensiva"}</h2>
           <p class="of-frase">${frase}</p>
-          <div class="of-semana">${semana().map((x) => `<div class="${x.ok ? "ok" : ""} ${x.hoje ? "hoje" : ""}"><span>${x.l}</span><i>${x.ok ? "🔥" : ""}</i></div>`).join("")}</div>
+          ${info.ganhou ? `<p class="of-ganhou">🧊 Você ganhou um <b>protetor de ofensiva</b>! Se faltar um dia, ele salva a sua sequência.</p>` : ""}
+          <div class="of-semana">${semana().map((x) => `<div class="${x.e} ${x.hoje ? "hoje" : ""}"><span>${x.l}</span><i>${ICONE[x.e]}</i></div>`).join("")}</div>
+          <div class="of-meta-dia ${Aluno.metaHoje() ? "feita" : ""}">${Aluno.metaHoje() ? "✅ Meta de hoje cumprida: chama cheia!" : `🎯 <b>Meta de hoje:</b> conclua 1 aula ou 1 teste para deixar a chama cheia (+${XP.meta} XP).`}</div>
           ${prox ? `<div class="of-meta"><small>Próximo marco: <b>${prox[0]} dias</b> (+${prox[1]} XP) · faltam ${prox[0] - n}</small>
             <div class="progresso"><div class="progresso-barra" style="width:${Math.round(((n - ant) / (prox[0] - ant)) * 100)}%"></div></div></div>` : ""}
-          <p class="of-xp">+${XP.presenca} XP pela presença de hoje</p>
+          <p class="of-xp">+${XP.presenca} XP pela presença de hoje ${escudos(prot)}</p>
           <button class="botao botao-primario" style="width:100%" data-ok>Continuar</button>
         </div>`;
       document.body.appendChild(m);
@@ -699,30 +754,35 @@
       document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { fechar(); document.removeEventListener("keydown", esc); } });
       setTimeout(() => {
         const el = m.querySelector("#of-num");
-        if (n !== base && Efeitos.contar) { el.textContent = n; Efeitos.pulsar(el, "pulsa"); } else el.textContent = n;
-        if (n > 1 || marco) { const r = m.querySelector(".of-chama").getBoundingClientRect(); Efeitos.confete(r.left + r.width / 2, r.top + r.height / 2, marco ? 90 : 35); }
+        el.textContent = n; if (n !== base) Efeitos.pulsar(el, "pulsa");
+        if (n > 1 || marco || info.ganhou) { const r = m.querySelector(".of-chama").getBoundingClientRect(); Efeitos.confete(r.left + r.width / 2, r.top + r.height / 2, marco ? 90 : 35); }
       }, 450);
       m.querySelector("[data-ok]").focus();
     }
     function concluir() {
       const n = Aluno.diasSeguidos();
       const visto = ler("rota-ofensiva-visto", "");
-      const marco = Aluno.premiarOfensiva(n);
+      const r = Aluno.premiarOfensiva(n, local);
+      if (local) info.ganhou = r.ganhou;
       if (visto === Aluno.hoje()) return;
       gravar("rota-ofensiva-visto", Aluno.hoje());
       if (["admin", "entrar"].includes(pagina) || !document.body) return;
-      celebrar(n, Math.min(antes, n), marco);
+      celebrar(n, info.novo ? Math.max(0, n - 1) : n, r.marco);
     }
-    // com conta: o servidor guarda os dias (vale em qualquer aparelho); sem conta: só este navegador
-    if (pagina !== "admin" && Online.ativo) {
+    // com conta: o servidor guarda os dias, protetores e metas (vale em qualquer aparelho); sem conta: só este navegador
+    if (pagina !== "admin" && !local) {
       let feito = false;
       const fim = () => { if (!feito) { feito = true; concluir(); } };
-      Online.rpc("rota_ofensiva", { p_token: Online.estado.token })
-        .then((r) => { if (r && r.dias) Aluno.juntarDias(r.dias); })
+      Online.rpc("rota_ofensiva", { p_token: Online.estado.token, p_estudo: Aluno.metaHoje() })
+        .then((r) => { if (r && r.dias) { Aluno.juntarDias(r); info.novo = info.novo || r.novo_dia; info.usados = r.usados || 0; info.ganhou = !!r.ganhou; } })
         .catch(() => {}).finally(() => setTimeout(fim, 300));
       setTimeout(fim, 4000);
     } else if (pagina !== "admin") setTimeout(concluir, 700);
-    return { semana, proximoMarco, chave };
+    // meta do dia cumprida: avisa o servidor (chama cheia vale em qualquer aparelho)
+    Aluno.definirAoMeta(() => {
+      if (Online.ativo) Online.rpc("rota_ofensiva", { p_token: Online.estado.token, p_estudo: true }).then((r) => Aluno.juntarDias(r)).catch(() => {});
+    });
+    return { semana, proximoMarco, chave, estadoDia, ICONE };
   })();
 
   const rodape = document.getElementById("rodape");
@@ -1423,21 +1483,25 @@
   const paginaPerfil = document.getElementById("pagina-perfil");
   // calendário da ofensiva: últimas 6 semanas (domingo a sábado) + marcos
   function blocoOfensiva(d, s) {
-    const set = new Set(d.dias), t = new Date(), hojeK = Ofensiva.chave(t);
+    const t = new Date(), hojeK = Ofensiva.chave(t), prot = d.protetores || 0, meta = Aluno.metaHoje();
     t.setDate(t.getDate() - t.getDay() - 35);
     const cel = [];
     for (let i = 0; i < 42; i++) {
       const k = Ofensiva.chave(t), fut = k > hojeK;
-      cel.push(`<div class="${set.has(k) ? "ok" : ""} ${k === hojeK ? "hoje" : ""} ${fut ? "futuro" : ""}" title="${t.toLocaleDateString("pt-BR")}">${t.getDate()}</div>`);
+      const e = Ofensiva.estadoDia(k), nome = { estudo: " · estudou (chama cheia)", acesso: " · só entrou", protegido: " · protetor usado" }[e] || "";
+      cel.push(`<div class="${e} ${k === hojeK ? "hoje" : ""} ${fut ? "futuro" : ""}" title="${t.toLocaleDateString("pt-BR")}${nome}">${e === "protegido" ? "🧊" : t.getDate()}</div>`);
       t.setDate(t.getDate() + 1);
     }
     const prox = Ofensiva.proximoMarco(s.dias);
     return `<div class="bloco" id="ofensiva"><h2>🔥 Ofensiva</h2>
       <p class="secao-sub">Dias seguidos entrando no site. Basta abrir a Rota Industrial uma vez por dia${Online.ativo ? " (vale em qualquer aparelho com a sua conta)" : " — entre na conta para não perder a ofensiva se trocar de aparelho"}.</p>
-      <div class="of-resumo"><div><b>${s.dias}</b><small>${s.dias === 1 ? "dia" : "dias"} agora</small></div><div><b>${s.diasMelhor}</b><small>recorde</small></div><div><b>${d.dias.length}</b><small>dias no total</small></div></div>
+      <div class="of-resumo"><div><b>${s.dias}</b><small>${s.dias === 1 ? "dia" : "dias"} agora</small></div><div><b>${s.diasMelhor}</b><small>recorde</small></div><div><b>${prot ? "🧊".repeat(prot) : "0"}</b><small>protetor${prot === 1 ? "" : "es"} (máx. 2)</small></div></div>
+      <div class="of-meta-dia ${meta ? "feita" : ""}">${meta ? "✅ Meta de hoje cumprida: chama cheia!" : `🎯 <b>Meta de hoje:</b> conclua 1 aula ou 1 teste para deixar a chama cheia (+${XP.meta} XP).`}</div>
       <div class="of-cal">${["D", "S", "T", "Q", "Q", "S", "S"].map((x) => `<span>${x}</span>`).join("")}${cel.join("")}</div>
       <div class="of-marcos">${MARCOS.slice(0, 9).map(([m, xp]) => `<span class="${(d.marcos || {})[m] || s.diasMelhor >= m ? "ganho" : ""}" title="+${xp} XP">${m}</span>`).join("")}</div>
-      <small class="secao-sub">${prox ? `Próximo marco: ${prox[0]} dias (+${prox[1]} XP) — faltam ${prox[0] - s.dias}.` : "Você passou por todos os marcos!"}</small></div>`;
+      <small class="secao-sub">${prox ? `Próximo marco: ${prox[0]} dias (+${prox[1]} XP) — faltam ${prox[0] - s.dias}.` : "Você passou por todos os marcos!"}</small>
+      <div class="of-legenda"><span><i class="estudo"></i>estudou</span><span><i class="acesso"></i>só entrou</span><span><i class="protegido"></i>🧊 protetor</span></div>
+      <p class="secao-sub" style="font-size:.82rem;margin:8px 0 0">🧊 <b>Protetor de ofensiva:</b> a cada 7 dias seguidos você ganha 1 (guarda até 2). Se faltar um dia, ele é usado sozinho quando você voltar e a sequência não zera.</p></div>`;
   }
   if (paginaPerfil) {
     function render() {
@@ -1503,6 +1567,7 @@
                     <tr><td>Gabarito (100%) na 1ª tentativa</td><td><b>+${XP.gabarito}</b></td></tr>
                     <tr><td>Concluir um curso inteiro</td><td><b>+${XP.curso}</b></td></tr>
                     <tr><td>Entrar no site (1 vez por dia)</td><td><b>+${XP.presenca}</b></td></tr>
+                    <tr><td>Meta do dia: 1 aula ou 1 teste</td><td><b>+${XP.meta}</b></td></tr>
                     <tr><td>Marcos de ofensiva (3, 7, 14, 30… dias)</td><td><b>+15 a +1.000</b></td></tr>
                   </tbody></table>
                   <p class="secao-sub" style="margin:10px 0 0;font-size:.85rem">Os acertos seguidos ⚡ contam acertos seguidos na primeira resposta de cada questão. Um erro zera a sequência atual (o recorde fica).</p>
