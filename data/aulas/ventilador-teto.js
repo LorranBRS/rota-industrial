@@ -49,13 +49,14 @@ window.ROTA_AULAS = window.ROTA_AULAS || {};
         </ul>
 
         <h2>Ligação com o controle de parede</h2>
-        ${fig("vent-ligacao", "Diagrama: fase do quadro vai ao controle; neutro e terra vão direto ao ventilador; do controle saem retorno da luz e retorno do motor", "A fase passa pelo controle; neutro e terra vão direto ao ventilador.")}
+        ${fig("vent-ligacao", "Esquema: fase, neutro e terra no alto; neutro e terra descem ao borne do ventilador (N e T); a fase vai ao controle de parede, que devolve o retorno do motor (M) e o retorno da luz (L); em tracejado, a opção de comandar a luz pelo interruptor do cômodo", "Ligação com controle de parede. Tracejado: luz pelo interruptor do cômodo.")}
         <ul>
           <li><strong>Fase</strong> do circuito vai para o controle (é ele que liga e desliga).</li>
           <li>Do controle saem os <strong>retornos</strong>: um para a <strong>luz</strong> e o(s) do <strong>motor</strong> (velocidades e reversão, conforme o modelo).</li>
           <li><strong>Neutro</strong> vai direto ao ventilador (motor e luz). Use o neutro <strong>do mesmo circuito</strong> da fase: neutro de outro circuito faz o DR desarmar.</li>
           <li><strong>Terra</strong> vai à carcaça/suporte metálico, quando o ventilador tiver borne de terra.</li>
           <li>Os bornes do controle vêm marcados (fase, neutro, luz, motor…) e <strong>mudam de modelo para modelo</strong>: siga o esquema do fabricante.</li>
+          <li><strong>Opção:</strong> se o cliente preferir, a <strong>luz</strong> do ventilador pode ser comandada pelo <strong>interruptor do cômodo</strong> (tracejado no esquema): o retorno da luz sai do interruptor, e o controle fica só com o motor.</li>
           <li>Emendas com <strong>conectores</strong> adequados, dentro da caixa, sem fio de cobre exposto.</li>
         </ul>
         <p>O consumo é pequeno (em geral, de 60 W a 150 W com a luz), então o ventilador costuma ficar no circuito de iluminação do cômodo.</p>

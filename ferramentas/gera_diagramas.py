@@ -1232,22 +1232,52 @@ tx += t(510, 246, "O fio que fica FORA da maior", ORANGE, peso="800", tam=13) + 
 tx += t(505, 300, "Valores de exemplo: cada motor tem os seus.", MUTED, tam=11)
 arquivos["vent-identificacao"] = svg(640, 340, (b, tx))
 
-# V2. ligação com controle de parede
-b = fio([(120, 62), (300, 62), (300, 205)], RED)
-b += fio([(120, 88), (500, 88)], NEUTRO)
-b += fio([(120, 114), (500, 114)], TERRA)
-b += fio([(380, 232), (545, 232), (545, 160)], ORANGE)
-b += fio([(380, 262), (605, 262), (605, 160)], PURPLE)
-tx = caixa(10, 40, 110, 95, "Quadro", "disjuntor do circuito", "#f6f7f9")
-tx += caixa(220, 205, 160, 80, "Controle", "luz · velocidade · reversão")
-tx += f'<rect x="500" y="40" width="150" height="120" rx="8" fill="#fff" stroke="{INK}" stroke-width="2"/>'
-tx += f'<ellipse cx="575" cy="80" rx="62" ry="9" fill="#d9dde3" stroke="{INK}" stroke-width="1.5"/><rect x="555" y="66" width="40" height="26" rx="6" fill="#fff" stroke="{INK}" stroke-width="2"/>'
-tx += t(575, 118, "Ventilador", peso="800", tam=14) + t(575, 136, "motor + capacitor + luz", MUTED, tam=11)
-tx += t(200, 54, "fase", RED, peso="800", tam=13) + t(420, 80, "neutro (direto)", NEUTRO, peso="800", tam=13) + t(420, 106, "terra (carcaça)", TERRA, peso="800", tam=13)
-tx += t(392, 225, "retorno da luz", ORANGE, anc="start", peso="800", tam=12) + t(392, 282, "retorno do motor (velocidades)", PURPLE, anc="start", peso="800", tam=12)
-tx += t(330, 318, "A fase passa pelo controle; neutro e terra vão direto ao ventilador.", peso="700", tam=14)
-tx += t(330, 338, "Os bornes mudam de modelo para modelo: siga as marcas do controle e o manual.", MUTED, tam=12)
-arquivos["vent-ligacao"] = svg(660, 350, (b, tx))
+# V2. ligação com controle de parede (esquema completo, ventilador desenhado)
+BROWN = "#8a5a2b"
+def fiod(pts, cor, w=3):   # fio tracejado (opção)
+    return f'<polyline points="{" ".join(f"{x},{y}" for x, y in pts)}" stroke="{cor}" stroke-width="{w}" stroke-dasharray="9 6"/>'
+b = fio([(70, 40), (720, 40)], RED) + fio([(70, 64), (720, 64)], NEUTRO) + fio([(70, 88), (720, 88)], TERRA)
+# descidas até o borne do ventilador
+b += fio([(176, 64), (176, 196)], NEUTRO) + fio([(198, 88), (198, 196)], TERRA)
+b += fio([(220, 196), (220, 132), (480, 132), (480, 292), (560, 292)], BROWN)
+b += fio([(242, 196), (242, 154), (450, 154), (450, 342), (560, 342)], INK)
+# fase até o controle
+b += fio([(650, 40), (650, 262)], RED)
+# opção: luz pelo interruptor do cômodo
+b += fiod([(700, 40), (700, 440), (660, 440)], RED) + fiod([(580, 440), (450, 440), (450, 342)], INK)
+tx = t(62, 45, "FASE", RED, anc="end", peso="800", tam=13) + t(62, 69, "NEUTRO", NEUTRO, anc="end", peso="800", tam=13) + t(62, 93, "TERRA", TERRA, anc="end", peso="800", tam=13)
+tx += dot(176, 64) + dot(198, 88) + dot(650, 40) + dot(700, 40) + dot(450, 342)
+# ventilador desenhado
+tx += f'<rect x="164" y="196" width="90" height="22" rx="4" fill="#f6f7f9" stroke="{INK}" stroke-width="2"/>'
+for k, (x, l) in enumerate(((176, "N"), (198, "T"), (220, "M"), (242, "L"))):
+    tx += f'<circle cx="{x}" cy="207" r="5" fill="#fff" stroke="{INK}" stroke-width="1.6"/>' + t(x, 234, l, MUTED, peso="800", tam=11)
+tx += t(262, 212, "borne", MUTED, anc="start", tam=12)
+tx += f'<path d="M 182 244 L 236 244 L 246 258 L 172 258 Z" fill="#c9ced6" stroke="{INK}" stroke-width="2"/>'
+tx += f'<rect x="204" y="258" width="10" height="22" fill="#9aa3ae" stroke="{INK}" stroke-width="1.5"/>'
+tx += f'<path d="M 18 300 Q 80 288 140 292 L 140 306 Q 80 312 18 306 Z" fill="#b98a5a" stroke="{INK}" stroke-width="1.6"/>'
+tx += f'<path d="M 400 300 Q 338 288 278 292 L 278 306 Q 338 312 400 306 Z" fill="#b98a5a" stroke="{INK}" stroke-width="1.6"/>'
+tx += f'<rect x="134" y="280" width="150" height="34" rx="14" fill="#5b6470" stroke="{INK}" stroke-width="2"/>' + t(209, 302, "motor", "#ffffff", peso="800", tam=13)
+tx += f'<path d="M 184 314 L 234 314 L 226 334 L 192 334 Z" fill="#c9ced6" stroke="{INK}" stroke-width="1.6"/>'
+for x, y in ((182, 348), (209, 356), (236, 348)):
+    tx += f'<circle cx="{x}" cy="{y}" r="11" fill="#fff6cc" stroke="{INK}" stroke-width="1.6"/>'
+tx += t(209, 386, "luz do ventilador", MUTED, tam=12)
+# rótulos dos retornos
+tx += t(340, 126, "retorno do motor", BROWN, peso="800", tam=13) + t(340, 172, "retorno da luz", INK, peso="800", tam=13)
+# controle de parede
+tx += f'<rect x="560" y="262" width="100" height="110" rx="14" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+tx += f'<circle cx="610" cy="300" r="22" fill="#f6f7f9" stroke="{INK}" stroke-width="2"/><line x1="610" y1="300" x2="600" y2="284" stroke="{INK}" stroke-width="3"/>'
+tx += f'<rect x="592" y="334" width="36" height="22" rx="4" fill="#f6f7f9" stroke="{INK}" stroke-width="2"/><line x1="610" y1="338" x2="610" y2="352" stroke="{INK}" stroke-width="3"/>'
+tx += t(598, 254, "velocidade", peso="700", tam=12) + t(610, 386, "luz", peso="700", tam=12)
+tx += t(550, 314, "controle", MUTED, anc="end", tam=11) + t(550, 328, "de parede", MUTED, anc="end", tam=11)
+# interruptor do cômodo (opção)
+tx += f'<rect x="580" y="420" width="80" height="40" rx="8" fill="#fff" stroke="{INK}" stroke-width="2" stroke-dasharray="6 4"/>'
+tx += f'<rect x="608" y="430" width="24" height="20" rx="3" fill="#f6f7f9" stroke="{INK}" stroke-width="1.5"/>'
+tx += t(620, 478, "interruptor do cômodo", MUTED, tam=11)
+tx += f'<rect x="10" y="420" width="400" height="48" rx="8" fill="#f6f7f9" stroke="{MUTED}" stroke-width="1.2"/>'
+tx += t(22, 440, "Tracejado (opção): a luz é comandada pelo interruptor", anc="start", peso="700", tam=12)
+tx += t(22, 457, "do cômodo, e não pelo controle do ventilador.", anc="start", peso="700", tam=12)
+tx += t(365, 505, "Fase passa pelo controle; neutro e terra vão direto ao borne do ventilador. Siga as marcas do manual.", peso="700", tam=13)
+arquivos["vent-ligacao"] = svg(730, 520, (b, tx))
 
 # V3. fixação e altura
 b = '<rect x="20" y="20" width="320" height="34" fill="#d9dde3" stroke-width="2"/>'
