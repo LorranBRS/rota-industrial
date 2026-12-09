@@ -36,7 +36,7 @@
     "instalacoes-comerciais": { ico: "loja", c1: "#1f7f95", c2: "#0e4756" },
     "comandos-eletricos": { ico: "painel", c1: "#3b4b63", c2: "#18222f" },
     "motores-eletricos": { ico: "motor", c1: "#b25d1f", c2: "#6a330c" },
-    "ventilador-teto": { ico: "ventilador", c1: "#2a9d8f", c2: "#14524b" }
+    "ventilador-teto": { ico: "ventilador", c1: "#2a9d8f", c2: "#14524b", foto: "assets/img/fotos/vent-capa.jpg" }
   };
   const visual = (id) => VISUAL[id] || { ico: "livro", c1: "#17304f", c2: "#0f1d30" };
 
@@ -759,7 +759,7 @@
   function cartaoCurso(c, numero) {
     const v = visual(c.id), e = estadoCurso(c);
     return `<a class="cartao cartao-curso" href="${linkCurso(c.id)}">
-        <div class="capa" style="--c1:${v.c1};--c2:${v.c2}">${ico(v.ico)}${numero ? `<span class="numero">${String(numero).padStart(2, "0")}</span>` : ""}</div>
+        <div class="capa${v.foto ? " com-foto" : ""}" style="--c1:${v.c1};--c2:${v.c2}${v.foto ? `;background-image:linear-gradient(180deg, rgba(10,20,34,.15), rgba(10,20,34,.75)), url('${v.foto}')` : ""}">${ico(v.ico)}${numero ? `<span class="numero">${String(numero).padStart(2, "0")}</span>` : ""}</div>
         <div class="corpo">
           <div class="selos">${seloStatus(c.status)}<span class="selo">${esc(c.nivel)}</span></div>
           <h3>${esc(c.titulo)}</h3>

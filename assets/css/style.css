@@ -842,3 +842,9 @@ select.campo-claro { cursor: pointer; }
 .botao-cc.desligado { opacity: .7; }
 .botao-cc.desligado .cc { background: #9aa4b0; }
 .botao-cc:focus-visible { outline: 2px solid #f5b300; outline-offset: 2px; }
+
+/* capa do cartão com foto (ilustração) */
+.cartao-curso .capa.com-foto { background-size: cover; background-position: center; background-repeat: no-repeat; }
+/* fotos ilustrativas dentro da aula */
+.aula-texto figure.foto img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.aula-texto figure.foto figcaption { font-size: .85rem; }

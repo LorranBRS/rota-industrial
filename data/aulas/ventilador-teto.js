@@ -7,11 +7,16 @@ window.ROTA_AULAS = window.ROTA_AULAS || {};
 (function () {
   const fig = (nome, alt, legenda) =>
     '<figure class="diagrama"><img src="assets/img/diagramas/' + nome + '.svg" alt="' + alt + '" loading="lazy"><figcaption>' + legenda + "</figcaption></figure>";
+  // fotos ilustrativas (geradas com IA no Gemini): servem de ilustração; a referência técnica são os diagramas
+  const foto = (arq, alt, legenda) =>
+    '<figure class="foto"><img src="assets/img/fotos/' + arq + '" alt="' + alt + '" loading="lazy" width="1280" height="720"><figcaption>' + legenda + " <em>(ilustração gerada por IA)</em></figcaption></figure>";
 
   window.ROTA_AULAS["ventilador-teto"] = {
     "1-1": {
       duracao: "15 min de leitura",
       texto: `
+        ${foto("vent-capa.jpg", "Ventilador de teto com pás de madeira clara e luminária, instalado numa sala de estar", "Ventilador de teto com luminária: motor, pás e luz comandados por um controle de parede.")}
+
         <h2>Um serviço que aparece toda semana</h2>
         <p>Instalar ventilador de teto é um dos serviços mais pedidos ao eletricista residencial. Parece simples, mas tem três pontos em que muita gente erra:
         <strong>fixação</strong> (o ventilador vibra e pesa), <strong>ligação</strong> (o controle de parede tem vários fios) e <strong>identificação</strong>
@@ -29,6 +34,7 @@ window.ROTA_AULAS = window.ROTA_AULAS || {};
 
         <h2>Identificação: quando não há manual</h2>
         <p>As cores dos fios <strong>mudam de marca para marca</strong>. Se houver manual ou etiqueta com o esquema, siga o esquema. Se não houver, dá para descobrir as bobinas com o multímetro.</p>
+        ${foto("vent-multimetro.jpg", "Eletricista medindo com multímetro os fios do motor de um ventilador desmontado na bancada", "Medição de resistência nos fios do motor, com tudo desligado.")}
         ${fig("vent-identificacao", "Esquema do motor com comum, bobina principal, bobina auxiliar e capacitor, e tabela de medições de resistência", "Identificação das bobinas pela resistência (valores de exemplo).")}
         <ol>
           <li>Com tudo <strong>desligado e desconectado</strong>, coloque o multímetro na escala de resistência (Ω).</li>
@@ -41,6 +47,7 @@ window.ROTA_AULAS = window.ROTA_AULAS || {};
         <div class="destaque">Leitura <strong>infinita</strong> (circuito aberto) numa bobina indica bobina interrompida. Leitura perto de <strong>zero</strong> indica curto. Nos dois casos o motor precisa de reparo.</div>
 
         <h2>O capacitor e as velocidades</h2>
+        ${foto("vent-controle-capacitor.jpg", "Controle de parede de ventilador aberto mostrando os fios, ao lado de um capacitor preto com dois fios", "Controle de parede (velocidade e luz) aberto e um capacitor de ventilador.")}
         <ul>
           <li>O capacitor vem marcado em <strong>µF</strong> (microfarad) e com a <strong>tensão de isolação</strong> (por exemplo, 250 V). Na troca, use o <strong>mesmo valor em µF</strong> e tensão igual ou maior.</li>
           <li>Muitos controles de parede mudam a velocidade trocando o capacitor: <strong>capacitância menor, giro mais lento</strong>.</li>
@@ -62,6 +69,7 @@ window.ROTA_AULAS = window.ROTA_AULAS || {};
         <p>O consumo é pequeno (em geral, de 60 W a 150 W com a luz), então o ventilador costuma ficar no circuito de iluminação do cômodo.</p>
 
         <h2>Fixação e altura</h2>
+        ${foto("vent-fixacao.jpg", "Eletricista de óculos e luvas, numa escada, fixando o suporte do ventilador na laje de concreto", "Suporte parafusado direto na laje, com o circuito desligado.")}
         ${fig("vent-instalacao", "Vista lateral: ventilador preso na laje por haste, forro abaixo da laje, pás a 2,30 m ou mais do piso", "Fixe na estrutura e respeite a altura das pás.")}
         <ul>
           <li>Fixe <strong>na laje ou na estrutura</strong> (viga, caibro reforçado), com bucha e parafuso ou gancho próprios para o peso e a vibração. <strong>Nunca só no forro</strong> de gesso ou PVC.</li>
